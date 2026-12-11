@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Fleet Dashboard | Wardrobe Muse</title>
+    <meta name="description" content="Dedicated courier portal for Wardrobe Muse express local delivery partners.">
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .delivery-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .fleet-header {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 24px 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .rider-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(27, 138, 90, 0.12);
+            color: var(--express-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid rgba(27, 138, 90, 0.3);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .kpi-title {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--rich-black);
+            font-family: var(--font-heading);
+        }
+
+        .kpi-icon {
+            position: absolute;
+            right: 18px;
+            top: 20px;
+            font-size: 22px;
+            color: #1B8A5A;
+            opacity: 0.8;
+        }
+
+        .delivery-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .delivery-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(27, 138, 90, 0.35);
+        }
+
+        .route-stop {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .route-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .route-pickup {
+            background: rgba(121, 53, 79, 0.12);
+            color: var(--brand-4);
+        }
+
+        .route-dropoff {
+            background: rgba(27, 138, 90, 0.12);
+            color: var(--express-green);
+        }
+    </style>
+</head>
+
+<body style="background:#f7f8f9">
+
+    <!-- Access Denied Protection Script: runs before paint -->
+    <script>
+        (function () {
+            try {
+                const user = JSON.parse(localStorage.getItem('wmDeliveryUser') || localStorage.getItem('wmUser') || 'null');
+                if (!user || ((user.role || '').toLowerCase() !== 'delivery' && (user.role || '').toLowerCase() !== 'delivery_partner')) {
+                    alert('Access denied. Delivery Partner authentication required.');
+                    window.location.href = 'delivery-login.html';
+                }
+            } catch (e) {
+                window.location.href = 'delivery-login.html';
+            }
+        })();
+    </script>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="delivery-layout">
+        <!-- Top Fleet Bar -->
+        <header class="fleet-header">
+            <div>
+                <a href="index.html" class="logo" style="display:inline-block;margin-bottom:6px">
+                    <em>Wardrobe <span>Muse</span></em>
+                </a>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+                    <span class="rider-badge"><i class="fa-solid fa-bicycle"></i> Express Hyperlocal Courier</span>
+                    <span style="font-size:13px;color:var(--text-mid)" id="partnerVehicleDisplay">Fleet Partner</span>
+                </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:14px">
+                <div style="text-align:right">
+                    <div style="font-size:14px;font-weight:600;color:var(--rich-black)" id="partnerNameDisplay">Active
+                        Partner</div>
+                    <span style="font-size:11px;color:#2b8a3e;font-weight:700">● On Duty & Dispatched</span>
+                </div>
+                <button onclick="deliveryLogout()" class="btn btn-outline"
+                    style="padding:8px 14px;font-size:12px;color:#ff6b6b;border-color:rgba(255,107,107,0.4)">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">Assigned Dispatches</div>
+                <div class="kpi-value" id="kpiAssigned">0</div>
+                <i class="fa-solid fa-list-check kpi-icon"></i>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">In-Transit Runs</div>
+                <div class="kpi-value" id="kpiActiveRuns" style="color:#d9480f">0</div>
+                <i class="fa-solid fa-truck-fast kpi-icon"></i>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Completed Today</div>
+                <div class="kpi-value" id="kpiCompleted" style="color:#2b8a3e">0</div>
+                <i class="fa-solid fa-circle-check kpi-icon"></i>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Target ETA Metric</div>
+                <div class="kpi-value" style="color:#1B8A5A">~20 Mins</div>
+                <i class="fa-solid fa-stopwatch kpi-icon"></i>
+            </div>
+        </div>
+
+        <!-- Dispatches Section Header -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+            <h2 style="font-size:22px;margin:0;font-family:var(--font-heading)">My Assigned Deliveries</h2>
+            <button onclick="loadPartnerData()" class="btn btn-primary" style="padding:8px 16px;font-size:12px">
+                <i class="fa-solid fa-rotate"></i> Refresh Dispatches
+            </button>
+        </div>
+
+        <!-- Assignments Container -->
+        <div id="assignmentsContainer">
+            <div style="text-align:center;padding:40px;background:#fff;border-radius:12px;color:var(--text-light)">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+                <p style="margin-top:12px">Loading your delivery assignments...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        let currentPartner = null;
+
+        function getApiBase() {
+            return (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            currentPartner = JSON.parse(localStorage.getItem('wmDeliveryUser') || localStorage.getItem('wmUser') || 'null');
+            if (currentPartner) {
+                document.getElementById('partnerNameDisplay').innerText = currentPartner.name || currentPartner.email;
+            }
+            loadPartnerData();
+        });
+
+        function deliveryLogout() {
+            localStorage.removeItem('wmDeliveryUser');
+            localStorage.removeItem('wmUser');
+            localStorage.removeItem('wmAdminUser');
+            localStorage.removeItem('wmManagerUser');
+            window.location.href = 'login.html';
+        }
+
+        async function loadPartnerData() {
+            if (!currentPartner) return;
+            const uid = currentPartner.userId || currentPartner.id;
+            const api = getApiBase();
+
+            try {
+                // 1. Load Stats
+                const statsRes = await fetch(`${api}/delivery/stats?userId=${uid}`);
+                const statsData = await statsRes.json();
+                if (statsData.success && statsData.stats) {
+                    const s = statsData.stats;
+                    document.getElementById('kpiAssigned').innerText = s.totalAssigned || 0;
+                    document.getElementById('kpiActiveRuns').innerText = s.activeRuns || 0;
+                    document.getElementById('kpiCompleted').innerText = s.completedDeliveries || 0;
+                    if (s.partnerName) document.getElementById('partnerNameDisplay').innerText = s.partnerName;
+                    if (s.vehicleType) document.getElementById('partnerVehicleDisplay').innerText = `Vehicle: ${s.vehicleType}`;
+                }
+
+                // 2. Load Assignments
+                const assignRes = await fetch(`${api}/delivery/assignments?userId=${uid}`);
+                const assignData = await assignRes.json();
+                const container = document.getElementById('assignmentsContainer');
+
+                if (assignData.success && assignData.assignments && assignData.assignments.length > 0) {
+                    container.innerHTML = assignData.assignments.map(d => {
+                        const isExpress = (d.deliveryType || '').toLowerCase().includes('express');
+                        const statusClass = (d.deliveryStatus || d.status || 'Assigned').toLowerCase().replace(/[\s_]+/g, '-');
+                        const payMethod = (d.paymentMethod || 'COD').toUpperCase();
+                        const payStatus = (d.paymentStatus || 'PENDING').toUpperCase();
+                        const isCodPending = payMethod.includes('COD') && payStatus === 'PENDING';
+                        const orderRef = d.orderCode || d.orderId;
+                        return `
+                            <div class="delivery-card">
+                                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+                                    <div>
+                                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                                            <h3 style="margin:0;font-size:18px">Order #${orderRef}</h3>
+                                            <span class="badge ${isExpress ? 'badge-express' : 'badge-store'}">
+                                                <i class="fa-solid ${isExpress ? 'fa-bolt' : 'fa-truck'}"></i> ${isExpress ? 'Express (Target ~20m)' : 'Standard'}
+                                            </span>
+                                            <span class="badge" style="background:${payStatus === 'PAID' ? '#d3f9d8' : '#fff3cd'};color:${payStatus === 'PAID' ? '#1b7a34' : '#856404'}">
+                                                ${payMethod} · ${payStatus}
+                                            </span>
+                                        </div>
+                                        <span style="font-size:12px;color:var(--text-light)">Dispatched via ${d.partnerName || 'Wardrobe Muse Fleet'}</span>
+                                    </div>
+                                    <div style="text-align:right">
+                                        <span class="status-pill status-${statusClass}" style="font-size:12px;padding:5px 12px">
+                                            ${d.deliveryStatus || d.status || 'Assigned'}
+                                        </span>
+                                        <div style="font-size:13px;font-weight:700;color:var(--rich-black);margin-top:4px">
+                                            ${isCodPending ? 'Collect Cash: ' : 'Amount: '}₹${Number(d.totalAmount || 0).toLocaleString('en-IN')}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Route stops -->
+                                <div style="background:#faf8f5;border-radius:10px;padding:16px;margin-bottom:18px">
+                                    <div class="route-stop">
+                                        <div class="route-icon route-pickup"><i class="fa-solid fa-store"></i></div>
+                                        <div>
+                                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--brand-4)">Pickup Boutique</div>
+                                            <div style="font-weight:600;font-size:14px;color:var(--rich-black)">${d.storeName || 'Downtown Boutique'}</div>
+                                            <div style="font-size:12.5px;color:var(--text-mid)">${d.storeAddress || 'Downtown Fashion Avenue'}</div>
+                                        </div>
+                                    </div>
+                                    <div style="border-left:2px dashed rgba(197,160,89,0.4);height:16px;margin-left:15px"></div>
+                                    <div class="route-stop" style="margin-bottom:0">
+                                        <div class="route-icon route-dropoff"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div>
+                                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--express-green)">Customer Drop-Off</div>
+                                            <div style="font-weight:600;font-size:14px;color:var(--rich-black)">${d.customerName || 'Customer'} (📞 ${d.customerPhone || 'Verified Contact'})</div>
+                                            <div style="font-size:12.5px;color:var(--text-mid)">${d.deliveryAddress || d.shippingAddress || 'Customer Address on Record'}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+                                    ${isCodPending ? `<button class="btn btn-gold" style="padding:8px 16px;font-size:12px" onclick="confirmCodCashCollected('${orderRef}')"><i class="fa-solid fa-hand-holding-dollar"></i> Confirm Cash Collected (COD)</button>` : ''}
+                                    <button class="btn btn-outline" style="padding:8px 16px;font-size:12px" onclick="updateDeliveryStatus(${d.deliveryId || d.id}, 'Accepted')">
+                                        <i class="fa-solid fa-check"></i> Accept Run
+                                    </button>
+                                    <button class="btn btn-outline" style="padding:8px 16px;font-size:12px;color:#f08c00;border-color:#f08c00" onclick="updateDeliveryStatus(${d.deliveryId || d.id}, 'Out for Delivery')">
+                                        <i class="fa-solid fa-truck-fast"></i> Out for Delivery
+                                    </button>
+                                    <button class="btn btn-primary" style="padding:8px 18px;font-size:12px;background:linear-gradient(135deg, #1B8A5A, #0c5634)" onclick="updateDeliveryStatus(${d.deliveryId || d.id}, 'Delivered')">
+                                        <i class="fa-solid fa-circle-check"></i> Confirm Delivered
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = `
+                        <div style="text-align:center;padding:48px 20px;background:#fff;border-radius:12px;border:1px solid var(--border-subtle)">
+                            <i class="fa-solid fa-clipboard-check fa-3x" style="color:var(--gold);margin-bottom:12px"></i>
+                            <h3 style="font-size:18px;margin-bottom:6px">No Deliveries Currently Assigned</h3>
+                            <p style="font-size:13px;color:var(--text-light);max-width:400px;margin:0 auto">
+                                You are on active standby. New express boutique orders assigned to you by the Admin will appear here in real time.
+                            </p>
+                        </div>
+                    `;
+                }
+
+            } catch (err) {
+                console.error("Partner data load error", err);
+                showToast("Failed to connect to backend server.", "fa-circle-xmark");
+            }
+        }
+
+        async function confirmCodCashCollected(orderCode) {
+            if (!currentPartner) return;
+            if (!confirm(`Confirm you have collected full Cash on Delivery (COD) payment for Order #${orderCode}?`)) return;
+            const uid = currentPartner.userId || currentPartner.id;
+            const api = getApiBase();
+            try {
+                const res = await fetch(`${api}/payment/cod/confirm-collection/${encodeURIComponent(orderCode)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Partner-Id': uid },
+                    body: JSON.stringify({ partnerId: uid, note: 'Cash collected at doorstep by assigned delivery partner' })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`COD payment collected & verified for #${orderCode}!`, 'fa-circle-check');
+                    loadPartnerData();
+                } else {
+                    showToast(data.message || 'Could not confirm COD cash collection.', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                showToast('Failed to connect to backend.', 'fa-circle-xmark');
+            }
+        }
+
+        async function updateDeliveryStatus(deliveryId, newStatus) {
+            if (!currentPartner) return;
+            const uid = currentPartner.userId || currentPartner.id;
+            const api = getApiBase();
+
+            try {
+                const res = await fetch(`${api}/delivery/assignments/${deliveryId}/status?userId=${uid}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Delivery status updated to "${newStatus}"! Order status synchronized.`, 'fa-circle-check');
+                    loadPartnerData();
+                } else {
+                    showToast(data.message || 'Status update failed.', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                console.error(e);
+                showToast('Failed to connect to backend.', 'fa-circle-xmark');
+            }
+        }
+    </script>
+</body>
+
+</html>

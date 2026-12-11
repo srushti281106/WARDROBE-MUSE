@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Wardrobe Muse</title>
+    <meta name="description" content="Manage your Wardrobe Muse profile, saved fit measurements, delivery addresses, and past hyperlocal orders.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .profile-sidebar-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 30px 24px;
+            border: 1.5px solid var(--border-gold);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .profile-avatar-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rich-black), var(--wine));
+            color: var(--gold);
+            font-size: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            border: 2px solid var(--gold);
+        }
+        .profile-main-panel {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+        }
+        .profile-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: none;
+            text-align: left;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .profile-nav-btn.active, .profile-nav-btn:hover {
+            background: var(--soft-ivory);
+            color: var(--wine);
+            font-weight: 600;
+        }
+        .profile-tab-section { display: none; }
+        .profile-tab-section.active { display: block; animation: fadeIn 0.3s ease; }
+        .profile-quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 14px 0 18px;
+        }
+        .address-display-card {
+            background: var(--soft-ivory);
+            border: 1.5px solid var(--border-gold);
+            padding: 22px 24px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+        }
+        .address-edit-card {
+            background: var(--white);
+            border: 1.5px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        .addr-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .addr-field label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--rich-black);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .addr-field input {
+            width: 100%;
+            margin-bottom: 0;
+        }
+        .addr-field-err {
+            display: none;
+            font-size: 11.5px;
+            color: #c92a2a;
+            margin-top: 4px;
+        }
+        .addr-field-err.visible {
+            display: block;
+        }
+        .addr-feedback {
+            display: none;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .addr-feedback.success {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e6f7ef;
+            border: 1px solid #9be2c0;
+            color: #156d47;
+        }
+        .addr-feedback.error {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffe3e3;
+            border: 1px solid #ffa8a8;
+            color: #c92a2a;
+        }
+        @media(max-width:850px){ .profile-layout{ grid-template-columns: 1fr; } }
+        @media(max-width:600px){ .addr-grid-2{ grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Wardrobe Muse Member Account Active &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile" style="color:var(--wine)"><i class="fa-solid fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner left-aligned" style="padding:40px 7%">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>My Account</span>
+        </div>
+        <span class="tagline">Client Dashboard</span>
+        <h1 id="profileHeaderName">Sophia <em>Williams</em></h1>
+    </section>
+
+    <!-- PROFILE BODY -->
+    <section style="background:var(--ivory)">
+        <div class="profile-layout">
+
+            <!-- SIDEBAR -->
+            <aside>
+                <div class="profile-sidebar-card reveal">
+                    <div class="profile-avatar-wrapper" style="position:relative;display:inline-block;margin:0 auto 16px">
+                        <div id="profileAvatarCircle" class="profile-avatar-circle" style="overflow:hidden">
+                            <i class="fa-solid fa-gem" id="profileAvatarFallback"></i>
+                            <img id="profileAvatarImg" src="" alt="Profile Photo" style="display:none;width:100%;height:100%;object-fit:cover">
+                        </div>
+                        <button type="button" class="btn-avatar-edit" onclick="switchProfileTab('tabProfileEdit', document.getElementById('navBtnProfileEdit'))" title="Change Photo" style="position:absolute;bottom:0;right:0;background:var(--gold);color:var(--rich-black);border:none;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-sm);font-size:12px">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                    </div>
+                    <h3 id="profileSidebarName" style="font-size:20px;color:var(--rich-black);margin-bottom:2px">Sophia Williams</h3>
+                    <p id="profileSidebarEmail" style="color:var(--text-light);font-size:13px;margin-bottom:12px">sophia@wardrobemuse.com</p>
+                    <span id="profileRoleBadge" class="badge badge-express" style="margin-bottom:12px">💎 Customer Account</span>
+
+                    <div class="profile-quick-actions">
+                        <button type="button" id="btnSidebarEditProfile" class="btn btn-outline" onclick="switchProfileTab('tabProfileEdit', document.getElementById('navBtnProfileEdit'))" style="padding:7px 12px;font-size:12px">
+                            <i class="fa-solid fa-user-pen"></i> Edit Profile
+                        </button>
+                        <button type="button" id="btnSidebarEditAddress" class="btn btn-primary" onclick="openEditAddressSection(true)" style="padding:7px 12px;font-size:12px">
+                            <i class="fa-solid fa-location-dot"></i> Edit Address
+                        </button>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:4px;text-align:left;border-top:1px solid var(--border-subtle);padding-top:16px">
+                        <button class="profile-nav-btn active" onclick="switchProfileTab('tabOrders', this)">
+                            <i class="fa-solid fa-box-archive" style="color:var(--wine)"></i> Recent Orders
+                        </button>
+                        <button id="navBtnProfileEdit" class="profile-nav-btn" onclick="switchProfileTab('tabProfileEdit', this)">
+                            <i class="fa-solid fa-user-pen" style="color:var(--gold)"></i> Edit Profile & Photo
+                        </button>
+                        <button id="navBtnAddresses" class="profile-nav-btn" onclick="switchProfileTab('tabAddresses', this)">
+                            <i class="fa-solid fa-location-dot" style="color:var(--wine)"></i> Saved Address
+                        </button>
+                        <button class="profile-nav-btn" onclick="switchProfileTab('tabFitProfile', this)">
+                            <i class="fa-solid fa-ruler-combined" style="color:var(--gold)"></i> Smart Fit Profile
+                        </button>
+                        <button class="profile-nav-btn" onclick="handleLogout()" style="color:#c92a2a;margin-top:8px">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN PANEL -->
+            <main class="profile-main-panel reveal">
+                
+                <!-- TAB 1: RECENT ORDERS -->
+                <div id="tabOrders" class="profile-tab-section active">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle)">
+                        <h2 style="font-size:22px;color:var(--rich-black);margin-bottom:0">Order History & Hyperlocal Delivery</h2>
+                        <a href="order-tracking.html" class="btn btn-outline" style="padding:6px 14px;font-size:12px">
+                            Live GPS Tracker
+                        </a>
+                    </div>
+                    <div id="profileOrdersContainer">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: SMART FIT PROFILE -->
+                <div id="tabFitProfile" class="profile-tab-section">
+                    <h2 style="font-size:22px;color:var(--rich-black);margin-bottom:6px">Smart Size & Fit Measurements</h2>
+                    <p style="color:var(--text-light);font-size:13.5px;margin-bottom:24px">Stored client measurements used by the Smart Stylist and Size Recommendation engine.</p>
+                    
+                    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin-bottom:24px">
+                        <div style="background:var(--soft-ivory);padding:18px;border-radius:var(--radius-sm);text-align:center">
+                            <span style="font-size:12px;color:var(--text-mid);display:block">Bust</span>
+                            <strong style="font-size:22px;color:var(--wine)">90 cm</strong>
+                        </div>
+                        <div style="background:var(--soft-ivory);padding:18px;border-radius:var(--radius-sm);text-align:center">
+                            <span style="font-size:12px;color:var(--text-mid);display:block">Waist</span>
+                            <strong style="font-size:22px;color:var(--wine)">70 cm</strong>
+                        </div>
+                        <div style="background:var(--soft-ivory);padding:18px;border-radius:var(--radius-sm);text-align:center">
+                            <span style="font-size:12px;color:var(--text-mid);display:block">Hips</span>
+                            <strong style="font-size:22px;color:var(--wine)">96 cm</strong>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--white);border:1.5px solid var(--border-gold);padding:20px;border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <span style="font-size:12px;color:var(--text-mid)">Current Calculated Fit:</span>
+                            <h3 style="font-size:24px;color:var(--wine);font-family:var(--font-heading)">Size M (Medium)</h3>
+                        </div>
+                        <a href="size-guide.html" class="btn btn-gold" style="padding:10px 18px;font-size:12.5px">
+                            Re-calculate Fit 📏
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SAVED ADDRESS & EDIT ADDRESS -->
+                <div id="tabAddresses" class="profile-tab-section">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle)">
+                        <div>
+                            <h2 style="font-size:22px;color:var(--rich-black);margin-bottom:2px">Delivery Address</h2>
+                            <p style="color:var(--text-light);font-size:13px;margin:0">Your saved address is automatically used during checkout for new orders.</p>
+                        </div>
+                        <button type="button" id="btnOpenEditAddress" class="btn btn-primary" onclick="openAddressEditForm()" style="padding:9px 18px;font-size:13px">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Address
+                        </button>
+                    </div>
+
+                    <div id="addressFeedbackBanner" class="addr-feedback" role="status" aria-live="polite"></div>
+
+                    <!-- CURRENTLY SAVED ADDRESS DISPLAY -->
+                    <div id="savedAddressDisplayCard" class="address-display-card">
+                        <div style="color:var(--text-light);font-size:13.5px">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Loading saved address...
+                        </div>
+                    </div>
+
+                    <!-- EDITABLE ADDRESS FORM (OPENED ON CLICKING EDIT ADDRESS) -->
+                    <div id="editAddressFormContainer" class="address-edit-card" style="display:none">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                            <h3 style="font-size:18px;color:var(--rich-black);margin:0;display:flex;align-items:center;gap:8px">
+                                <i class="fa-solid fa-location-dot" style="color:var(--wine)"></i> Edit Delivery Address
+                            </h3>
+                            <button type="button" onclick="cancelAddressEdit()" aria-label="Close edit address form" style="background:none;border:none;font-size:20px;color:var(--text-light);cursor:pointer">&times;</button>
+                        </div>
+
+                        <div id="addressFormError" class="addr-feedback" role="alert"></div>
+
+                        <form id="editAddressForm" onsubmit="handleSaveAddress(event)" novalidate>
+                            <input type="hidden" id="addrRecordId" value="">
+
+                            <div class="addr-grid-2">
+                                <div class="addr-field">
+                                    <label for="addrFullName">Full Name *</label>
+                                    <input type="text" id="addrFullName" placeholder="e.g. Sophia Williams" required autocomplete="name">
+                                    <div id="errAddrFullName" class="addr-field-err"></div>
+                                </div>
+                                <div class="addr-field">
+                                    <label for="addrPhone">Mobile Number (10 digits) *</label>
+                                    <input type="tel" id="addrPhone" placeholder="e.g. 9820055667" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel">
+                                    <div id="errAddrPhone" class="addr-field-err"></div>
+                                </div>
+                            </div>
+
+                            <div class="addr-grid-2">
+                                <div class="addr-field">
+                                    <label for="addrHouseNo">House / Flat Number *</label>
+                                    <input type="text" id="addrHouseNo" placeholder="e.g. Flat 402, Rose Residency" required>
+                                    <div id="errAddrHouseNo" class="addr-field-err"></div>
+                                </div>
+                                <div class="addr-field">
+                                    <label for="addrStreetArea">Street / Area *</label>
+                                    <input type="text" id="addrStreetArea" placeholder="e.g. Fashion Boulevard, Downtown" required>
+                                    <div id="errAddrStreetArea" class="addr-field-err"></div>
+                                </div>
+                            </div>
+
+                            <div class="addr-grid-2">
+                                <div class="addr-field">
+                                    <label for="addrLandmark">Landmark (Optional)</label>
+                                    <input type="text" id="addrLandmark" placeholder="e.g. Opposite City Galleria">
+                                </div>
+                                <div class="addr-field">
+                                    <label for="addrCity">City *</label>
+                                    <input type="text" id="addrCity" placeholder="e.g. Mumbai" required>
+                                    <div id="errAddrCity" class="addr-field-err"></div>
+                                </div>
+                            </div>
+
+                            <div class="addr-grid-2" style="margin-bottom:20px">
+                                <div class="addr-field">
+                                    <label for="addrState">State *</label>
+                                    <input type="text" id="addrState" placeholder="e.g. Maharashtra" required>
+                                    <div id="errAddrState" class="addr-field-err"></div>
+                                </div>
+                                <div class="addr-field">
+                                    <label for="addrPincode">PIN Code (6 digits) *</label>
+                                    <input type="text" id="addrPincode" placeholder="e.g. 400001" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="postal-code">
+                                    <div id="errAddrPincode" class="addr-field-err"></div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap">
+                                <button type="button" id="btnCancelAddress" class="btn btn-outline" onclick="cancelAddressEdit()" style="padding:10px 20px;font-size:13px">
+                                    Cancel
+                                </button>
+                                <button type="submit" id="btnSaveAddress" class="btn btn-primary" style="padding:10px 24px;font-size:13px">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Address
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 4: PERSONAL DETAILS & PROFILE PHOTO -->
+                <div id="tabProfileEdit" class="profile-tab-section">
+                    <h2 style="font-size:22px;color:var(--rich-black);margin-bottom:6px">Personal Details & Profile Photo</h2>
+                    <p style="color:var(--text-light);font-size:13.5px;margin-bottom:24px">Manage your personal information and account avatar across Wardrobe Muse.</p>
+
+                    <!-- SECTION A: PROFILE PHOTO (GALLERY & SELFIE CAMERA) -->
+                    <div style="background:var(--soft-ivory);border:1.5px solid var(--border-gold);border-radius:var(--radius-md);padding:24px;margin-bottom:28px">
+                        <h3 style="font-size:17px;color:var(--rich-black);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+                            <i class="fa-solid fa-camera" style="color:var(--wine)"></i> Profile Photo
+                        </h3>
+                        
+                        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+                            <div style="width:100px;height:100px;border-radius:50%;overflow:hidden;border:2.5px solid var(--gold);box-shadow:var(--shadow-sm);background:#fff;display:flex;align-items:center;justify-content:center">
+                                <img id="tabPhotoCurrentImg" src="" alt="Profile Preview" style="width:100%;height:100%;object-fit:cover;display:none">
+                                <i id="tabPhotoCurrentFallback" class="fa-solid fa-user" style="font-size:36px;color:var(--dusty-rose)"></i>
+                            </div>
+
+                            <div style="flex:1;min-width:240px">
+                                <p style="font-size:13px;color:var(--text-mid);margin-bottom:12px">
+                                    Upload a portrait photo from your device gallery or take an instant selfie with your front-facing camera.
+                                    <br><span style="font-size:11.5px;color:var(--text-light)">Supported formats: PNG, JPG, JPEG, WEBP · Max size: 5MB</span>
+                                </p>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                                    <button type="button" class="btn btn-outline" onclick="triggerGalleryUpload()" style="padding:9px 18px;font-size:12.5px">
+                                        <i class="fa-solid fa-image" style="color:var(--wine);margin-right:6px"></i> Upload from Gallery
+                                    </button>
+                                    <button type="button" class="btn btn-gold" onclick="openSelfieCamera()" style="padding:9px 18px;font-size:12.5px">
+                                        <i class="fa-solid fa-camera" style="margin-right:6px"></i> Take a Selfie
+                                    </button>
+                                    <input type="file" id="galleryFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" onchange="handleGalleryFileSelect(event)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LIVE SELFIE CAMERA CONTAINER -->
+                        <div id="selfieCameraContainer" style="display:none;background:#0C0C14;padding:20px;border-radius:var(--radius-md);margin-top:16px;text-align:center">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#fff">
+                                <strong style="font-size:14px;color:var(--gold-light)"><i class="fa-solid fa-video"></i> Live Front Camera</strong>
+                                <button type="button" onclick="closeSelfieCamera()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">&times;</button>
+                            </div>
+                            <video id="selfieVideo" autoplay playsinline style="width:100%;max-width:380px;height:260px;object-fit:cover;border-radius:var(--radius-sm);background:#000;border:2px solid var(--border-gold);margin:0 auto 14px;display:block"></video>
+                            <canvas id="selfieCanvas" style="display:none"></canvas>
+                            <div style="display:flex;justify-content:center;gap:12px">
+                                <button type="button" class="btn btn-gold" onclick="captureSelfieSnapshot()" style="padding:10px 22px;font-size:13px">
+                                    <i class="fa-solid fa-circle-dot"></i> Capture Photo
+                                </button>
+                                <button type="button" class="btn btn-outline" onclick="closeSelfieCamera()" style="border-color:#fff;color:#fff;padding:10px 18px;font-size:13px">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STAGED PREVIEW & CONFIRMATION (BEFORE SAVING) -->
+                        <div id="photoStagedPreviewBox" style="display:none;background:var(--white);border:1.5px dashed var(--gold);padding:18px;border-radius:var(--radius-md);margin-top:16px;text-align:center">
+                            <span style="font-size:12px;font-weight:700;color:var(--wine);display:block;margin-bottom:10px">Photo Preview — Ready to Save</span>
+                            <img id="photoStagedImg" src="" alt="Staged Preview" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:var(--shadow-sm);margin:0 auto 14px;display:block">
+                            <div style="display:flex;justify-content:center;gap:12px">
+                                <button type="button" id="btnSaveStagedPhoto" class="btn btn-primary" onclick="saveProfilePhoto()" style="padding:9px 20px;font-size:12.5px">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Photo
+                                </button>
+                                <button type="button" class="btn btn-outline" onclick="cancelPhotoSelection()" style="padding:9px 18px;font-size:12.5px">
+                                    <i class="fa-solid fa-xmark"></i> Cancel
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ERROR NOTIFICATION -->
+                        <div id="photoErrorNotice" style="display:none;margin-top:14px;padding:10px 14px;background:#ffe3e3;border:1px solid #ffa8a8;border-radius:var(--radius-sm);color:#c92a2a;font-size:13px"></div>
+                    </div>
+
+                    <!-- SECTION B: PERSONAL DETAILS FORM -->
+                    <div style="background:var(--white);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:24px">
+                        <h3 style="font-size:17px;color:var(--rich-black);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+                            <i class="fa-solid fa-id-card" style="color:var(--wine)"></i> Account Information
+                        </h3>
+                        <form id="personalDetailsForm" onsubmit="handleSavePersonalDetails(event)">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+                                <div>
+                                    <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:6px">First Name *</label>
+                                    <input type="text" id="editFirstName" required style="width:100%;margin-bottom:0">
+                                </div>
+                                <div>
+                                    <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:6px">Last Name</label>
+                                    <input type="text" id="editLastName" style="width:100%;margin-bottom:0">
+                                </div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+                                <div>
+                                    <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:6px">Email Address (Account ID)</label>
+                                    <input type="email" id="editEmail" disabled style="width:100%;background:#f1f3f5;color:#495057;cursor:not-allowed;margin-bottom:0">
+                                </div>
+                                <div>
+                                    <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:6px">Mobile Number *</label>
+                                    <input type="tel" id="editPhone" required style="width:100%;margin-bottom:0">
+                                </div>
+                            </div>
+                            <div style="margin-bottom:20px;padding:12px;background:var(--soft-ivory);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:space-between">
+                                <div>
+                                    <span style="font-size:12px;color:var(--text-light);display:block">Authenticated Role</span>
+                                    <strong style="color:var(--rich-black);font-size:13.5px">Customer Account (Protected)</strong>
+                                </div>
+                                <span class="badge badge-express">💎 Verified Client</span>
+                            </div>
+                            <div style="text-align:right">
+                                <button type="submit" id="btnSaveDetails" class="btn btn-primary" style="padding:10px 24px;font-size:13px">
+                                    <i class="fa-solid fa-check"></i> Save Personal Details
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+        let currentUser = null;
+        let savedAddress = null;
+        let stagedPhotoData = null;
+        let cameraStream = null;
+
+        function switchProfileTab(tabId, btn) {
+            document.querySelectorAll('.profile-tab-section').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.profile-nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId)?.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        async function initUserProfile() {
+            try {
+                currentUser = JSON.parse(localStorage.getItem('wmUser'));
+            } catch(e) {}
+
+            // Try fetching freshest user record from MySQL
+            if (currentUser && currentUser.id) {
+                try {
+                    const res = await fetch(`${API_BASE}/users/${currentUser.id}`);
+                    if (res.ok) {
+                        const dbUser = await res.json();
+                        currentUser = Object.assign({}, currentUser, dbUser);
+                        // Compose full name if needed
+                        if (!currentUser.name) {
+                            currentUser.name = `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim();
+                        }
+                        localStorage.setItem('wmUser', JSON.stringify(currentUser));
+                    }
+                } catch(e) {}
+            }
+
+            if (!currentUser) {
+                currentUser = {
+                    id: 1,
+                    firstName: 'Sophia',
+                    lastName: 'Williams',
+                    name: 'Sophia Williams',
+                    email: 'sophia@wardrobemuse.com',
+                    phone: '+91 98200 55667',
+                    role: 'customer',
+                    profileImage: null
+                };
+            }
+
+            // Sync UI with user
+            updateUserDisplay();
+            attachAddressInputRestrictions();
+            await loadSavedAddress();
+            renderProfileOrders();
+
+            const tabParam = new URLSearchParams(window.location.search).get('tab');
+            if (tabParam === 'address') {
+                openEditAddressSection(true);
+            } else if (tabParam === 'edit') {
+                switchProfileTab('tabProfileEdit', document.getElementById('navBtnProfileEdit'));
+            }
+        }
+
+        function openEditAddressSection(openEditorImmediately) {
+            switchProfileTab('tabAddresses', document.getElementById('navBtnAddresses'));
+            if (openEditorImmediately) {
+                openAddressEditForm();
+            }
+        }
+
+        function escapeAddrHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function attachAddressInputRestrictions() {
+            const phoneEl = document.getElementById('addrPhone');
+            const pinEl = document.getElementById('addrPincode');
+            const restrictDigits = (el, maxLen, errId, label) => {
+                if (!el) return;
+                el.addEventListener('input', () => {
+                    const raw = el.value;
+                    const cleaned = raw.replace(/\D/g, '').slice(0, maxLen);
+                    if (raw !== cleaned) el.value = cleaned;
+                    const errEl = document.getElementById(errId);
+                    if (errEl) {
+                        if (/[^0-9]/.test(raw)) {
+                            errEl.textContent = `${label} must contain digits only (0-9).`;
+                            errEl.classList.add('visible');
+                        } else if (cleaned.length > 0 && cleaned.length < maxLen) {
+                            errEl.textContent = `${label} must be exactly ${maxLen} digits.`;
+                            errEl.classList.add('visible');
+                        } else {
+                            errEl.textContent = '';
+                            errEl.classList.remove('visible');
+                        }
+                    }
+                });
+            };
+            restrictDigits(phoneEl, 10, 'errAddrPhone', 'Mobile Number');
+            restrictDigits(pinEl, 6, 'errAddrPincode', 'PIN Code');
+        }
+
+        async function loadSavedAddress() {
+            if (!currentUser || !currentUser.id) {
+                renderSavedAddressCard(null);
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/users/${currentUser.id}/address`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success && data.hasAddress && data.address) {
+                        savedAddress = data.address;
+                        renderSavedAddressCard(savedAddress);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to load saved address:', e);
+            }
+            savedAddress = null;
+            renderSavedAddressCard(null);
+        }
+
+        function renderSavedAddressCard(addr) {
+            const card = document.getElementById('savedAddressDisplayCard');
+            if (!card) return;
+
+            if (!addr) {
+                card.innerHTML = `
+                    <div style="text-align:center;padding:12px 8px">
+                        <i class="fa-solid fa-map-location-dot" style="font-size:28px;color:var(--dusty-rose);margin-bottom:8px;display:block"></i>
+                        <strong style="display:block;font-size:15px;color:var(--rich-black);margin-bottom:4px">No Saved Address Yet</strong>
+                        <p style="font-size:13px;color:var(--text-light);margin-bottom:14px">Add your delivery address so it auto-fills during checkout.</p>
+                        <button type="button" class="btn btn-primary" onclick="openAddressEditForm()" style="padding:8px 18px;font-size:12.5px">
+                            <i class="fa-solid fa-plus"></i> Add / Edit Address
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const landmarkHtml = addr.landmark
+                ? `<div style="font-size:13px;color:var(--text-mid);margin-bottom:4px"><strong>Landmark:</strong> ${escapeAddrHtml(addr.landmark)}</div>`
+                : '';
+
+            card.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+                    <div>
+                        <span class="badge badge-express" style="margin-bottom:6px;display:inline-block"><i class="fa-solid fa-location-dot"></i> Saved Primary Address</span>
+                        <h3 id="displayAddrFullName" style="font-size:17px;color:var(--rich-black);margin:4px 0 2px">${escapeAddrHtml(addr.fullName || currentUser.name || '')}</h3>
+                        <div id="displayAddrPhone" style="font-size:13px;color:var(--wine);font-weight:600"><i class="fa-solid fa-phone" style="margin-right:5px"></i>${escapeAddrHtml(addr.phone || '')}</div>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="openAddressEditForm()" style="padding:7px 14px;font-size:12px">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+                </div>
+                <div id="displayAddrLine1" style="font-size:14px;color:var(--rich-black);margin-bottom:4px">
+                    ${escapeAddrHtml(addr.houseNo || '')}${addr.houseNo && addr.streetArea && addr.streetArea !== addr.houseNo ? ', ' + escapeAddrHtml(addr.streetArea) : (!addr.houseNo ? escapeAddrHtml(addr.streetArea || addr.addressLine || '') : '')}
+                </div>
+                ${landmarkHtml}
+                <div id="displayAddrCityStatePin" style="font-size:13.5px;color:var(--text-mid);font-weight:500">
+                    ${escapeAddrHtml(addr.city || '')}${addr.state ? ', ' + escapeAddrHtml(addr.state) : ''}${addr.pincode ? ' — ' + escapeAddrHtml(addr.pincode) : ''}
+                </div>
+            `;
+        }
+
+        function clearAddressFormErrors() {
+            ['errAddrFullName', 'errAddrPhone', 'errAddrHouseNo', 'errAddrStreetArea', 'errAddrCity', 'errAddrState', 'errAddrPincode'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.textContent = ''; el.classList.remove('visible'); }
+            });
+            const formErr = document.getElementById('addressFormError');
+            if (formErr) { formErr.className = 'addr-feedback'; formErr.textContent = ''; }
+        }
+
+        function showAddressFieldError(id, msg) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = msg;
+                el.classList.add('visible');
+            }
+        }
+
+        function openAddressEditForm() {
+            clearAddressFormErrors();
+            const feedback = document.getElementById('addressFeedbackBanner');
+            if (feedback) { feedback.className = 'addr-feedback'; feedback.textContent = ''; }
+
+            const defaultFullName = currentUser ? (currentUser.name || `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim()) : '';
+            const defaultDigits = currentUser && currentUser.phone ? String(currentUser.phone).replace(/\D/g, '').slice(-10) : '';
+
+            document.getElementById('addrRecordId').value = savedAddress && savedAddress.id ? savedAddress.id : '';
+            document.getElementById('addrFullName').value = (savedAddress && savedAddress.fullName) ? savedAddress.fullName : defaultFullName;
+            document.getElementById('addrPhone').value = (savedAddress && savedAddress.phone) ? String(savedAddress.phone).replace(/\D/g, '').slice(-10) : defaultDigits;
+            document.getElementById('addrHouseNo').value = (savedAddress && savedAddress.houseNo) ? savedAddress.houseNo : '';
+            document.getElementById('addrStreetArea').value = (savedAddress && savedAddress.streetArea) ? savedAddress.streetArea : '';
+            document.getElementById('addrLandmark').value = (savedAddress && savedAddress.landmark) ? savedAddress.landmark : '';
+            document.getElementById('addrCity').value = (savedAddress && savedAddress.city) ? savedAddress.city : '';
+            document.getElementById('addrState').value = (savedAddress && savedAddress.state) ? savedAddress.state : '';
+            document.getElementById('addrPincode').value = (savedAddress && savedAddress.pincode) ? String(savedAddress.pincode).replace(/\D/g, '').slice(0, 6) : '';
+
+            const formBox = document.getElementById('editAddressFormContainer');
+            if (formBox) {
+                formBox.style.display = 'block';
+                formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function cancelAddressEdit() {
+            clearAddressFormErrors();
+            const formBox = document.getElementById('editAddressFormContainer');
+            if (formBox) formBox.style.display = 'none';
+        }
+
+        async function handleSaveAddress(event) {
+            event.preventDefault();
+            clearAddressFormErrors();
+
+            if (!currentUser || !currentUser.id) {
+                showToast('Please sign in to update your address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            const fullName = document.getElementById('addrFullName')?.value.trim() || '';
+            const phone = document.getElementById('addrPhone')?.value.trim() || '';
+            const houseNo = document.getElementById('addrHouseNo')?.value.trim() || '';
+            const streetArea = document.getElementById('addrStreetArea')?.value.trim() || '';
+            const landmark = document.getElementById('addrLandmark')?.value.trim() || '';
+            const city = document.getElementById('addrCity')?.value.trim() || '';
+            const state = document.getElementById('addrState')?.value.trim() || '';
+            const pincode = document.getElementById('addrPincode')?.value.trim() || '';
+            const recordId = document.getElementById('addrRecordId')?.value.trim() || '';
+
+            let hasError = false;
+            if (!fullName) { showAddressFieldError('errAddrFullName', 'Full Name is required.'); hasError = true; }
+            if (!/^[0-9]{10}$/.test(phone)) { showAddressFieldError('errAddrPhone', 'Mobile Number must be exactly 10 digits (0-9 only).'); hasError = true; }
+            if (!houseNo) { showAddressFieldError('errAddrHouseNo', 'House/Flat Number is required.'); hasError = true; }
+            if (!streetArea) { showAddressFieldError('errAddrStreetArea', 'Street/Area is required.'); hasError = true; }
+            if (!city) { showAddressFieldError('errAddrCity', 'City is required.'); hasError = true; }
+            if (!state) { showAddressFieldError('errAddrState', 'State is required.'); hasError = true; }
+            if (!/^[0-9]{6}$/.test(pincode)) { showAddressFieldError('errAddrPincode', 'PIN Code must be exactly 6 digits (0-9 only).'); hasError = true; }
+
+            if (hasError) {
+                const formErr = document.getElementById('addressFormError');
+                if (formErr) {
+                    formErr.className = 'addr-feedback error';
+                    formErr.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please fix the highlighted address fields before saving.';
+                }
+                return;
+            }
+
+            const btn = document.getElementById('btnSaveAddress');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving Address...';
+            }
+
+            try {
+                const payload = {
+                    requesterUserId: currentUser.id,
+                    fullName,
+                    phone,
+                    houseNo,
+                    streetArea,
+                    landmark,
+                    city,
+                    state,
+                    pincode
+                };
+                if (recordId) payload.id = Number(recordId);
+
+                const res = await fetch(`${API_BASE}/users/${currentUser.id}/address`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-User-Id': String(currentUser.id)
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success && data.address) {
+                    savedAddress = data.address;
+                    renderSavedAddressCard(savedAddress);
+                    cancelAddressEdit();
+
+                    const feedback = document.getElementById('addressFeedbackBanner');
+                    if (feedback) {
+                        feedback.className = 'addr-feedback success';
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> Address updated successfully!';
+                    }
+                    showToast('Address updated successfully!', 'fa-circle-check');
+                } else {
+                    const errMsg = data.message || 'Unable to save address. Please try again.';
+                    const formErr = document.getElementById('addressFormError');
+                    if (formErr) {
+                        formErr.className = 'addr-feedback error';
+                        formErr.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${escapeAddrHtml(errMsg)}`;
+                    }
+                    showToast(errMsg, 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                console.error('Address update error:', err);
+                const errMsg = 'Unable to connect to the server to update your address. Please try again.';
+                const formErr = document.getElementById('addressFormError');
+                if (formErr) {
+                    formErr.className = 'addr-feedback error';
+                    formErr.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${errMsg}`;
+                }
+                showToast(errMsg, 'fa-circle-xmark');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Address';
+                }
+            }
+        }
+
+        function updateUserDisplay() {
+            if (!currentUser) return;
+
+            const fullName = currentUser.name || `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim() || 'Valued Client';
+            const email = currentUser.email || '';
+            const phone = currentUser.phone || '';
+
+            // Header & Sidebar
+            const hName = document.getElementById('profileHeaderName');
+            const sName = document.getElementById('profileSidebarName');
+            const sEmail = document.getElementById('profileSidebarEmail');
+            const sBadge = document.getElementById('profileRoleBadge');
+
+            if (hName) hName.innerHTML = `${fullName}`;
+            if (sName) sName.textContent = fullName;
+            if (sEmail) sEmail.textContent = email;
+            if (sBadge) {
+                if (currentUser.role === 'admin') {
+                    sBadge.innerHTML = '👑 Administrator';
+                    sBadge.style.background = '#5C061C';
+                } else {
+                    sBadge.innerHTML = '💎 Customer Account';
+                }
+            }
+
+            // Profile Photos (Sidebar and Tab)
+            const photoUrl = currentUser.profileImage;
+            const sidebarImg = document.getElementById('profileAvatarImg');
+            const sidebarFallback = document.getElementById('profileAvatarFallback');
+            const tabImg = document.getElementById('tabPhotoCurrentImg');
+            const tabFallback = document.getElementById('tabPhotoCurrentFallback');
+
+            if (photoUrl) {
+                if (sidebarImg) { sidebarImg.src = photoUrl; sidebarImg.style.display = 'block'; }
+                if (sidebarFallback) { sidebarFallback.style.display = 'none'; }
+                if (tabImg) { tabImg.src = photoUrl; tabImg.style.display = 'block'; }
+                if (tabFallback) { tabFallback.style.display = 'none'; }
+            } else {
+                if (sidebarImg) { sidebarImg.style.display = 'none'; }
+                if (sidebarFallback) { sidebarFallback.style.display = 'block'; }
+                if (tabImg) { tabImg.style.display = 'none'; }
+                if (tabFallback) { tabFallback.style.display = 'block'; }
+            }
+
+            // Edit Form Inputs
+            const editFirst = document.getElementById('editFirstName');
+            const editLast = document.getElementById('editLastName');
+            const editEmail = document.getElementById('editEmail');
+            const editPhone = document.getElementById('editPhone');
+
+            if (editFirst) editFirst.value = currentUser.firstName || fullName.split(' ')[0] || '';
+            if (editLast) editLast.value = currentUser.lastName || (fullName.split(' ').slice(1).join(' ')) || '';
+            if (editEmail) editEmail.value = email;
+            if (editPhone) editPhone.value = phone;
+        }
+
+        // ==========================================
+        // PHOTO UPLOAD: GALLERY SELECTION
+        // ==========================================
+        function triggerGalleryUpload() {
+            clearPhotoError();
+            closeSelfieCamera();
+            document.getElementById('galleryFileInput')?.click();
+        }
+
+        function handleGalleryFileSelect(event) {
+            clearPhotoError();
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            // Supported format validation
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif'];
+            if (!validTypes.includes(file.type.toLowerCase())) {
+                showPhotoError('Unsupported image format. Please select a PNG, JPG, JPEG, or WEBP image.');
+                event.target.value = '';
+                return;
+            }
+
+            // Max size validation (5MB)
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                showPhotoError(`Image is too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Maximum allowed size is 5MB.`);
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                stagePhotoForPreview(e.target.result);
+            };
+            reader.onerror = function() {
+                showPhotoError('Could not read the selected image file. Please try again.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // PHOTO UPLOAD: SELFIE CAMERA
+        // ==========================================
+        async function openSelfieCamera() {
+            clearPhotoError();
+            cancelPhotoSelection();
+
+            const cameraBox = document.getElementById('selfieCameraContainer');
+            const video = document.getElementById('selfieVideo');
+            if (!cameraBox || !video) return;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showPhotoError('Camera access is not supported by your current browser. Please upload from your gallery instead.');
+                return;
+            }
+
+            try {
+                cameraBox.style.display = 'block';
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user',
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    },
+                    audio: false
+                });
+                video.srcObject = cameraStream;
+                await video.play();
+                showToast('Camera active. Position your face and tap Capture! 📸', 'fa-camera');
+            } catch (err) {
+                console.error('Camera access error:', err);
+                cameraBox.style.display = 'none';
+                let msg = 'Could not access device camera.';
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    msg = 'Camera permission was denied. Please allow camera access in browser permissions or upload from gallery.';
+                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    msg = 'No camera device found on this system. Please upload from gallery.';
+                }
+                showPhotoError(msg);
+            }
+        }
+
+        function captureSelfieSnapshot() {
+            const video = document.getElementById('selfieVideo');
+            const canvas = document.getElementById('selfieCanvas');
+            if (!video || !canvas) return;
+
+            const width = video.videoWidth || 480;
+            const height = video.videoHeight || 360;
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            closeSelfieCamera();
+            stagePhotoForPreview(dataUrl);
+            showToast('Selfie captured! Review preview below and tap Save Photo ✨', 'fa-camera-retro');
+        }
+
+        function closeSelfieCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            const video = document.getElementById('selfieVideo');
+            if (video) video.srcObject = null;
+            const cameraBox = document.getElementById('selfieCameraContainer');
+            if (cameraBox) cameraBox.style.display = 'none';
+        }
+
+        // ==========================================
+        // PHOTO STAGING & PERSISTENCE
+        // ==========================================
+        function stagePhotoForPreview(dataUrl) {
+            stagedPhotoData = dataUrl;
+            const previewBox = document.getElementById('photoStagedPreviewBox');
+            const previewImg = document.getElementById('photoStagedImg');
+            if (previewBox && previewImg) {
+                previewImg.src = dataUrl;
+                previewBox.style.display = 'block';
+                previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function cancelPhotoSelection() {
+            stagedPhotoData = null;
+            const fileInput = document.getElementById('galleryFileInput');
+            if (fileInput) fileInput.value = '';
+            const previewBox = document.getElementById('photoStagedPreviewBox');
+            if (previewBox) previewBox.style.display = 'none';
+            closeSelfieCamera();
+            clearPhotoError();
+        }
+
+        async function saveProfilePhoto() {
+            if (!stagedPhotoData) {
+                showPhotoError('No photo selected to save.');
+                return;
+            }
+            if (!currentUser || !currentUser.id) {
+                showPhotoError('User account not found. Please log in.');
+                return;
+            }
+
+            const saveBtn = document.getElementById('btnSaveStagedPhoto');
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving to Database...';
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/users/${currentUser.id}/avatar`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ profileImage: stagedPhotoData })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    currentUser.profileImage = stagedPhotoData;
+                    localStorage.setItem('wmUser', JSON.stringify(currentUser));
+                    updateUserDisplay();
+                    cancelPhotoSelection();
+                    showToast('Profile photo updated successfully! 💎', 'fa-circle-check');
+                } else {
+                    showPhotoError(data.message || 'Failed to save profile photo to backend.');
+                }
+            } catch (err) {
+                console.error(err);
+                // Save locally if offline
+                currentUser.profileImage = stagedPhotoData;
+                localStorage.setItem('wmUser', JSON.stringify(currentUser));
+                updateUserDisplay();
+                cancelPhotoSelection();
+                showToast('Profile photo saved locally! ✨', 'fa-circle-check');
+            } finally {
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Photo';
+                }
+            }
+        }
+
+        function showPhotoError(msg) {
+            const errBox = document.getElementById('photoErrorNotice');
+            if (errBox) {
+                errBox.textContent = msg;
+                errBox.style.display = 'block';
+            }
+        }
+
+        function clearPhotoError() {
+            const errBox = document.getElementById('photoErrorNotice');
+            if (errBox) {
+                errBox.textContent = '';
+                errBox.style.display = 'none';
+            }
+        }
+
+        // ==========================================
+        // PERSONAL DETAILS FORM SUBMISSION
+        // ==========================================
+        async function handleSavePersonalDetails(event) {
+            event.preventDefault();
+            if (!currentUser || !currentUser.id) return;
+
+            const first = document.getElementById('editFirstName')?.value.trim();
+            const last = document.getElementById('editLastName')?.value.trim();
+            const phone = document.getElementById('editPhone')?.value.trim();
+
+            if (!first || !phone) {
+                showToast('First name and phone number are required.', 'fa-circle-exclamation');
+                return;
+            }
+
+            const btn = document.getElementById('btnSaveDetails');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/users/${currentUser.id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        firstName: first,
+                        lastName: last,
+                        phone: phone
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    currentUser.firstName = first;
+                    currentUser.lastName = last;
+                    currentUser.name = `${first} ${last}`.trim();
+                    currentUser.phone = phone;
+                    localStorage.setItem('wmUser', JSON.stringify(currentUser));
+                    updateUserDisplay();
+                    showToast('Personal details updated in MySQL! 💎', 'fa-circle-check');
+                } else {
+                    showToast(data.message || 'Failed to update personal details.', 'fa-triangle-exclamation');
+                }
+            } catch (err) {
+                currentUser.firstName = first;
+                currentUser.lastName = last;
+                currentUser.name = `${first} ${last}`.trim();
+                currentUser.phone = phone;
+                localStorage.setItem('wmUser', JSON.stringify(currentUser));
+                updateUserDisplay();
+                showToast('Details updated! ✨', 'fa-circle-check');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Personal Details';
+                }
+            }
+        }
+
+        // ==========================================
+        // RECENT ORDERS RENDERING
+        // ==========================================
+        async function renderProfileOrders() {
+            const container = document.getElementById('profileOrdersContainer');
+            if (!container) return;
+
+            const currentUserId = currentUser && currentUser.id ? currentUser.id : 1;
+            let orders = [];
+
+            try {
+                const res = await fetch(`${API_BASE}/orders?userId=${currentUserId}`);
+                if (res.ok) {
+                    const dbOrders = await res.json();
+                    if (Array.isArray(dbOrders)) {
+                        orders = dbOrders;
+                    }
+                }
+            } catch (e) {}
+
+            if (orders.length === 0 && (!currentUser || currentUser.id === 1)) {
+                orders = getOrders();
+            }
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:48px 20px;background:var(--white);border-radius:var(--radius-md);border:1px dashed var(--border-gold)">
+                        <i class="fa-solid fa-bag-shopping" style="font-size:36px;color:var(--dusty-rose);margin-bottom:12px"></i>
+                        <h3 style="font-size:18px;color:var(--rich-black);margin-bottom:6px">No orders placed yet</h3>
+                        <p style="color:var(--text-light);font-size:13.5px;margin-bottom:18px">Explore our local boutique collections and enjoy ~20-minute express delivery.</p>
+                        <a href="products.html" class="btn btn-primary" style="padding:10px 22px;font-size:13px">Discover Local Boutiques</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            orders.forEach(order => {
+                const itemsCount = (order.items || []).reduce((s, i) => s + (i.qty || 1), 0) || 1;
+                const firstImg = (order.items && order.items[0]) ? (order.items[0].image || 'images/gown.jpg') : 'images/gown.jpg';
+                const statusText = order.status || 'Order Confirmed';
+                const payStatus = (order.paymentStatus || 'PENDING').toUpperCase();
+                const payMethod = (order.paymentMethod || 'COD').toUpperCase();
+                const isUpi = payMethod.includes('UPI');
+                const isCod = payMethod.includes('COD');
+
+                let statusColor = '#00875A';
+                if (statusText === 'Delivered') statusColor = '#00875A';
+                else if (statusText === 'Out for Delivery') statusColor = '#D4AF37';
+                else if (statusText === 'Shipped') statusColor = '#0052CC';
+                else if (statusText === 'Cancelled') statusColor = '#DE350B';
+                else statusColor = '#5C061C';
+
+                let payBadge = `<span style="background:#fff3cd;color:#856404;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">● PENDING</span>`;
+                if (payStatus === 'PAID_DEMO') {
+                    payBadge = `<span style="background:#e7f5ff;color:#1864ab;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">✓ PAID_DEMO (Demo Payment)</span>`;
+                } else if (payStatus === 'PAID') {
+                    payBadge = `<span style="background:#d3f9d8;color:#1b7a34;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">✓ PAID</span>`;
+                } else if (payStatus === 'REFUNDED') {
+                    payBadge = `<span style="background:#f1f3f5;color:#495057;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">REFUNDED</span>`;
+                }
+
+                const invoiceBtn = (payStatus === 'PAID' || payStatus === 'PAID_DEMO')
+                    ? `<a href="invoice.html?order=${encodeURIComponent(order.orderId)}" class="btn btn-gold" style="padding:7px 14px;font-size:12px;margin-top:6px;display:inline-block"><i class="fa-solid fa-file-invoice"></i> View Invoice</a>`
+                    : (isCod && payStatus === 'PENDING'
+                        ? `<a href="invoice.html?order=${encodeURIComponent(order.orderId)}" class="btn btn-outline" style="padding:7px 14px;font-size:12px;margin-top:6px;display:inline-block"><i class="fa-solid fa-file-invoice"></i> COD Bill (Due)</a>`
+                        : '');
+
+                html += `
+                    <div style="background:var(--white);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+                        <img src="${firstImg}" style="width:70px;height:85px;object-fit:cover;border-radius:var(--radius-sm)" alt="Order Thumbnail">
+                        <div style="flex:1;min-width:200px">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:8px">
+                                <strong style="font-size:16px;color:var(--rich-black)">Order #${order.orderId}</strong>
+                                <span class="badge" style="background:${statusColor};color:#fff;font-size:11px;padding:4px 8px">
+                                    ● ${statusText}
+                                </span>
+                            </div>
+                            <p style="color:var(--text-light);font-size:12.5px;margin-bottom:6px">
+                                ${itemsCount} items · Placed on ${order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'Today'} · ${order.paymentMethod || 'COD'} · ${payBadge}
+                            </p>
+                            <span style="font-size:12px;color:var(--wine);font-weight:600">
+                                Delivery: ${order.deliveryType || 'Express (≈20 Mins)'}
+                            </span>
+                        </div>
+                        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+                            <strong style="font-size:18px;color:var(--wine);display:block;margin-bottom:4px">₹${Number(order.totalAmount || 0).toLocaleString('en-IN')}</strong>
+                            <a href="order-tracking.html?orderId=${encodeURIComponent(order.orderId)}" class="btn btn-primary" style="padding:8px 16px;font-size:12px">
+                                <i class="fa-solid fa-truck-fast"></i> Track Live
+                            </a>
+                            ${invoiceBtn}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function handleLogout() {
+            closeSelfieCamera();
+            localStorage.removeItem('wmUser');
+            showToast('Signed out of Wardrobe Muse. See you soon! ✨', 'fa-right-from-bracket');
+            setTimeout(() => window.location.href = 'login.html', 800);
+        }
+
+        document.addEventListener('DOMContentLoaded', initUserProfile);
+    </script>
+</body>
+</html>

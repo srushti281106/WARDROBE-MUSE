@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Local Fashion | Wardrobe Muse</title>
+    <meta name="description" content="Shop women's fashion from local boutiques at Wardrobe Muse — discover dresses, tops, ethnic wear, denim, skirts, and accessories with ~20-minute local delivery.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Hyperlocal Express Delivery ~20 Mins from Local Boutiques &nbsp; ✦</span>
+        <span>Use code <strong>MUSE10</strong> for 10% Off &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-count" style="display:none">0</span>
+                </a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" style="display:none">0</span>
+                </a>
+                <a href="profile.html" title="My Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LOCATION BAR -->
+    <div class="location-bar">
+        <div class="location-info">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Boutiques Near You: <strong>3 Active Local Stores in Mumbai</strong></span>
+            <span class="store-selector-link" onclick="showToast('Velvet Silk Boutique (Downtown), Muse Studio (Midtown) & Westside Chic open for express delivery', 'fa-store')">
+                <i class="fa-solid fa-store"></i> View Stores
+            </span>
+        </div>
+        <div class="express-eta-tag">
+            <i class="fa-solid fa-bolt"></i> ~20 Min Express Available
+        </div>
+    </div>
+
+    <!-- BANNER -->
+    <section class="page-banner left-aligned" style="padding:50px 7%">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Shop All Products</span>
+        </div>
+        <span class="tagline">Local Boutique Fashion</span>
+        <h1>Women's <em>Collections</em></h1>
+        <p>Explore handcrafted dresses, tops, ethnic gowns, denim, skirts, and accessories available for direct local boutique fulfillment.</p>
+    </section>
+
+    <!-- MAIN SHOPPING SECTION -->
+    <section style="background:var(--ivory)">
+        <div class="shop-layout">
+
+            <!-- FILTER SIDEBAR -->
+            <aside class="filter-panel reveal">
+                <div class="filter-header">
+                    <h3 style="font-size:17px;font-weight:700;margin-bottom:0">Filters</h3>
+                    <button id="resetFiltersBtn" style="background:none;border:none;color:var(--wine);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline">Reset All</button>
+                </div>
+
+                <!-- Local Boutique Filter -->
+                <div class="filter-group" style="background:var(--soft-ivory);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-gold)">
+                    <h4 style="margin-bottom:8px;color:var(--wine);display:flex;align-items:center;gap:6px">
+                        <i class="fa-solid fa-store"></i> Local Boutique
+                    </h4>
+                    <label style="margin-bottom:6px"><input type="radio" name="filterStore" class="filter-store" value="0" checked> All Boutiques</label>
+                    <label style="margin-bottom:6px"><input type="radio" name="filterStore" class="filter-store" value="1"> Velvet Silk Boutique (Downtown · 1.8km)</label>
+                    <label style="margin-bottom:6px"><input type="radio" name="filterStore" class="filter-store" value="2"> Muse Studio (Midtown · 3.2km)</label>
+                    <label style="margin-bottom:0"><input type="radio" name="filterStore" class="filter-store" value="3"> Westside Chic Boutique (4.5km)</label>
+                </div>
+
+                <!-- Stock & Express Delivery Toggles -->
+                <div class="filter-group" style="background:var(--soft-ivory);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-gold);display:flex;flex-direction:column;gap:8px">
+                    <label style="font-weight:700;color:var(--rich-black);margin-bottom:0;cursor:pointer">
+                        <input type="checkbox" id="filterInStockOnly" style="accent-color:var(--wine)">
+                        <span>📦 In Stock Only</span>
+                    </label>
+                    <label style="font-weight:700;color:var(--rich-black);margin-bottom:0;cursor:pointer">
+                        <input type="checkbox" id="filterExpressOnly" style="accent-color:var(--express-green)">
+                        <span>⚡ 20-Min Express Only</span>
+                    </label>
+                </div>
+
+                <!-- 8 Core Categories from Documentation -->
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <label><input type="checkbox" class="filter-category-all" checked> All Categories</label>
+                    <label><input type="checkbox" class="filter-category" value="dresses"> Dresses / Gowns</label>
+                    <label><input type="checkbox" class="filter-category" value="tops"> Tops & Kurtis</label>
+                    <label><input type="checkbox" class="filter-category" value="ethnic"> Ethnic Wear (Anarkali & Sarees)</label>
+                    <label><input type="checkbox" class="filter-category" value="jeans"> Jeans & Denim</label>
+                    <label><input type="checkbox" class="filter-category" value="skirts"> Skirts</label>
+                    <label><input type="checkbox" class="filter-category" value="accessories"> Accessories & Bags</label>
+                    <label><input type="checkbox" class="filter-category" value="party"> Party Wear</label>
+                    <label><input type="checkbox" class="filter-category" value="casual"> Casual & Coats</label>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h4>Rating</h4>
+                    <label><input type="radio" name="filterRating" class="filter-rating" value="0" checked> All Ratings</label>
+                    <label><input type="radio" name="filterRating" class="filter-rating" value="4.9"> ★ 4.9 & Above</label>
+                    <label><input type="radio" name="filterRating" class="filter-rating" value="4.8"> ★ 4.8 & Above</label>
+                    <label><input type="radio" name="filterRating" class="filter-rating" value="4.5"> ★ 4.5 & Above</label>
+                    <label><input type="radio" name="filterRating" class="filter-rating" value="4.0"> ★ 4.0 & Above</label>
+                </div>
+
+                <!-- Size -->
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <label><input type="checkbox" class="filter-size" value="XS"> Extra Small (XS)</label>
+                    <label><input type="checkbox" class="filter-size" value="S"> Small (S)</label>
+                    <label><input type="checkbox" class="filter-size" value="M"> Medium (M)</label>
+                    <label><input type="checkbox" class="filter-size" value="L"> Large (L)</label>
+                    <label><input type="checkbox" class="filter-size" value="XL"> Extra Large (XL)</label>
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-group">
+                    <h4>Price Range (₹)</h4>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input type="number" id="minPrice" value="0" min="0" placeholder="Min" style="margin-bottom:0;padding:8px 10px;text-align:center">
+                        <span style="color:var(--text-light)">—</span>
+                        <input type="number" id="maxPrice" value="5000" min="0" placeholder="Max" style="margin-bottom:0;padding:8px 10px;text-align:center">
+                    </div>
+                </div>
+
+                <!-- Collections -->
+                <div class="filter-group">
+                    <h4>Curated Edits</h4>
+                    <label><input type="checkbox" class="filter-collection" value="new"> New Arrivals</label>
+                    <label><input type="checkbox" class="filter-collection" value="best"> Best Sellers</label>
+                    <label><input type="checkbox" class="filter-collection" value="limited"> Limited Edition</label>
+                    <label><input type="checkbox" class="filter-collection" value="summer"> Summer Edit</label>
+                    <label><input type="checkbox" class="filter-collection" value="winter"> Winter Edit</label>
+                </div>
+
+                <button id="applyFiltersBtn" class="btn btn-primary" style="width:100%;padding:12px;font-size:13px">
+                    Apply Filters
+                </button>
+            </aside>
+
+            <!-- PRODUCT LISTINGS -->
+            <div>
+                <!-- Shop Header Toolbar -->
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:14px;background:var(--white);padding:16px 20px;border-radius:var(--radius-md);border:1px solid var(--border-subtle)">
+                    <p style="color:var(--text-mid);font-size:14px;margin-bottom:0" id="productCountDisplay">
+                        Showing <strong>12</strong> boutique products
+                    </p>
+                    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                        <input type="text" id="search" placeholder="Search catalog…" style="width:200px;margin-bottom:0;padding:8px 14px">
+                        <select id="sortSelect" style="width:auto;margin-bottom:0;padding:8px 14px;font-size:13px;cursor:pointer">
+                            <option value="featured">Default</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                            <option value="rating-high">Rating: High to Low</option>
+                            <option value="newest">Newest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- No Results Message -->
+                <div id="noProductsMessage" style="display:none;text-align:center;padding:60px 20px;background:var(--white);border-radius:var(--radius-md);border:1px dashed var(--border-gold)">
+                    <i class="fa-solid fa-magnifying-glass" style="font-size:42px;color:var(--dusty-rose);margin-bottom:14px"></i>
+                    <h3 style="font-size:22px;color:var(--rich-black);margin-bottom:6px">No products found</h3>
+                    <p style="color:var(--text-light);font-size:14px;margin-bottom:0">We couldn't find matches for your current combination of filters. Try resetting them.</p>
+                </div>
+
+                <!-- Product Grid (Populated from Catalog) -->
+                <div class="product-grid" id="productGrid">
+                    <!-- Populated dynamically / statically rendered -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        // Render all products from catalog into productGrid on load
+        function renderProductsCatalog() {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+
+            let html = '';
+            WM_CATALOG.forEach(p => {
+                const isSaved = isInWishlist(p.id);
+                const sizeStr = (p.sizes || []).join(',');
+                const totalStock = typeof p.stock === 'object' ? Object.values(p.stock).reduce((a, b) => a + b, 0) : (p.stock ?? 10);
+                const storeListStr = (p.stores && p.stores.length > 0) ? p.stores.join(',') : '1,2,3';
+                const boutiqueName = p.brand || 'Velvet Silk Boutique';
+
+                const imgs = p.images && p.images.length > 0 ? p.images : ['images/dress-01.jpg'];
+                const uniqueImgs = [...new Set(imgs)]; // deduplicate
+                const hasMultiple = uniqueImgs.length > 1;
+                const dotsHtml = hasMultiple ? `<div class="slider-dots">${uniqueImgs.map((_, i) => `<span class="dot${i === 0 ? ' active' : ''}"></span>`).join('')}</div>` : '';
+                const arrowsHtml = hasMultiple ? `
+                    <button class="slider-arrow prev-arrow" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="slider-arrow next-arrow" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>` : '';
+
+                html += `
+                    <div class="product-card reveal visible" 
+                         data-id="${p.id}" 
+                         data-name="${p.name}" 
+                         data-category="${p.category}" 
+                         data-size="${sizeStr}" 
+                         data-price="${p.price}" 
+                         data-rating="${p.rating || 4.5}"
+                         data-stock="${totalStock}"
+                         data-store="${storeListStr}"
+                         data-brand="${boutiqueName}"
+                         data-collection="${p.collection || ''}" 
+                         data-express="${p.isExpress}">
+                        
+                        <div class="product-img-slider">
+                            <div class="slider-track">
+                                ${uniqueImgs.map((img, i) => `<img src="${img}" alt="${p.name} - View ${i + 1}" loading="lazy">`).join('')}
+                            </div>
+                            ${dotsHtml}
+                            ${arrowsHtml}
+                            <div class="product-card-badge">
+                                <span class="badge ${p.isExpress ? 'badge-express' : 'badge-new'}">${p.badge || (p.isExpress ? '⚡ 20-MIN' : 'NEW')}</span>
+                            </div>
+                            <button class="wishlist-icon-btn ${isSaved ? 'active' : ''}" data-product-id="${p.id}" onclick="toggleWishlist(${p.id}, this)" title="Save to Wishlist">
+                                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart" ${isSaved ? 'style="color:var(--wine)"' : ''}></i>
+                            </button>
+                        </div>
+
+                        <div class="product-info-box">
+                            <div class="product-meta-top">
+                                <span class="product-category-name">${p.category}</span>
+                                <span class="product-rating">★★★★★ (${p.rating})</span>
+                            </div>
+                            <h3><a href="product-details.html?id=${p.id}">${p.name}</a></h3>
+                            <div class="product-store-avail" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-mid);margin:4px 0 8px">
+                                <i class="fa-solid fa-store" style="color:var(--wine)"></i>
+                                <strong style="color:var(--rich-black)">${boutiqueName}</strong>
+                                <span>&bull;</span>
+                                <span style="color:${totalStock > 0 ? 'var(--express-green)' : 'var(--text-muted)'}">${totalStock > 0 ? totalStock + ' in stock' : 'Out of Stock'}</span>
+                            </div>
+                            <div class="product-price-row">
+                                <span class="product-price">₹${Number(p.price).toLocaleString('en-IN')}</span>
+                                ${p.oldPrice ? `<span class="product-old-price">₹${Number(p.oldPrice).toLocaleString('en-IN')}</span>` : ''}
+                                ${p.discount ? `<span class="product-discount-pill">${p.discount}</span>` : ''}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart(${p.id})" ${totalStock <= 0 ? 'disabled style="opacity:0.6;cursor:not-allowed"' : ''}>
+                                    <i class="fa-solid fa-bag-shopping"></i> ${totalStock > 0 ? 'Add to Bag' : 'Sold Out'}
+                                </button>
+                                <a href="product-details.html?id=${p.id}" class="btn-quick-try" title="View Details">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+            if (typeof initProductSliders === 'function') {
+                initProductSliders();
+            }
+            initFilterListeners();
+        }
+
+        function matchCategory(productCat, checkedList) {
+            if (checkedList.length === 0) return true;
+            const cat = (productCat || '').toLowerCase();
+            return checkedList.some(chk => {
+                if (chk === cat) return true;
+                if (chk === 'dresses' && (cat === 'gown' || cat === 'dress' || cat === 'dresses' || cat === 'party')) return true;
+                if (chk === 'tops' && (cat === 'kurti' || cat === 'top' || cat === 'tops' || cat === 'blouse')) return true;
+                if (chk === 'ethnic' && (cat === 'anarkali' || cat === 'saree' || cat === 'ethnic')) return true;
+                if (chk === 'jeans' && (cat === 'jeans' || cat === 'denim')) return true;
+                if (chk === 'skirts' && (cat === 'skirts' || cat === 'skirt')) return true;
+                if (chk === 'accessories' && (cat === 'accessories' || cat === 'bags' || cat === 'bag' || cat === 'jewelry')) return true;
+                if (chk === 'casual' && (cat === 'casual' || cat === 'coat' || cat === 'coats' || cat === 'blazer' || cat === 'winter')) return true;
+                if (chk === 'party' && (cat === 'party' || cat === 'gown')) return true;
+                return false;
+            });
+        }
+
+        // Custom filter function for products page
+        function filterProductsPage() {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+
+            const checkedSizes = Array.from(document.querySelectorAll('.filter-size:checked')).map(cb => cb.value.toUpperCase());
+            const checkedCats = Array.from(document.querySelectorAll('.filter-category:checked')).map(cb => cb.value.toLowerCase());
+            const expressOnly = document.getElementById('filterExpressOnly')?.checked;
+            const inStockOnly = document.getElementById('filterInStockOnly')?.checked;
+            const selectedRating = parseFloat(document.querySelector('input[name="filterRating"]:checked')?.value || '0');
+            const selectedStore = parseInt(document.querySelector('input[name="filterStore"]:checked')?.value || '0');
+            const minPrice = parseFloat(document.getElementById('minPrice')?.value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice')?.value) || 99999;
+            const checkedCollections = Array.from(document.querySelectorAll('.filter-collection:checked')).map(cb => cb.value.toLowerCase());
+            const searchQuery = (document.getElementById('search')?.value || '').trim().toLowerCase();
+            const sortVal = document.getElementById('sortSelect')?.value || 'featured';
+
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const name = (card.dataset.name || '').toLowerCase();
+                const category = (card.dataset.category || '').toLowerCase();
+                const price = parseFloat(card.dataset.price || '0');
+                const rating = parseFloat(card.dataset.rating || '4.5');
+                const stock = parseInt(card.dataset.stock || '10');
+                const collection = (card.dataset.collection || '').toLowerCase();
+                const isExpress = card.dataset.express === 'true';
+                const availableSizes = (card.dataset.size || '').toUpperCase().split(',');
+                const cardStores = (card.dataset.store || '1,2,3').split(',').map(s => parseInt(s.trim()));
+                const cardBrand = (card.dataset.brand || '').toLowerCase();
+
+                let match = true;
+                if (expressOnly && !isExpress) match = false;
+                if (inStockOnly && stock <= 0) match = false;
+                if (selectedRating > 0 && rating < selectedRating) match = false;
+                if (selectedStore > 0) {
+                    let matchesStore = cardStores.includes(selectedStore);
+                    if (selectedStore === 1 && cardBrand.includes('velvet')) matchesStore = true;
+                    if (selectedStore === 2 && (cardBrand.includes('midtown') || cardBrand.includes('muse studio'))) matchesStore = true;
+                    if (selectedStore === 3 && (cardBrand.includes('westside') || cardBrand.includes('chic'))) matchesStore = true;
+                    if (!matchesStore) match = false;
+                }
+                if (checkedSizes.length > 0 && !checkedSizes.some(s => availableSizes.includes(s) || availableSizes.includes('ONE SIZE'))) match = false;
+                if (!matchCategory(category, checkedCats)) match = false;
+                if (price < minPrice || price > maxPrice) match = false;
+                if (checkedCollections.length > 0 && !checkedCollections.includes(collection)) match = false;
+                if (searchQuery && !(name.includes(searchQuery) || category.includes(searchQuery) || cardBrand.includes(searchQuery))) match = false;
+
+                if (match) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Sort all cards in DOM according to selection
+            cards.sort((a, b) => {
+                if (sortVal === 'low-high') {
+                    return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                } else if (sortVal === 'high-low') {
+                    return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                } else if (sortVal === 'rating-high') {
+                    return parseFloat(b.dataset.rating || '0') - parseFloat(a.dataset.rating || '0');
+                } else if (sortVal === 'newest') {
+                    const isNewA = a.dataset.collection === 'new' ? 1 : 0;
+                    const isNewB = b.dataset.collection === 'new' ? 1 : 0;
+                    if (isNewB !== isNewA) return isNewB - isNewA;
+                    return parseInt(b.dataset.id || '0') - parseInt(a.dataset.id || '0');
+                } else {
+                    // Default / Recommended: natural catalog ID ordering
+                    return parseInt(a.dataset.id || '0') - parseInt(b.dataset.id || '0');
+                }
+            });
+            cards.forEach(c => grid.appendChild(c));
+
+            const countDisplay = document.getElementById('productCountDisplay');
+            if (countDisplay) countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> of ${cards.length} boutique products`;
+
+            const noMsg = document.getElementById('noProductsMessage');
+            if (noMsg) noMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function initFilterListeners() {
+            document.getElementById('applyFiltersBtn')?.addEventListener('click', filterProductsPage);
+            document.getElementById('resetFiltersBtn')?.addEventListener('click', resetAllFilters);
+            document.getElementById('search')?.addEventListener('input', filterProductsPage);
+            document.getElementById('sortSelect')?.addEventListener('change', filterProductsPage);
+            document.getElementById('filterExpressOnly')?.addEventListener('change', filterProductsPage);
+            document.getElementById('filterInStockOnly')?.addEventListener('change', filterProductsPage);
+            document.getElementById('minPrice')?.addEventListener('input', filterProductsPage);
+            document.getElementById('maxPrice')?.addEventListener('input', filterProductsPage);
+
+            document.querySelectorAll('input[name="filterRating"], input[name="filterStore"]').forEach(r => {
+                r.addEventListener('change', filterProductsPage);
+            });
+
+            const catAll = document.querySelector('.filter-category-all');
+            if (catAll) {
+                catAll.addEventListener('change', function () {
+                    if (this.checked) document.querySelectorAll('.filter-category').forEach(cb => cb.checked = false);
+                    filterProductsPage();
+                });
+            }
+
+            document.querySelectorAll('.filter-category').forEach(cb => {
+                cb.addEventListener('change', function () {
+                    if (this.checked && catAll) catAll.checked = false;
+                    filterProductsPage();
+                });
+            });
+
+            document.querySelectorAll('.filter-size, .filter-collection').forEach(cb => {
+                cb.addEventListener('change', filterProductsPage);
+            });
+
+            // Parse URL Query Params (?cat=..., ?size=..., ?store=..., ?q=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const catParam = urlParams.get('cat');
+            const sizeParam = urlParams.get('size');
+            const queryParam = urlParams.get('q');
+            const storeParam = urlParams.get('store');
+
+            if (catParam) {
+                const match = document.querySelector(`.filter-category[value="${catParam.toLowerCase()}"]`);
+                if (match) {
+                    match.checked = true;
+                    if (catAll) catAll.checked = false;
+                }
+            }
+            if (sizeParam) {
+                const match = document.querySelector(`.filter-size[value="${sizeParam.toUpperCase()}"]`);
+                if (match) match.checked = true;
+            }
+            if (storeParam) {
+                const storeRadio = document.querySelector(`input[name="filterStore"][value="${storeParam}"]`);
+                if (storeRadio) storeRadio.checked = true;
+            }
+            if (queryParam) {
+                const searchInput = document.getElementById('search');
+                if (searchInput) searchInput.value = queryParam;
+            }
+            filterProductsPage();
+        }
+
+        function resetAllFilters() {
+            document.querySelectorAll('.filter-size, .filter-category, .filter-collection').forEach(cb => cb.checked = false);
+            const catAll = document.querySelector('.filter-category-all');
+            if (catAll) catAll.checked = true;
+            const expOnly = document.getElementById('filterExpressOnly');
+            if (expOnly) expOnly.checked = false;
+            const inStock = document.getElementById('filterInStockOnly');
+            if (inStock) inStock.checked = false;
+            const allRatingRadio = document.querySelector('input[name="filterRating"][value="0"]');
+            if (allRatingRadio) allRatingRadio.checked = true;
+            const allStoreRadio = document.querySelector('input[name="filterStore"][value="0"]');
+            if (allStoreRadio) allStoreRadio.checked = true;
+            const minP = document.getElementById('minPrice');
+            const maxP = document.getElementById('maxPrice');
+            if (minP) minP.value = 0;
+            if (maxP) maxP.value = 5000;
+            const sInput = document.getElementById('search');
+            if (sInput) sInput.value = '';
+            const sSelect = document.getElementById('sortSelect');
+            if (sSelect) sSelect.value = 'featured';
+            filterProductsPage();
+            showToast('Filters reset to default 🌿');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderProductsCatalog);
+    </script>
+</body>
+</html>

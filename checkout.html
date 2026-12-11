@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Wardrobe Muse</title>
+    <meta name="description" content="Complete your order with ~20-minute local boutique express delivery and secure encrypted checkout.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .checkout-step-bar {
+            display: flex;
+            margin-bottom: 36px;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-gold);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .chk-step {
+            flex: 1;
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        .chk-step.active {
+            background: linear-gradient(135deg, var(--rich-black), var(--wine));
+            color: var(--white);
+        }
+        .boutique-select-card {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .boutique-select-card.active, .boutique-select-card:hover {
+            border-color: var(--wine);
+            background: var(--soft-ivory);
+        }
+        .form-section-box {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+        .form-section-box h3 {
+            font-size: 19px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        /* Premium Wardrobe Muse Payment Cards */
+        .pay-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .pay-option-card {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .pay-option-card:hover:not(.disabled) {
+            border-color: var(--gold);
+            background: #fdfbf8;
+        }
+        .pay-option-card.active {
+            border-color: var(--wine);
+            background: var(--soft-ivory);
+            box-shadow: 0 4px 18px rgba(121, 53, 79, 0.1);
+        }
+        .pay-option-card.disabled {
+            opacity: 0.62;
+            cursor: not-allowed;
+            background: #f8f7f5;
+        }
+        .pay-option-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .pay-option-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--soft-ivory);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--wine);
+            flex-shrink: 0;
+        }
+        .pay-option-card.active .pay-option-icon {
+            background: linear-gradient(135deg, var(--rich-black), var(--wine));
+            color: var(--gold-light);
+            border-color: transparent;
+        }
+        .pay-details-panel {
+            background: var(--soft-ivory);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            margin-bottom: 18px;
+        }
+        .demo-upi-app-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .demo-upi-app-btn {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--rich-black);
+        }
+        .demo-upi-app-btn:hover,
+        .demo-upi-app-btn.active {
+            border-color: var(--wine);
+            background: #fdf7f9;
+            color: var(--wine);
+            box-shadow: 0 3px 12px rgba(121, 53, 79, 0.12);
+        }
+        .demo-qr-stage {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 20px;
+            align-items: center;
+            background: var(--white);
+            border: 1.5px dashed var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 18px;
+        }
+        .demo-qr-graphic {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto;
+            background: var(--soft-ivory);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .pay-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .pay-status-pending { background: #fff3cd; color: #856404; }
+        .pay-status-demo { background: #e6f4ea; color: #137333; border: 1px solid rgba(19,115,51,0.25); }
+        .pay-status-paid { background: #d3f9d8; color: #1b7a34; }
+        @media(max-width:768px){
+            .form-row-2, .demo-qr-stage { grid-template-columns: 1fr; }
+            .demo-upi-app-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; 256-Bit SSL Encrypted Secure Checkout &nbsp; ✦ &nbsp; 20-Minute Express Active &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="cart.html">Shopping Bag</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner left-aligned" style="padding:40px 7%">
+        <span class="tagline">Local Express Delivery</span>
+        <h1>Secure <em>Checkout</em></h1>
+        <p><i class="fa-solid fa-lock" style="color:var(--gold-light)"></i> Your personal details and payments are protected with bank-grade encryption.</p>
+    </section>
+
+    <!-- CHECKOUT FORM -->
+    <section style="background:var(--ivory)">
+        <div class="checkout-step-bar">
+            <div class="chk-step active"><i class="fa-solid fa-truck-fast"></i> 1. Boutique & Shipping</div>
+            <div class="chk-step"><i class="fa-solid fa-credit-card"></i> 2. Payment Method</div>
+            <div class="chk-step"><i class="fa-solid fa-circle-check"></i> 3. Live Tracking</div>
+        </div>
+
+        <div class="checkout-container">
+            <div>
+                <!-- 1. CUSTOMER & SHIPPING ADDRESS -->
+                <div class="form-section-box reveal">
+                    <h3><i class="fa-solid fa-location-dot" style="color:var(--wine)"></i> 1. Shipping Address & Contact</h3>
+
+                    <!-- Live Saved Profile Address Card (loaded from MySQL) -->
+                    <div id="savedCheckoutAddressBanner" style="display:none;background:var(--soft-ivory);border:1.5px solid var(--border-gold);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:18px">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+                            <div>
+                                <span style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--wine);display:block;margin-bottom:4px">
+                                    <i class="fa-solid fa-circle-check" style="color:var(--express-green)"></i> Using Saved Profile Address
+                                </span>
+                                <div id="savedCheckoutAddrSummary" style="font-size:13.5px;color:var(--rich-black);line-height:1.45"></div>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button type="button" id="btnReapplySavedAddr" class="btn btn-outline" onclick="applySavedCheckoutAddress()" style="padding:6px 12px;font-size:11.5px">
+                                    Use Saved
+                                </button>
+                                <a href="profile.html?tab=address" class="btn btn-gold" style="padding:6px 12px;font-size:11.5px;text-decoration:none">
+                                    <i class="fa-solid fa-pen"></i> Edit in Profile
+                                </a>
+                            </div>
+                        </div>
+                        <small style="display:block;margin-top:6px;font-size:11.5px;color:var(--text-light)">
+                            You can also edit the fields below to use a different delivery address for this order only.
+                        </small>
+                    </div>
+                    
+                    <div class="form-row-2">
+                        <div>
+                            <label>First Name *</label>
+                            <input type="text" id="chkFirstName" placeholder="e.g. Sophia" value="Sophia" required>
+                        </div>
+                        <div>
+                            <label>Last Name</label>
+                            <input type="text" id="chkLastName" placeholder="e.g. Williams" value="Williams">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>Email Address *</label>
+                            <input type="email" id="chkEmail" placeholder="sophia@example.com" value="sophia@wardrobemuse.com" required>
+                        </div>
+                        <div>
+                            <label>Mobile Number (for Delivery Partner SMS) *</label>
+                            <input type="tel" id="chkPhone" placeholder="9820055667" value="9820055667" required>
+                        </div>
+                    </div>
+
+                    <label>House / Flat No., Street &amp; Area *</label>
+                    <input type="text" id="chkAddress" placeholder="Flat / House No., Street, Area, Landmark" value="12 Fashion Boulevard, Downtown" required>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+                        <div>
+                            <label>City *</label>
+                            <input type="text" id="chkCity" value="Mumbai" required>
+                        </div>
+                        <div>
+                            <label>State *</label>
+                            <input type="text" id="chkState" placeholder="e.g. Maharashtra" value="Maharashtra" required>
+                        </div>
+                        <div>
+                            <label>Postal Code (PIN) *</label>
+                            <input type="text" id="chkPincode" value="400001" maxlength="6" inputmode="numeric" oninput="updateBoutiqueDistance()" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. LOCAL BOUTIQUE SELECTION & 20-MIN EXPRESS ELIGIBILITY -->
+                <div class="form-section-box reveal">
+                    <h3><i class="fa-solid fa-store" style="color:var(--wine)"></i> 2. Fulfilling Local Boutique & Delivery Speed</h3>
+                    <p style="color:var(--text-light);font-size:13px;margin-bottom:16px">Select the nearby boutique that holds stock for your items to enable ~20-min delivery.</p>
+
+                    <input type="hidden" id="selectedStoreInput" value="1">
+
+                    <div class="boutique-select-card active" onclick="selectBoutique(1, this)">
+                        <div style="display:flex;gap:12px;align-items:center">
+                            <input type="radio" name="boutiqueRadio" value="1" checked style="width:auto;margin:0">
+                            <div>
+                                <strong style="font-size:14.5px;color:var(--rich-black);display:block">Velvet Silk Boutique — Downtown</strong>
+                                <span style="font-size:12px;color:var(--text-light)">12 Fashion Blvd · 1.8 km away · Prep Time: ~8 mins</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-express">⚡ ~16 Mins ETA</span>
+                    </div>
+
+                    <div class="boutique-select-card" onclick="selectBoutique(2, this)">
+                        <div style="display:flex;gap:12px;align-items:center">
+                            <input type="radio" name="boutiqueRadio" value="2" style="width:auto;margin:0">
+                            <div>
+                                <strong style="font-size:14.5px;color:var(--rich-black);display:block">Muse Elite Studio — Midtown</strong>
+                                <span style="font-size:12px;color:var(--text-light)">45 Galleria Ave · 3.2 km away · Prep Time: ~10 mins</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-express">⚡ ~20 Mins ETA</span>
+                    </div>
+
+                    <div class="boutique-select-card" onclick="selectBoutique(3, this)">
+                        <div style="display:flex;gap:12px;align-items:center">
+                            <input type="radio" name="boutiqueRadio" value="3" style="width:auto;margin:0">
+                            <div>
+                                <strong style="font-size:14.5px;color:var(--rich-black);display:block">Westside Chic Boutique</strong>
+                                <span style="font-size:12px;color:var(--text-light)">88 Ocean Drive · 4.5 km away · Prep Time: ~12 mins</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-store">📦 ~25 Mins ETA</span>
+                    </div>
+
+                    <!-- Live Eligibility Banner -->
+                    <div id="eligibilityNotice" style="background:rgba(0, 135, 90, 0.1);border:1px solid rgba(0, 135, 90, 0.3);padding:14px;border-radius:var(--radius-sm);margin-top:14px;display:flex;align-items:center;gap:10px">
+                        <i class="fa-solid fa-circle-check" style="color:var(--express-green);font-size:18px"></i>
+                        <div style="font-size:13px;color:var(--rich-black)">
+                            <strong>Hyperlocal Express Delivery Verified:</strong> Fulfilling boutique is within zone (1.8 km), delivery partner <em>Alex Reynolds</em> is assigned. Estimated arrival: <strong>~16 minutes</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. PAYMENT METHOD -->
+                <div class="form-section-box reveal" id="paymentMethodSection">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle)">
+                        <h3 style="margin:0;padding:0;border:none"><i class="fa-solid fa-wallet" style="color:var(--wine)"></i> 3. Select Payment Method</h3>
+                        <span style="font-size:12px;color:var(--wine);font-weight:600"><i class="fa-solid fa-shield-halved"></i> Wardrobe Muse Checkout</span>
+                    </div>
+
+                    <!-- Payment Option Radio Cards -->
+                    <div class="pay-options-list">
+                        <!-- Option A: UPI Demo Payment -->
+                        <label class="pay-option-card active" id="cardPayUpi" onclick="selectPaymentMethod('upi')">
+                            <div class="pay-option-left">
+                                <input type="radio" name="paymentMethodRadio" id="radioPayUpi" value="upi" checked style="width:auto;margin:0;accent-color:var(--wine)">
+                                <div class="pay-option-icon"><i class="fa-solid fa-qrcode"></i></div>
+                                <div>
+                                    <strong style="font-size:15px;color:var(--rich-black);display:block">UPI Payment (Demo)</strong>
+                                    <span style="font-size:12px;color:var(--text-light)">Google Pay, PhonePe, Paytm &amp; BHIM — instant simulated demo checkout</span>
+                                </div>
+                            </div>
+                            <span class="badge" style="background:rgba(201,169,110,0.22);color:var(--rich-black);font-size:11px;white-space:nowrap">DEMO MODE</span>
+                        </label>
+
+                        <!-- Option B: Cash on Delivery -->
+                        <label class="pay-option-card" id="cardPayCod" onclick="selectPaymentMethod('cod')">
+                            <div class="pay-option-left">
+                                <input type="radio" name="paymentMethodRadio" id="radioPayCod" value="cod" style="width:auto;margin:0;accent-color:var(--wine)">
+                                <div class="pay-option-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                                <div>
+                                    <strong style="font-size:15px;color:var(--rich-black);display:block">Cash on Delivery (COD)</strong>
+                                    <span style="font-size:12px;color:var(--text-light)">Pay cash when your order arrives at your doorstep</span>
+                                </div>
+                            </div>
+                            <span class="badge badge-store" style="font-size:11px;white-space:nowrap">Pay on Arrival</span>
+                        </label>
+                    </div>
+
+                    <!-- UPI Demo Payment Details Panel -->
+                    <div id="upiPayFields" class="pay-details-panel">
+                        <!-- Clear Demo Payment Notice Banner -->
+                        <div id="demoPaymentBanner" style="background:#fff8e6;border:1px solid rgba(201,169,110,0.65);padding:10px 14px;border-radius:var(--radius-sm);font-size:12.5px;color:#7a5600;margin-bottom:14px;display:flex;align-items:center;gap:8px;font-weight:600">
+                            <i class="fa-solid fa-flask" style="color:var(--gold-dark)"></i>
+                            <span>Demo Payment – No real money will be transferred</span>
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                            <span style="font-size:13px;font-weight:600;color:var(--rich-black)">Choose UPI App:</span>
+                            <span style="font-size:13px;font-weight:700;color:var(--wine)">Order Amount: <span id="upiPreviewAmount">₹0</span></span>
+                        </div>
+
+                        <!-- Selectable UPI Apps -->
+                        <div class="demo-upi-app-grid" id="demoUpiAppGrid">
+                            <button type="button" class="demo-upi-app-btn active" data-app="Google Pay" onclick="selectDemoUpiApp('Google Pay', this)">
+                                <i class="fab fa-google-pay" style="font-size:22px;color:#4285F4"></i>
+                                <span>Google Pay</span>
+                            </button>
+                            <button type="button" class="demo-upi-app-btn" data-app="PhonePe" onclick="selectDemoUpiApp('PhonePe', this)">
+                                <i class="fa-solid fa-mobile-screen-button" style="font-size:20px;color:#5f259f"></i>
+                                <span>PhonePe</span>
+                            </button>
+                            <button type="button" class="demo-upi-app-btn" data-app="Paytm" onclick="selectDemoUpiApp('Paytm', this)">
+                                <i class="fa-solid fa-wallet" style="font-size:20px;color:#00baf2"></i>
+                                <span>Paytm</span>
+                            </button>
+                            <button type="button" class="demo-upi-app-btn" data-app="BHIM" onclick="selectDemoUpiApp('BHIM', this)">
+                                <i class="fa-solid fa-building-columns" style="font-size:20px;color:var(--wine)"></i>
+                                <span>BHIM</span>
+                            </button>
+                        </div>
+
+                        <!-- Decorative QR-Style Demo Payment Screen (NOT a real bank QR) -->
+                        <div class="demo-qr-stage" id="demoQrScreen">
+                            <div class="demo-qr-graphic" aria-label="Decorative Demo Payment QR Illustration">
+                                <svg viewBox="0 0 120 120" width="142" height="142" role="img" aria-label="Demo Payment Visual">
+                                    <rect width="120" height="120" rx="8" fill="#ffffff"/>
+                                    <!-- Decorative corner frames (non-functional illustration) -->
+                                    <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+                                    <rect x="16" y="16" width="12" height="12" rx="2" fill="#79354f"/>
+                                    <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+                                    <rect x="92" y="16" width="12" height="12" rx="2" fill="#79354f"/>
+                                    <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+                                    <rect x="16" y="92" width="12" height="12" rx="2" fill="#79354f"/>
+                                    <!-- Decorative mosaic blocks -->
+                                    <rect x="46" y="12" width="8" height="8" fill="#C9A96E"/>
+                                    <rect x="62" y="12" width="10" height="8" fill="#1A1A1A"/>
+                                    <rect x="46" y="28" width="14" height="8" fill="#1A1A1A"/>
+                                    <rect x="12" y="48" width="10" height="10" fill="#1A1A1A"/>
+                                    <rect x="28" y="54" width="8" height="14" fill="#C9A96E"/>
+                                    <rect x="96" y="48" width="12" height="10" fill="#1A1A1A"/>
+                                    <rect x="84" y="64" width="10" height="10" fill="#C9A96E"/>
+                                    <rect x="46" y="92" width="10" height="10" fill="#1A1A1A"/>
+                                    <rect x="64" y="88" width="12" height="10" fill="#C9A96E"/>
+                                    <rect x="86" y="92" width="18" height="14" rx="2" fill="#1A1A1A"/>
+                                    <!-- Center DEMO Badge -->
+                                    <rect x="34" y="45" width="52" height="30" rx="6" fill="#79354f"/>
+                                    <text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="sans-serif">DEMO</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--wine);background:rgba(121,53,79,0.1);padding:3px 10px;border-radius:999px;margin-bottom:8px">
+                                    Simulated UPI Checkout
+                                </span>
+                                <h4 style="font-size:17px;margin:0 0 6px;color:var(--rich-black)">
+                                    Pay via <span id="selectedUpiAppLabel">Google Pay</span> (Demo)
+                                </h4>
+                                <div style="font-size:22px;font-weight:700;color:var(--wine);margin-bottom:8px" id="demoQrAmountDisplay">₹0</div>
+                                <p style="font-size:12.5px;color:var(--text-mid);line-height:1.5;margin:0">
+                                    <strong>Demo Payment – No real money will be transferred.</strong> Click <strong>"Place Order"</strong> below to simulate an instant demo UPI payment and generate your invoice immediately.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COD Details Panel -->
+                    <div id="codPayFields" class="pay-details-panel" style="display:none">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                            <strong style="font-size:14.5px;color:var(--rich-black)"><i class="fa-solid fa-money-bill-wave" style="color:var(--express-green);margin-right:6px"></i> Pay When Your Order Arrives</strong>
+                            <span style="font-size:13px;font-weight:700;color:var(--wine)">Cash Payable on Delivery: <span id="codPreviewAmount">₹0</span></span>
+                        </div>
+                        <p style="font-size:12.5px;color:var(--text-mid);line-height:1.55;margin:0">
+                            No online payment is needed right now. Pay cash directly to our delivery partner upon doorstep arrival. Your COD order will remain <strong>PENDING</strong> until cash is collected.
+                        </p>
+                    </div>
+
+                    <!-- SINGLE PRIMARY ACTION BUTTON -->
+                    <button type="button" onclick="executeCheckout()" id="placeOrderBtn" class="btn btn-primary" style="width:100%;padding:16px;font-size:15px;font-weight:700">
+                        <i class="fa-solid fa-bag-shopping"></i> Place Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT SUMMARY COLUMN -->
+            <div>
+                <div class="summary-card reveal">
+                    <h3 style="font-size:19px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle)">
+                        Order Summary
+                    </h3>
+                    
+                    <div id="checkoutOrderItemsContainer" style="margin-bottom:18px">
+                        <!-- Populated dynamically by script.js -->
+                    </div>
+
+                    <div class="summary-row" id="checkoutProductOfferRow" style="display:none">
+                        <span>Product Offer Discount</span>
+                        <span style="color:var(--express-green);font-weight:600" id="checkoutProductOffer">Saved ₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Items Subtotal</span>
+                        <strong id="checkoutSubtotal">₹0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Boutique Express Delivery</span>
+                        <span style="color:var(--express-green);font-weight:600" id="checkoutDelivery">FREE (~20 Mins)</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Coupon Discount</span>
+                        <span style="color:var(--wine);font-weight:600" id="checkoutDiscount">- ₹0</span>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div style="margin:16px 0;padding:14px 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)">
+                        <label for="promoCodeInput" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:6px">Apply Promo Code</label>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <input type="text" id="promoCodeInput" placeholder="MUSE10" style="margin-bottom:0;flex:1;min-width:120px;text-transform:uppercase">
+                            <button type="button" id="applyCouponBtn" onclick="applyPromoCode()" class="btn btn-gold" style="padding:10px 16px;white-space:nowrap;font-size:12.5px">
+                                Apply Coupon
+                            </button>
+                            <button type="button" id="removeCouponBtn" onclick="removeCoupon()" class="btn btn-outline" style="display:none;padding:10px 14px;white-space:nowrap;font-size:12.5px;color:#c92a2a;border-color:rgba(201,42,42,0.45)">
+                                <i class="fa-solid fa-xmark"></i> Remove Coupon
+                            </button>
+                        </div>
+                        <small id="promoMessage" style="display:block;margin-top:6px;font-size:12px;font-weight:600"></small>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Final Payable Amount</span>
+                        <span id="checkoutTotal" style="color:var(--wine);font-size:22px">₹0</span>
+                    </div>
+
+                    <div style="background:var(--soft-ivory);padding:14px;border-radius:var(--radius-sm);margin-top:20px;font-size:12px;color:var(--text-mid)">
+                        <i class="fa-solid fa-shield-halved" style="color:var(--wine);margin-right:6px"></i>
+                        Final payable amount is verified on the server from live catalog prices &amp; valid coupon rules. Free delivery on orders ₹999+.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        let currentPayMethod = 'upi';
+        let selectedUpiApp = 'Google Pay';
+        let latestSavedProfileAddress = null;
+
+        function applySavedCheckoutAddress() {
+            const addr = latestSavedProfileAddress;
+            if (!addr) return;
+            if (addr.fullName) {
+                const parts = addr.fullName.trim().split(/\s+/);
+                const f = document.getElementById('chkFirstName');
+                const l = document.getElementById('chkLastName');
+                if (f) f.value = parts[0] || '';
+                if (l) l.value = parts.slice(1).join(' ') || '';
+            }
+            if (addr.phone && document.getElementById('chkPhone')) {
+                document.getElementById('chkPhone').value = addr.phone;
+            }
+            if (addr.addressLine && document.getElementById('chkAddress')) {
+                document.getElementById('chkAddress').value = addr.addressLine;
+            }
+            if (addr.city && document.getElementById('chkCity')) {
+                document.getElementById('chkCity').value = addr.city;
+            }
+            if (addr.state && document.getElementById('chkState')) {
+                document.getElementById('chkState').value = addr.state;
+            }
+            if (addr.pincode && document.getElementById('chkPincode')) {
+                document.getElementById('chkPincode').value = addr.pincode;
+            }
+            updateBoutiqueDistance();
+        }
+
+        async function loadLatestSavedCheckoutAddress() {
+            const userId = getActiveUserId();
+            if (!userId) return;
+            try {
+                const res = await fetch(`${WM_API_BASE}/users/${userId}/address`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && data.hasAddress && data.address) {
+                    latestSavedProfileAddress = data.address;
+                    applySavedCheckoutAddress();
+
+                    const banner = document.getElementById('savedCheckoutAddressBanner');
+                    const summary = document.getElementById('savedCheckoutAddrSummary');
+                    if (banner && summary) {
+                        const a = data.address;
+                        summary.textContent = `${a.fullName || ''} (${a.phone || ''}) — ${a.formattedAddress || a.addressLine || ''}`;
+                        banner.style.display = 'block';
+                    }
+                }
+            } catch (e) {
+                console.error('Could not load saved profile address for checkout:', e);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Clean up any legacy pending UPI key from older versions
+            try { localStorage.removeItem('wmPendingUpiOrderId'); } catch (e) {}
+
+            // Auto-fill customer details from logged-in session if available
+            try {
+                const storedUser = localStorage.getItem('wmUser');
+                if (storedUser) {
+                    const u = JSON.parse(storedUser);
+                    const fullName = u.name || u.fullName || '';
+                    if (fullName) {
+                        const parts = fullName.split(' ');
+                        const f = document.getElementById('chkFirstName');
+                        const l = document.getElementById('chkLastName');
+                        if (f) f.value = parts[0] || '';
+                        if (l) l.value = parts.slice(1).join(' ') || '';
+                    }
+                    if (u.email && document.getElementById('chkEmail')) {
+                        document.getElementById('chkEmail').value = u.email;
+                    }
+                    if (u.phone && document.getElementById('chkPhone')) {
+                        document.getElementById('chkPhone').value = u.phone;
+                    }
+                }
+            } catch (e) {}
+
+            // Fetch latest saved address from MySQL and auto-populate shipping fields
+            await loadLatestSavedCheckoutAddress();
+
+            selectPaymentMethod('upi');
+            updateCheckoutActionLabel();
+        });
+
+        function selectBoutique(storeId, cardEl) {
+            document.querySelectorAll('.boutique-select-card').forEach(c => c.classList.remove('active'));
+            cardEl.classList.add('active');
+            cardEl.querySelector('input[type="radio"]').checked = true;
+            document.getElementById('selectedStoreInput').value = storeId;
+
+            const notice = document.getElementById('eligibilityNotice');
+            if (storeId === 1) {
+                notice.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--express-green);font-size:18px"></i> <div style="font-size:13px"><strong>Hyperlocal Express Verified:</strong> Fulfilling boutique (Downtown) is 1.8 km away. Target delivery: <strong>~16 minutes</strong>.</div>`;
+            } else if (storeId === 2) {
+                notice.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--express-green);font-size:18px"></i> <div style="font-size:13px"><strong>Hyperlocal Express Verified:</strong> Fulfilling boutique (Midtown) is 3.2 km away. Target delivery: <strong>~20 minutes</strong>.</div>`;
+            } else {
+                notice.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--gold);font-size:18px"></i> <div style="font-size:13px"><strong>Standard/Express Borderline:</strong> Fulfilling boutique (Westside) is 4.5 km away. Estimated delivery: <strong>~25 minutes</strong>.</div>`;
+            }
+            showToast('Fulfilling boutique updated! 🏬');
+        }
+
+        function selectDemoUpiApp(appName, btnEl) {
+            selectedUpiApp = appName || 'Google Pay';
+            document.querySelectorAll('.demo-upi-app-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const match = document.querySelector(`.demo-upi-app-btn[data-app="${selectedUpiApp}"]`);
+                if (match) match.classList.add('active');
+            }
+            const lbl = document.getElementById('selectedUpiAppLabel');
+            if (lbl) lbl.textContent = selectedUpiApp;
+            updateCheckoutActionLabel();
+        }
+
+        function selectPaymentMethod(method) {
+            currentPayMethod = method === 'cod' ? 'cod' : 'upi';
+            document.querySelectorAll('.pay-option-card').forEach(c => c.classList.remove('active'));
+
+            const upiCard = document.getElementById('cardPayUpi');
+            const codCard = document.getElementById('cardPayCod');
+            const upiFields = document.getElementById('upiPayFields');
+            const codFields = document.getElementById('codPayFields');
+
+            if (upiFields) upiFields.style.display = currentPayMethod === 'upi' ? 'block' : 'none';
+            if (codFields) codFields.style.display = currentPayMethod === 'cod' ? 'block' : 'none';
+
+            if (currentPayMethod === 'upi' && upiCard) {
+                upiCard.classList.add('active');
+                const r = document.getElementById('radioPayUpi');
+                if (r) r.checked = true;
+            } else if (currentPayMethod === 'cod' && codCard) {
+                codCard.classList.add('active');
+                const r = document.getElementById('radioPayCod');
+                if (r) r.checked = true;
+            }
+
+            updateCheckoutActionLabel();
+        }
+
+        function formatRupee(val) {
+            return `₹${Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function updateCheckoutActionLabel() {
+            const totals = getOrderTotals();
+            const amtStr = formatRupee(totals.total || 0);
+
+            const upiAmt = document.getElementById('upiPreviewAmount');
+            const qrAmt = document.getElementById('demoQrAmountDisplay');
+            const codAmt = document.getElementById('codPreviewAmount');
+            if (upiAmt) upiAmt.textContent = amtStr;
+            if (qrAmt) qrAmt.textContent = amtStr;
+            if (codAmt) codAmt.textContent = amtStr;
+
+            const btn = document.getElementById('placeOrderBtn');
+            if (!btn) return;
+            if (currentPayMethod === 'upi') {
+                btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> Place Order · ${amtStr} (${selectedUpiApp} Demo)`;
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Place Order · ${amtStr} (Cash on Delivery)`;
+            }
+        }
+
+        function updateBoutiqueDistance() {
+            // Live response to pincode
+        }
+
+        function getActiveUserId() {
+            try {
+                const u = JSON.parse(localStorage.getItem('wmUser') || 'null');
+                if (u && (u.userId || u.id)) return Number(u.userId || u.id);
+            } catch (e) {}
+            return 1;
+        }
+
+        async function executeCheckout() {
+            const fname = document.getElementById('chkFirstName')?.value.trim();
+            const email = document.getElementById('chkEmail')?.value.trim();
+            const phone = document.getElementById('chkPhone')?.value.trim();
+            const address = document.getElementById('chkAddress')?.value.trim();
+
+            if (!fname || !email || !phone || !address) {
+                showToast('Please fill in your contact and address details', 'fa-circle-exclamation');
+                return;
+            }
+
+            const cart = getCart();
+            if (!cart || cart.length === 0) {
+                showToast('Your shopping bag is empty. Please add products first.', 'fa-bag-shopping');
+                return;
+            }
+
+            const placeBtn = document.getElementById('placeOrderBtn');
+            placeBtn.disabled = true;
+            placeBtn.innerHTML = currentPayMethod === 'upi'
+                ? '<i class="fa-solid fa-spinner fa-spin"></i> Simulating Demo UPI Payment...'
+                : '<i class="fa-solid fa-spinner fa-spin"></i> Placing Cash on Delivery Order...';
+
+            const currentUserId = getActiveUserId();
+            const promoCode = (localStorage.getItem('wmPromo') || '').trim().toUpperCase();
+            const storeId = parseInt(document.getElementById('selectedStoreInput')?.value || '1');
+
+            const chkCity = document.getElementById('chkCity')?.value.trim() || 'Mumbai';
+            const chkState = document.getElementById('chkState')?.value.trim() || '';
+            const chkPin = document.getElementById('chkPincode')?.value.trim() || '400001';
+            const formattedDeliveryAddress = `${address}, ${chkCity}${chkState ? ', ' + chkState : ''} - ${chkPin}`;
+
+            const orderPayload = {
+                userId: currentUserId,
+                customerName: `${fname} ${document.getElementById('chkLastName')?.value.trim() || ''}`.trim(),
+                customerEmail: email,
+                customerPhone: phone,
+                deliveryAddress: formattedDeliveryAddress,
+                paymentMethod: currentPayMethod === 'upi' ? 'UPI' : 'COD',
+                upiApp: selectedUpiApp,
+                promoCode: promoCode,
+                deliveryType: 'Express (Target ≈20 Mins)',
+                estimatedMinutes: 20,
+                storeId: storeId,
+                partnerId: 101,
+                items: cart.map(i => ({
+                    productId: i.id,
+                    name: i.name,
+                    image: i.image,
+                    size: i.size,
+                    color: i.color,
+                    qty: i.qty
+                }))
+            };
+
+            // CASE 1: Cash on Delivery (Backend calculates total & keeps paymentStatus = PENDING until cash collected)
+            if (currentPayMethod === 'cod') {
+                try {
+                    const res = await fetch(`${WM_API_BASE}/orders`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderPayload)
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.message || 'Could not place COD order.');
+                    }
+                    clearCheckoutCart();
+                    showToast('COD Order Confirmed! Pay cash on delivery.', 'fa-circle-check');
+                    showOrderConfirmationModal(data, null);
+                } catch (err) {
+                    placeBtn.disabled = false;
+                    updateCheckoutActionLabel();
+                    showToast(err.message || 'Could not place COD order. Please ensure backend is running.', 'fa-triangle-exclamation');
+                }
+                return;
+            }
+
+            // CASE 2: Demo UPI Payment (Simulated instant demo payment -> PAID_DEMO + invoice generated immediately)
+            try {
+                const res = await fetch(`${WM_API_BASE}/payment/upi/demo-order`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderPayload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Could not complete demo UPI order.');
+                }
+                clearCheckoutCart();
+                showToast('Demo Payment Successful! Invoice generated.', 'fa-circle-check');
+                showOrderConfirmationModal(data.order || data, data.invoice || null);
+            } catch (err) {
+                placeBtn.disabled = false;
+                updateCheckoutActionLabel();
+                showToast(err.message || 'Error processing demo UPI order. Please ensure backend is running.', 'fa-triangle-exclamation');
+            }
+        }
+
+        function clearCheckoutCart() {
+            localStorage.removeItem('wmCart');
+            localStorage.removeItem('wmPromo');
+            updateCartBadge();
+            if (document.getElementById('checkoutOrderItemsContainer')) renderCheckoutPage();
+        }
+
+        function showOrderConfirmationModal(order, invoice) {
+            const modal = document.getElementById('billingConfirmationModal');
+            if (!modal || !order) return;
+
+            const payStatus = (order.paymentStatus || (invoice && invoice.paymentStatus) || 'PENDING').toUpperCase();
+            const payMethod = order.paymentMethod || (invoice && invoice.paymentMethod) || 'COD';
+
+            const heading = document.getElementById('modalConfirmHeading');
+            const sub = document.getElementById('modalConfirmSub');
+            const demoBadgeWrap = document.getElementById('modalDemoNoticeBanner');
+            const totalLabel = document.getElementById('modalTotalLabel');
+            const statusEl = document.getElementById('modalPaymentStatus');
+            const invBtn = document.getElementById('modalInvoiceBtn');
+            const invNumRow = document.getElementById('modalInvoiceNumRow');
+            const invNumEl = document.getElementById('modalInvoiceNumber');
+
+            const invNumber = (invoice && invoice.invoiceNumber) || order.invoiceNumber || '';
+            if (invNumRow && invNumEl) {
+                if (invNumber) {
+                    invNumRow.style.display = 'flex';
+                    invNumEl.textContent = invNumber;
+                } else {
+                    invNumRow.style.display = 'none';
+                }
+            }
+
+            if (payStatus === 'PAID_DEMO') {
+                heading.textContent = 'Demo Payment Successful';
+                sub.textContent = 'Your order has been saved and your invoice is ready below.';
+                if (demoBadgeWrap) demoBadgeWrap.style.display = 'flex';
+                totalLabel.textContent = 'Final Amount (Demo Paid):';
+                statusEl.innerHTML = '<span class="pay-status-pill pay-status-demo"><i class="fa-solid fa-flask"></i> PAID_DEMO (Demo Payment)</span>';
+                if (invBtn) {
+                    invBtn.style.display = 'inline-flex';
+                    invBtn.href = `invoice.html?order=${encodeURIComponent(order.orderId)}`;
+                    invBtn.innerHTML = '<i class="fa-solid fa-file-invoice"></i> View &amp; Print Invoice';
+                }
+            } else if (payStatus === 'PAID') {
+                heading.textContent = 'Order Confirmed & Paid!';
+                sub.textContent = 'Thank you for supporting your local boutiques.';
+                if (demoBadgeWrap) demoBadgeWrap.style.display = 'none';
+                totalLabel.textContent = 'Final Amount Paid:';
+                statusEl.innerHTML = '<span class="pay-status-pill pay-status-paid"><i class="fa-solid fa-circle-check"></i> PAID</span>';
+                if (invBtn) {
+                    invBtn.style.display = 'inline-flex';
+                    invBtn.href = `invoice.html?order=${encodeURIComponent(order.orderId)}`;
+                    invBtn.innerHTML = '<i class="fa-solid fa-file-invoice"></i> View Invoice';
+                }
+            } else {
+                heading.textContent = 'Order Confirmed (Cash on Delivery)';
+                sub.textContent = 'Pay cash when your order arrives at your doorstep.';
+                if (demoBadgeWrap) demoBadgeWrap.style.display = 'none';
+                totalLabel.textContent = 'Total Payable on Delivery:';
+                statusEl.innerHTML = '<span class="pay-status-pill pay-status-pending"><i class="fa-solid fa-hand-holding-dollar"></i> PENDING (Cash on Delivery)</span>';
+                if (invBtn) {
+                    invBtn.style.display = 'inline-flex';
+                    invBtn.href = `invoice.html?order=${encodeURIComponent(order.orderId)}`;
+                    invBtn.innerHTML = '<i class="fa-solid fa-file-invoice"></i> View COD Bill';
+                }
+            }
+
+            const storeNames = {
+                1: 'Velvet Silk Boutique — Downtown',
+                2: 'Muse Elite Studio — Midtown',
+                3: 'Westside Chic Boutique — Westside'
+            };
+
+            document.getElementById('modalOrderId').textContent = order.orderId;
+            document.getElementById('modalCustomerName').textContent = order.customerName || 'Customer';
+            const contactParts = [order.customerEmail, order.customerPhone].filter(Boolean).join(' · ');
+            const contactEl = document.getElementById('modalCustomerContact');
+            if (contactEl) contactEl.textContent = contactParts || '—';
+            document.getElementById('modalPaymentMethod').textContent = payMethod;
+            document.getElementById('modalBoutiqueName').textContent = order.storeName || storeNames[order.storeId || 1] || 'Local Partner Boutique';
+            document.getElementById('modalEta').textContent = `~${order.estimatedMinutes || 20} Minutes (${order.deliveryType || 'Express Delivery'})`;
+
+            // Financial breakdown
+            const subtotal = Number(order.subtotal != null ? order.subtotal : (invoice ? invoice.subtotal : order.totalAmount) || 0);
+            const discount = Number(order.discount != null ? order.discount : (invoice ? invoice.discount : 0) || 0);
+            const delivery = Number(order.deliveryCharges != null ? order.deliveryCharges : (invoice ? invoice.deliveryCharges : 0) || 0);
+            const total = Number(order.totalAmount != null ? order.totalAmount : (invoice ? invoice.totalAmount : 0) || 0);
+
+            const subEl = document.getElementById('modalSubtotal');
+            const discRow = document.getElementById('modalDiscountRow');
+            const discEl = document.getElementById('modalDiscount');
+            const delEl = document.getElementById('modalDelivery');
+            if (subEl) subEl.textContent = formatRupee(subtotal);
+            if (discRow && discEl) {
+                if (discount > 0) {
+                    discRow.style.display = 'flex';
+                    discEl.textContent = `-${formatRupee(discount)}`;
+                } else {
+                    discRow.style.display = 'none';
+                }
+            }
+            if (delEl) delEl.textContent = delivery > 0 ? formatRupee(delivery) : 'FREE';
+            document.getElementById('modalTotalAmount').textContent = formatRupee(total);
+
+            const itemsList = document.getElementById('modalItemsList');
+            if (itemsList) {
+                const items = order.items || (invoice && invoice.items) || [];
+                itemsList.innerHTML = items.map(it =>
+                    `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12.5px">
+                        <span>${it.name} (${it.size || 'M'}) × ${it.qty || 1}</span>
+                        <strong>${formatRupee(it.itemTotal || (it.price * (it.qty || 1)) || 0)}</strong>
+                    </div>`
+                ).join('');
+            }
+
+            document.getElementById('modalTrackBtn').href = `order-tracking.html?orderId=${encodeURIComponent(order.orderId)}`;
+            modal.style.display = 'flex';
+        }
+    </script>
+
+    <!-- ORDER CONFIRMATION & INVOICE MODAL -->
+    <div id="billingConfirmationModal" style="display:none;position:fixed;inset:0;background:rgba(12,12,20,0.78);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:20px">
+        <div style="background:var(--white);max-width:580px;width:100%;border-radius:var(--radius-lg);padding:28px;border:1.5px solid var(--border-gold);box-shadow:0 24px 60px rgba(0,0,0,0.3);position:relative;max-height:92vh;overflow-y:auto">
+            <div style="text-align:center;margin-bottom:16px">
+                <div style="width:56px;height:56px;border-radius:50%;background:rgba(27,138,90,0.14);color:#1B8A5A;display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:10px">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 id="modalConfirmHeading" style="font-size:22px;color:var(--rich-black);margin-bottom:6px">Order Placed</h2>
+                <p id="modalConfirmSub" style="font-size:13px;color:var(--text-light);margin:0"></p>
+            </div>
+
+            <!-- Clear Demo Notice on Receipt -->
+            <div id="modalDemoNoticeBanner" style="display:none;background:#fff8e6;border:1px solid rgba(201,169,110,0.7);padding:9px 12px;border-radius:var(--radius-sm);font-size:12px;color:#7a5600;margin-bottom:14px;align-items:center;justify-content:center;gap:8px;font-weight:600">
+                <i class="fa-solid fa-flask"></i>
+                <span>Demo Payment – No real money was transferred</span>
+            </div>
+
+            <!-- Order & Invoice Summary Box -->
+            <div style="background:var(--soft-ivory);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:16px;border:1px solid var(--border-subtle);font-size:13px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Order ID:</span>
+                    <strong style="color:var(--rich-black)" id="modalOrderId">—</strong>
+                </div>
+                <div id="modalInvoiceNumRow" style="display:none;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Invoice No.:</span>
+                    <strong style="color:var(--wine)" id="modalInvoiceNumber">—</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Customer:</span>
+                    <strong style="color:var(--rich-black)" id="modalCustomerName">—</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Contact:</span>
+                    <span style="color:var(--text-mid);font-size:12px" id="modalCustomerContact">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Boutique:</span>
+                    <strong style="color:var(--rich-black)" id="modalBoutiqueName">—</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Payment Method:</span>
+                    <strong style="color:var(--rich-black)" id="modalPaymentMethod">—</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+                    <span style="color:var(--text-light)">Payment Status:</span>
+                    <span id="modalPaymentStatus">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+                    <span style="color:var(--text-light)">Estimated Delivery:</span>
+                    <strong style="color:var(--express-green)" id="modalEta">~20 Minutes</strong>
+                </div>
+                <div style="border-top:1px dashed var(--border-gold);padding-top:10px;margin-top:8px">
+                    <div style="font-size:11.5px;text-transform:uppercase;color:var(--text-light);font-weight:700;margin-bottom:6px">Items Ordered</div>
+                    <div id="modalItemsList"></div>
+                </div>
+                <div style="border-top:1px dashed var(--border-gold);padding-top:10px;margin-top:10px;font-size:12.5px">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                        <span style="color:var(--text-light)">Subtotal:</span>
+                        <span id="modalSubtotal">₹0.00</span>
+                    </div>
+                    <div id="modalDiscountRow" style="display:none;justify-content:space-between;margin-bottom:4px;color:var(--express-green)">
+                        <span>Coupon Discount:</span>
+                        <strong id="modalDiscount">-₹0.00</strong>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                        <span style="color:var(--text-light)">Delivery Charge:</span>
+                        <span id="modalDelivery">FREE</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-subtle);padding-top:8px">
+                        <span id="modalTotalLabel" style="font-weight:600;font-size:14px;color:var(--rich-black)">Final Amount:</span>
+                        <strong style="font-size:18px;color:var(--wine)" id="modalTotalAmount">₹0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a id="modalInvoiceBtn" href="invoice.html" class="btn btn-gold" style="display:none;flex:1;text-align:center;padding:12px;font-size:13px;justify-content:center;align-items:center;gap:6px">
+                    <i class="fa-solid fa-file-invoice"></i> View Invoice
+                </a>
+                <a id="modalTrackBtn" href="order-tracking.html" class="btn btn-primary" style="flex:1;text-align:center;padding:12px;font-size:13px">
+                    <i class="fa-solid fa-truck-fast"></i> Track Order
+                </a>
+                <a href="profile.html" class="btn btn-outline" style="flex:1;text-align:center;padding:12px;font-size:13px">
+                    My Orders
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

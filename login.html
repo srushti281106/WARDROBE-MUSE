@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sign In | Wardrobe Muse</title>
+    <meta name="description" content="Sign in to your Wardrobe Muse client account for smart personal styling, size recommendations, and express local delivery.">
+    <link rel="stylesheet" href="css/style.css?v=20261210">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="auth-card reveal">
+        <div class="auth-header">
+            <a href="index.html" class="logo">
+                <em>Wardrobe <span>Muse</span></em>
+            </a>
+            <div>
+                <span class="role-badge role-badge-customer">
+                    <i class="fa-solid fa-gem"></i> Client Account
+                </span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your Wardrobe Muse customer account</p>
+        </div>
+
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)" novalidate>
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="sophia@wardrobemuse.com" required autocomplete="email">
+
+            <label for="loginPassword">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" aria-describedby="loginPassError loginPassRules">
+                <button type="button" class="password-toggle-btn" id="togglePasswordBtn" onclick="togglePassVisibility('loginPassword', 'togglePasswordBtn')" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <div id="loginPassError" class="auth-field-error" role="alert"></div>
+            <ul id="loginPassRules" class="password-rules password-rules-collapsible" aria-label="Password requirements" aria-hidden="true" hidden style="display: none;">
+                <li data-rule="length"><i class="fa-regular fa-circle"></i> Minimum 8 characters</li>
+                <li data-rule="uppercase"><i class="fa-regular fa-circle"></i> One uppercase letter (A–Z)</li>
+                <li data-rule="lowercase"><i class="fa-regular fa-circle"></i> One lowercase letter (a–z)</li>
+                <li data-rule="digit"><i class="fa-regular fa-circle"></i> One digit (0–9)</li>
+                <li data-rule="special"><i class="fa-regular fa-circle"></i> One special character (@, #, $, %, !, *)</li>
+                <li class="password-rules-success" aria-live="polite"><i class="fa-solid fa-circle-check"></i> Password meets all security requirements</li>
+            </ul>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px">
+                <label style="display:flex;align-items:center;gap:6px;margin-bottom:0;cursor:pointer">
+                    <input type="checkbox" id="rememberMe" checked style="width:auto;margin:0"> Remember me
+                </label>
+                <a href="javascript:void(0)" onclick="openForgotModal()" style="color:var(--brand-4);font-weight:600;cursor:pointer">Forgot password?</a>
+            </div>
+
+            <button type="submit" id="loginBtn" class="btn-brand-primary">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Account
+            </button>
+        </form>
+
+        <div style="text-align:center;margin-top:20px;font-size:13.5px;color:var(--text-mid)">
+            Don't have an account yet? <a href="register.html" style="color:var(--brand-4);font-weight:600">Create Client Account</a>
+        </div>
+
+        <!-- Dedicated Staff Portals Link -->
+        <div style="margin-top:24px;padding-top:16px;border-top:1px dashed rgba(136,75,98,0.2);display:flex;justify-content:center;gap:18px;font-size:12px">
+            <a href="manager-login.html" style="color:var(--brand-3);font-weight:600"><i class="fa-solid fa-store"></i> Boutique Manager</a>
+            <span style="color:var(--border-subtle)">•</span>
+            <a href="delivery-login.html" style="color:#1B8A5A;font-weight:600"><i class="fa-solid fa-truck-fast"></i> Delivery Partner</a>
+            <span style="color:var(--border-subtle)">•</span>
+            <a href="admin-login.html" style="color:var(--gold-dark);font-weight:600"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- FORGOT PASSWORD MODAL (LOCAL DEV & DEMO MODE — NO EMAIL DEPENDENCY)       -->
+    <!-- ========================================================================= -->
+    <div id="forgotModal" class="modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.65);z-index:9999;align-items:center;justify-content:center;padding:16px">
+        <div class="auth-card" style="max-width:440px;width:100%;margin:0;position:relative;animation:fadeIn 0.3s ease">
+            <button onclick="closeForgotModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:22px;color:var(--text-light);cursor:pointer">&times;</button>
+            
+            <div class="auth-header" style="margin-bottom:18px">
+                <span class="role-badge" style="background:rgba(201,168,76,0.15);color:var(--gold-dark);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600">
+                    <i class="fa-solid fa-key"></i> Password Recovery
+                </span>
+                <h3 style="font-size:22px;margin:8px 0 4px;color:var(--rich-black);font-family:var(--font-heading)">Reset Account Password</h3>
+                <p id="forgotSubtitle" style="font-size:12.5px;color:var(--text-mid);margin:0">
+                    Step 1 of 3: Enter your registered email
+                </p>
+            </div>
+
+            <!-- STEP 1: Enter Email -->
+            <div id="forgotStep1">
+                <label for="resetEmailInput">Registered Email Address</label>
+                <input type="email" id="resetEmailInput" placeholder="sophia@wardrobemuse.com" value="sophia@wardrobemuse.com" style="margin-bottom:16px">
+
+                <button type="button" id="btnRequestCode" onclick="handleRequestResetCode()" class="btn-brand-primary" style="width:100%">
+                    <i class="fa-solid fa-paper-plane"></i> Generate Verification Code
+                </button>
+            </div>
+
+            <!-- STEP 2: Verify Code (Dev / Demo Mode Display) -->
+            <div id="forgotStep2" style="display:none">
+                <div style="background:#FFF9E6;border:1px solid var(--gold);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px">
+                    <div style="font-size:11.5px;font-weight:700;color:var(--gold-dark);display:flex;align-items:center;gap:6px">
+                        <i class="fa-solid fa-flask"></i> Security Demo Sandbox Mode
+                    </div>
+                    <div style="font-size:12px;color:#5c4718;margin-top:4px">
+                        Reset verification code for <strong id="demoEmailTarget"></strong>:
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;background:#fff;padding:8px 12px;border-radius:4px;border:1px dashed var(--gold)">
+                        <span id="demoCodeDisplay" style="font-size:18px;font-weight:700;letter-spacing:3px;color:var(--wine)">------</span>
+                        <button type="button" onclick="autoFillCode()" style="background:var(--wine);color:#fff;border:none;padding:4px 10px;border-radius:4px;font-size:11px;cursor:pointer">
+                            Auto-Fill Code
+                        </button>
+                    </div>
+                    <div style="font-size:11px;color:#8a703a;margin-top:4px">
+                        <i class="fa-regular fa-clock"></i> Code expires in 10 minutes.
+                    </div>
+                </div>
+
+                <label for="resetCodeInput">Enter 6-Digit Code</label>
+                <input type="text" id="resetCodeInput" maxlength="6" placeholder="e.g. 123456" style="letter-spacing:3px;font-size:16px;text-align:center;margin-bottom:16px">
+
+                <div style="display:flex;gap:10px">
+                    <button type="button" onclick="backToStep1()" class="btn-brand-secondary" style="flex:1">Back</button>
+                    <button type="button" id="btnVerifyCode" onclick="handleVerifyResetCode()" class="btn-brand-primary" style="flex:2">
+                        Verify Code <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Enter New Password -->
+            <div id="forgotStep3" style="display:none">
+                <label for="newPassInput">New Password *</label>
+                <div class="password-wrapper" style="margin-bottom:12px">
+                    <input type="password" id="newPassInput" placeholder="Min 8 chars, A-z, 0-9, symbol" required aria-describedby="newPassError newPassRules">
+                    <button type="button" class="password-toggle-btn" id="toggleNewPassBtn" onclick="togglePassVisibility('newPassInput', 'toggleNewPassBtn')" aria-label="Show password" aria-pressed="false" title="Show password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <div id="newPassError" class="auth-field-error" role="alert"></div>
+                <ul id="newPassRules" class="password-rules password-rules-collapsible" aria-label="New password requirements" aria-hidden="true" hidden style="display: none;">
+                    <li data-rule="length"><i class="fa-regular fa-circle"></i> Minimum 8 characters</li>
+                    <li data-rule="uppercase"><i class="fa-regular fa-circle"></i> One uppercase letter (A–Z)</li>
+                    <li data-rule="lowercase"><i class="fa-regular fa-circle"></i> One lowercase letter (a–z)</li>
+                    <li data-rule="digit"><i class="fa-regular fa-circle"></i> One digit (0–9)</li>
+                    <li data-rule="special"><i class="fa-regular fa-circle"></i> One special character (@, #, $, %, !, *)</li>
+                    <li class="password-rules-success" aria-live="polite"><i class="fa-solid fa-circle-check"></i> Password meets all security requirements</li>
+                </ul>
+
+                <label for="newPassConfirmInput">Confirm New Password *</label>
+                <div class="password-wrapper" style="margin-bottom:18px">
+                    <input type="password" id="newPassConfirmInput" placeholder="Re-enter password" required>
+                    <button type="button" class="password-toggle-btn" id="toggleConfirmPassBtn" onclick="togglePassVisibility('newPassConfirmInput', 'toggleConfirmPassBtn')" aria-label="Show password" aria-pressed="false" title="Show password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+
+                <button type="button" id="btnSavePassword" onclick="handleSaveNewPassword()" class="btn-brand-primary" style="width:100%">
+                    <i class="fa-solid fa-lock"></i> Save New Password
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth-validation.js?v=20261210"></script>
+    <script>
+        function togglePassVisibility(inputId, btnId) {
+            WMAuthValidation.togglePasswordVisibility(inputId, btnId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            WMAuthValidation.attachPasswordValidation(
+                document.getElementById('loginPassword'),
+                document.getElementById('loginPassError'),
+                document.getElementById('loginPassRules'),
+                { dynamicShow: true, enforceStrength: false }
+            );
+            WMAuthValidation.attachPasswordValidation(
+                document.getElementById('newPassInput'),
+                document.getElementById('newPassError'),
+                document.getElementById('newPassRules'),
+                { dynamicShow: true, enforceStrength: true }
+            );
+        });
+
+        // ==========================================
+        // FORGOT PASSWORD MODAL CONTROLLER
+        // ==========================================
+        let currentResetEmail = '';
+        let generatedResetCode = '';
+
+        function openForgotModal() {
+            const email = document.getElementById('loginEmail')?.value.trim();
+            if (email) {
+                document.getElementById('resetEmailInput').value = email;
+            }
+            backToStep1();
+            const modal = document.getElementById('forgotModal');
+            modal.style.display = 'flex';
+        }
+
+        function closeForgotModal() {
+            document.getElementById('forgotModal').style.display = 'none';
+        }
+
+        function backToStep1() {
+            document.getElementById('forgotStep1').style.display = 'block';
+            document.getElementById('forgotStep2').style.display = 'none';
+            document.getElementById('forgotStep3').style.display = 'none';
+            document.getElementById('forgotSubtitle').textContent = 'Step 1 of 3: Enter your registered email';
+        }
+
+        function autoFillCode() {
+            if (generatedResetCode) {
+                document.getElementById('resetCodeInput').value = generatedResetCode;
+            }
+        }
+
+        async function handleRequestResetCode() {
+            const email = document.getElementById('resetEmailInput')?.value.trim();
+            const btn = document.getElementById('btnRequestCode');
+
+            if (!email) {
+                showToast('Please enter your registered email address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/forgot-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    currentResetEmail = email;
+                    generatedResetCode = data.demoCode || '';
+                    document.getElementById('demoEmailTarget').textContent = email;
+                    document.getElementById('demoCodeDisplay').textContent = generatedResetCode;
+                    
+                    document.getElementById('forgotStep1').style.display = 'none';
+                    document.getElementById('forgotStep2').style.display = 'block';
+                    document.getElementById('forgotStep3').style.display = 'none';
+                    document.getElementById('forgotSubtitle').textContent = 'Step 2 of 3: Verify temporary reset code';
+                    showToast('Reset verification code generated!', 'fa-circle-check');
+                } else {
+                    showToast(data.message || 'No account found with this email.', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Failed to connect to backend service.', 'fa-circle-xmark');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Generate Verification Code';
+            }
+        }
+
+        async function handleVerifyResetCode() {
+            const code = document.getElementById('resetCodeInput')?.value.trim();
+            const btn = document.getElementById('btnVerifyCode');
+
+            if (!code || code.length !== 6) {
+                showToast('Please enter the 6-digit verification code.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/verify-reset-code`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: currentResetEmail, code })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    document.getElementById('forgotStep1').style.display = 'none';
+                    document.getElementById('forgotStep2').style.display = 'none';
+                    document.getElementById('forgotStep3').style.display = 'block';
+                    document.getElementById('forgotSubtitle').textContent = 'Step 3 of 3: Choose your new password';
+                    showToast('Code confirmed! Set your new password.', 'fa-circle-check');
+                } else {
+                    showToast(data.message || 'Invalid or expired code.', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Verification failed. Server connection error.', 'fa-circle-xmark');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Verify Code <i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        async function handleSaveNewPassword() {
+            const newPass = document.getElementById('newPassInput')?.value;
+            const confirmPass = document.getElementById('newPassConfirmInput')?.value;
+            const code = document.getElementById('resetCodeInput')?.value.trim();
+            const btn = document.getElementById('btnSavePassword');
+
+            const newPassCheck = WMAuthValidation.validatePassword(newPass);
+            if (!newPassCheck.valid) {
+                const errEl = document.getElementById('newPassError');
+                if (errEl) {
+                    errEl.textContent = newPassCheck.message;
+                    errEl.classList.add('visible');
+                }
+                showToast(newPassCheck.message, 'fa-circle-exclamation');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                showToast('Passwords do not match. Please verify.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: currentResetEmail, code, newPassword: newPass })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    showToast('Password updated successfully! Please sign in.', 'fa-circle-check');
+                    closeForgotModal();
+                    document.getElementById('loginEmail').value = currentResetEmail;
+                    document.getElementById('loginPassword').value = newPass;
+                } else {
+                    showToast(data.message || 'Failed to update password.', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Failed to update password. Server connection error.', 'fa-circle-xmark');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-lock"></i> Save New Password';
+            }
+        }
+
+        // ==========================================
+        // PRIMARY LOGIN HANDLER
+        // ==========================================
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail')?.value.trim();
+            const passwordInput = document.getElementById('loginPassword');
+            const password = passwordInput ? passwordInput.value : '';
+            const passErr = document.getElementById('loginPassError');
+            const btn = document.getElementById('loginBtn');
+
+            if (!email) {
+                showToast('Please enter your email address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter a valid email address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            if (!password) {
+                const msg = 'Please enter your password.';
+                if (passErr) {
+                    passErr.textContent = msg;
+                    passErr.classList.add('visible');
+                }
+                if (passwordInput) {
+                    passwordInput.classList.add('input-invalid');
+                    passwordInput.focus();
+                }
+                showToast(msg, 'fa-circle-exclamation');
+                return;
+            } else if (passErr) {
+                passErr.textContent = '';
+                passErr.classList.remove('visible');
+                passwordInput?.classList.remove('input-invalid');
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                
+                if (res.ok && data.success && data.user) {
+                    const user = data.user;
+                    const rememberMe = document.getElementById('rememberMe')?.checked;
+                    sessionStorage.setItem('wmUser', JSON.stringify(user));
+                    if (rememberMe) {
+                        localStorage.setItem('wmUser', JSON.stringify(user));
+                    } else {
+                        localStorage.removeItem('wmUser');
+                    }
+                    
+                    showToast(`Welcome back, ${user.name || user.firstName || 'Client'}!`, 'fa-circle-check');
+                    
+                    // Route based on verified role from MySQL
+                    setTimeout(() => {
+                        const role = (user.role || '').toLowerCase();
+                        if (role === 'admin') {
+                            sessionStorage.setItem('wmAdminUser', JSON.stringify(user));
+                            if (rememberMe) localStorage.setItem('wmAdminUser', JSON.stringify(user));
+                            window.location.href = 'admin-dashboard.html';
+                        } else if (role === 'manager' || role === 'store_manager') {
+                            sessionStorage.setItem('wmManagerUser', JSON.stringify(user));
+                            if (rememberMe) localStorage.setItem('wmManagerUser', JSON.stringify(user));
+                            window.location.href = 'manager-dashboard.html';
+                        } else if (role === 'delivery' || role === 'delivery_partner') {
+                            sessionStorage.setItem('wmDeliveryUser', JSON.stringify(user));
+                            if (rememberMe) localStorage.setItem('wmDeliveryUser', JSON.stringify(user));
+                            window.location.href = 'delivery-dashboard.html';
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }, 600);
+                } else {
+                    const errMsg = data.message || 'Invalid email or password. Please check your credentials and try again.';
+                    if (passErr) {
+                        passErr.textContent = errMsg;
+                        passErr.classList.add('visible');
+                    }
+                    if (passwordInput) {
+                        passwordInput.classList.add('input-invalid');
+                        passwordInput.classList.remove('input-valid');
+                    }
+                    showToast(errMsg, 'fa-circle-exclamation');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Account';
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Unable to connect to server. Please check that Spring Boot is running on port 8080.', 'fa-circle-xmark');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Account';
+            }
+        }
+    </script>
+</body>
+</html>

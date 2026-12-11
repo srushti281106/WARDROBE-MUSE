@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Manager Dashboard | Wardrobe Muse</title>
+    <meta name="description" content="Local boutique operations console for Wardrobe Muse partner boutiques.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .manager-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+            background: #faf8f5;
+        }
+        .manager-sidebar {
+            background: #140d12;
+            color: #fff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1.5px solid var(--border-gold);
+        }
+        .manager-brand {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        .manager-brand em { font-style: normal; color: #fff; }
+        .manager-brand span { color: var(--gold); }
+        .store-pill {
+            background: rgba(166, 120, 138, 0.2);
+            border: 1px solid var(--brand-2);
+            color: var(--gold-light);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .manager-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .manager-nav button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13.5px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+        .manager-nav button:hover,
+        .manager-nav button.active {
+            background: rgba(121, 53, 79, 0.35);
+            color: #fff;
+            border-color: var(--brand-3);
+        }
+        .manager-nav button i {
+            width: 18px;
+            color: var(--gold);
+        }
+        .manager-main {
+            padding: 36px 40px;
+            overflow-y: auto;
+        }
+        .manager-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            transition: var(--transition);
+        }
+        .kpi-title {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .kpi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--rich-black);
+            font-family: var(--font-heading);
+        }
+        .kpi-icon {
+            position: absolute;
+            right: 18px;
+            top: 20px;
+            font-size: 22px;
+            color: var(--brand-3);
+            opacity: 0.85;
+        }
+        .data-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .data-card-header {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            background: #fff;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .data-table th {
+            background: #faf8f5;
+            padding: 12px 18px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-mid);
+            border-bottom: 1.5px solid var(--border-subtle);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+        }
+        .data-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+        .data-table tr:hover {
+            background: rgba(166, 120, 138, 0.04);
+        }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(12, 12, 20, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-md);
+            max-width: 540px;
+            width: 90%;
+            padding: 30px;
+            border: 2px solid var(--border-gold);
+            box-shadow: var(--shadow-lg);
+        }
+        @media(max-width: 900px) {
+            .manager-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Access Denied Protection Script: runs before paint -->
+    <script>
+        (function() {
+            try {
+                const user = JSON.parse(localStorage.getItem('wmManagerUser') || localStorage.getItem('wmUser') || 'null');
+                if (!user || ((user.role || '').toLowerCase() !== 'manager' && (user.role || '').toLowerCase() !== 'store_manager')) {
+                    alert('Access denied. Local Store Manager authentication required.');
+                    window.location.href = 'manager-login.html';
+                }
+            } catch (e) {
+                window.location.href = 'manager-login.html';
+            }
+        })();
+    </script>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="manager-layout">
+        <!-- SIDEBAR -->
+        <aside class="manager-sidebar">
+            <div class="manager-brand">
+                <em>Wardrobe <span>Muse</span></em>
+                <span style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold-light);display:block;margin-top:4px">
+                    <i class="fa-solid fa-shop"></i> Boutique Operations Console
+                </span>
+            </div>
+
+            <div class="store-pill" id="assignedStoreBadge">
+                <i class="fa-solid fa-store" style="color:var(--gold)"></i>
+                <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                    <strong id="assignedStoreName">Velvet Silk Boutique</strong>
+                </div>
+            </div>
+
+            <ul class="manager-nav">
+                <li>
+                    <button class="active" onclick="switchManagerTab('tabOrders', this)">
+                        <i class="fa-solid fa-box-open"></i> Store Orders & Prep
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchManagerTab('tabProducts', this)">
+                        <i class="fa-solid fa-shirt"></i> Inventory & Stock
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchManagerTab('tabStoreInfo', this)">
+                        <i class="fa-solid fa-circle-info"></i> Boutique Profile
+                    </button>
+                </li>
+            </ul>
+
+            <div style="padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+                <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:10px" id="managerNameDisplay">
+                    Manager: <strong>Active Manager</strong>
+                </div>
+                <button onclick="managerLogout()" class="btn btn-outline" style="width:100%;padding:8px;font-size:12px;color:#ff6b6b;border-color:rgba(255,107,107,0.4)">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="manager-main">
+            <!-- Header Bar -->
+            <div class="manager-header-bar">
+                <div>
+                    <h1 style="font-size:26px;color:var(--rich-black);margin-bottom:4px" id="pageTitle">Boutique Operations</h1>
+                    <p style="font-size:13px;color:var(--text-light);margin:0">Hyperlocal stock fulfillment, packaging & express dispatch coordination</p>
+                </div>
+                <div style="display:flex;gap:10px">
+                    <button onclick="loadDashboardData()" class="btn btn-primary" style="padding:9px 16px;font-size:12.5px">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Store KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Assigned Orders</div>
+                    <div class="kpi-value" id="kpiTotalOrders">0</div>
+                    <i class="fa-solid fa-cart-shopping kpi-icon"></i>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Orders in Prep</div>
+                    <div class="kpi-value" id="kpiPreparingOrders" style="color:#d9480f">0</div>
+                    <i class="fa-solid fa-boxes-packing kpi-icon"></i>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Ready for Courier</div>
+                    <div class="kpi-value" id="kpiReadyOrders" style="color:#2b8a3e">0</div>
+                    <i class="fa-solid fa-truck-ramp-box kpi-icon"></i>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Active Catalog Items</div>
+                    <div class="kpi-value" id="kpiTotalProducts">0</div>
+                    <i class="fa-solid fa-shirt kpi-icon"></i>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Low Stock Items</div>
+                    <div class="kpi-value" id="kpiLowStock" style="color:#c92a2a">0</div>
+                    <i class="fa-solid fa-triangle-exclamation kpi-icon"></i>
+                </div>
+            </div>
+
+            <!-- TAB 1: STORE ORDERS & PREP -->
+            <section id="tabOrders" class="tab-section active">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3 style="font-size:17px;margin:0">Assigned Customer Orders</h3>
+                        <span style="font-size:12px;color:var(--text-light)">Orders routed to this boutique for dispatch</span>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Date</th>
+                                    <th>Delivery Type</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Preparation Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerOrdersTableBody">
+                                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light)"><i class="fa-solid fa-spinner fa-spin"></i> Loading assigned orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INVENTORY & STOCK -->
+            <section id="tabProducts" class="tab-section">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3 style="font-size:17px;margin:0">Boutique Inventory & Sizes</h3>
+                        <span style="font-size:12px;color:var(--text-light)">Update real-time stock and store-specific prices</span>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Available Sizes</th>
+                                    <th>Store Price</th>
+                                    <th>In Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerProductsTableBody">
+                                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light)"><i class="fa-solid fa-spinner fa-spin"></i> Loading catalog inventory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: BOUTIQUE PROFILE -->
+            <section id="tabStoreInfo" class="tab-section">
+                <div class="data-card" style="max-width:680px">
+                    <div class="data-card-header">
+                        <h3 style="font-size:17px;margin:0">Assigned Boutique Details</h3>
+                    </div>
+                    <div style="padding:24px" id="storeDetailsContainer">
+                        <p style="color:var(--text-light)"><i class="fa-solid fa-spinner fa-spin"></i> Loading boutique profile...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Stock Edit Modal -->
+    <div id="stockEditModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="margin:0;font-size:18px" id="modalProductName">Edit Store Inventory</h3>
+                <button onclick="closeStockModal()" style="background:none;border:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="stockEditForm" onsubmit="saveStockChanges(event)">
+                <input type="hidden" id="editProductId">
+                
+                <label>Stock Quantity Available in Store *</label>
+                <input type="number" id="editStockQty" min="0" required style="width:100%;margin-bottom:16px">
+
+                <label>Store Specific Price (₹) *</label>
+                <input type="number" id="editStorePrice" min="0" step="0.01" required style="width:100%;margin-bottom:16px">
+
+                <label>Available Sizes (comma-separated, e.g. XS, S, M, L)</label>
+                <input type="text" id="editSizes" style="width:100%;margin-bottom:20px">
+
+                <div style="display:flex;gap:10px">
+                    <button type="submit" id="saveStockBtn" class="btn btn-primary" style="flex:1;padding:11px">Save Stock Updates</button>
+                    <button type="button" onclick="closeStockModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        let currentManager = null;
+        let assignedStore = null;
+
+        function getApiBase() {
+            return (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            currentManager = JSON.parse(localStorage.getItem('wmManagerUser') || localStorage.getItem('wmUser') || 'null');
+            if (currentManager) {
+                document.getElementById('managerNameDisplay').innerHTML = `Manager: <strong>${currentManager.name || currentManager.email}</strong>`;
+            }
+            loadDashboardData();
+        });
+
+        function switchManagerTab(tabId, btn) {
+            document.querySelectorAll('.tab-section').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.manager-nav button').forEach(b => b.classList.remove('active'));
+            const tab = document.getElementById(tabId);
+            if (tab) tab.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function managerLogout() {
+            localStorage.removeItem('wmManagerUser');
+            localStorage.removeItem('wmUser');
+            localStorage.removeItem('wmAdminUser');
+            localStorage.removeItem('wmDeliveryUser');
+            window.location.href = 'login.html';
+        }
+
+        async function loadDashboardData() {
+            if (!currentManager) return;
+            const uid = currentManager.userId || currentManager.id;
+            const api = getApiBase();
+
+            try {
+                // 1. Fetch Store Profile
+                const storeRes = await fetch(`${api}/manager/store?userId=${uid}`);
+                const storeData = await storeRes.json();
+                if (storeData.success && storeData.store) {
+                    assignedStore = storeData.store;
+                    document.getElementById('assignedStoreName').innerText = assignedStore.storeName || assignedStore.name;
+                    renderStoreProfile(assignedStore);
+                } else {
+                    document.getElementById('assignedStoreName').innerText = "No Store Assigned";
+                    showToast(storeData.message || "No boutique is assigned to your account. Contact Admin.", "fa-circle-exclamation");
+                }
+
+                // 2. Fetch Stats
+                const statsRes = await fetch(`${api}/manager/stats?userId=${uid}`);
+                const statsData = await statsRes.json();
+                if (statsData.success && statsData.stats) {
+                    const s = statsData.stats;
+                    document.getElementById('kpiTotalOrders').innerText = s.totalOrders || 0;
+                    document.getElementById('kpiPreparingOrders').innerText = s.preparingOrders || 0;
+                    document.getElementById('kpiReadyOrders').innerText = s.readyOrders || 0;
+                    document.getElementById('kpiTotalProducts').innerText = s.totalProducts || 0;
+                    document.getElementById('kpiLowStock').innerText = s.lowStockItems || 0;
+                }
+
+                // 3. Fetch Orders
+                loadOrders(uid);
+
+                // 4. Fetch Products
+                loadProducts(uid);
+
+            } catch (err) {
+                console.error("Dashboard error", err);
+                showToast("Failed to connect to backend server.", "fa-circle-xmark");
+            }
+        }
+
+        async function loadOrders(uid) {
+            const api = getApiBase();
+            try {
+                const res = await fetch(`${api}/manager/orders?userId=${uid}`);
+                const data = await res.json();
+                const tbody = document.getElementById('managerOrdersTableBody');
+                if (data.success && data.orders && data.orders.length > 0) {
+                    tbody.innerHTML = data.orders.map(o => {
+                        const statusClass = (o.status || '').toLowerCase().replace(/[\s_]+/g, '-');
+                        return `
+                            <tr>
+                                <td><strong>#${o.orderId || o.id}</strong></td>
+                                <td style="font-size:12px;color:var(--text-light)">${o.orderDate ? new Date(o.orderDate).toLocaleDateString() : 'Recent'}</td>
+                                <td>
+                                    <span class="badge ${o.deliveryType === 'express' ? 'badge-express' : 'badge-store'}">
+                                        <i class="fa-solid ${o.deliveryType === 'express' ? 'fa-bolt' : 'fa-truck'}"></i> ${o.deliveryType || 'standard'}
+                                    </span>
+                                </td>
+                                <td><strong>₹${Number(o.totalAmount || 0).toLocaleString()}</strong></td>
+                                <td><span class="status-pill status-${statusClass}">${o.status || 'Pending'}</span></td>
+                                <td>
+                                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                                        <button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="updateOrderStatus(${o.orderId || o.id}, 'Store Confirmed')">
+                                            Confirm
+                                        </button>
+                                        <button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="updateOrderStatus(${o.orderId || o.id}, 'Preparing Order')">
+                                            Prepare
+                                        </button>
+                                        <button class="btn btn-primary" style="padding:4px 8px;font-size:11px" onclick="updateOrderStatus(${o.orderId || o.id}, 'Ready for Pickup')">
+                                            Ready
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light)">No orders currently routed to this boutique.</td></tr>`;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function loadProducts(uid) {
+            const api = getApiBase();
+            try {
+                const res = await fetch(`${api}/manager/products?userId=${uid}`);
+                const data = await res.json();
+                const tbody = document.getElementById('managerProductsTableBody');
+                if (data.success && data.products && data.products.length > 0) {
+                    tbody.innerHTML = data.products.map(p => `
+                        <tr>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:12px">
+                                    <img src="${p.imageUrl || 'images/new2-01.jpg'}" style="width:42px;height:42px;border-radius:6px;object-fit:cover" alt="${p.name}">
+                                    <div>
+                                        <strong>${p.name}</strong>
+                                        <span style="font-size:11px;color:var(--text-light);display:block">ID: #${p.productId || p.id}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${p.categoryName || 'Fashion'}</td>
+                            <td><span style="font-size:11.5px;color:var(--text-mid)">${p.availableSizes || p.size || 'XS, S, M, L'}</span></td>
+                            <td><strong>₹${Number(p.price || 0).toLocaleString()}</strong></td>
+                            <td>
+                                <span style="font-weight:700;color:${(p.stockQuantity || 0) < 5 ? '#c92a2a' : '#2b8a3e'}">
+                                    ${p.stockQuantity !== undefined ? p.stockQuantity : 10} units
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-outline" style="padding:6px 12px;font-size:11px" 
+                                    onclick="openStockModal(${p.productId || p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.stockQuantity || 10}, ${p.price || 0}, '${p.availableSizes || 'XS, S, M, L'}')">
+                                    <i class="fa-solid fa-pen-to-square"></i> Update
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-light)">No catalog products found.</td></tr>`;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderStoreProfile(store) {
+            const container = document.getElementById('storeDetailsContainer');
+            container.innerHTML = `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                    <div>
+                        <label style="font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:700">Boutique Name</label>
+                        <div style="font-size:15px;font-weight:600;color:var(--rich-black)">${store.storeName || store.name}</div>
+                    </div>
+                    <div>
+                        <label style="font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:700">Contact Phone</label>
+                        <div style="font-size:15px;color:var(--rich-black)">${store.phone || store.contactNumber || '+91 98201 12345'}</div>
+                    </div>
+                    <div style="grid-column:1 / -1">
+                        <label style="font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:700">Boutique Address</label>
+                        <div style="font-size:14px;color:var(--text-mid)">${store.address || 'Fashion Avenue, Downtown'}</div>
+                    </div>
+                    <div>
+                        <label style="font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:700">Express Delivery Radius</label>
+                        <div style="font-size:14px;color:var(--express-green);font-weight:600"><i class="fa-solid fa-bolt"></i> Up to 5 km (Target ~20 mins)</div>
+                    </div>
+                    <div>
+                        <label style="font-size:11px;text-transform:uppercase;color:var(--text-light);font-weight:700">Role Authority</label>
+                        <div style="font-size:14px;color:var(--brand-4);font-weight:600">Local Boutique Manager</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            if (!currentManager) return;
+            const uid = currentManager.userId || currentManager.id;
+            const api = getApiBase();
+
+            try {
+                const res = await fetch(`${api}/manager/orders/${orderId}/status?userId=${uid}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Order #${orderId} marked as "${newStatus}"!`, 'fa-circle-check');
+                    loadOrders(uid);
+                    loadDashboardData();
+                } else {
+                    showToast(data.message || 'Status update failed.', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                console.error(e);
+                showToast('Failed to connect to backend server.', 'fa-circle-xmark');
+            }
+        }
+
+        function openStockModal(productId, name, stock, price, sizes) {
+            document.getElementById('editProductId').value = productId;
+            document.getElementById('modalProductName').innerText = `Update: ${name}`;
+            document.getElementById('editStockQty').value = stock;
+            document.getElementById('editStorePrice').value = price;
+            document.getElementById('editSizes').value = sizes;
+            document.getElementById('stockEditModal').style.display = 'flex';
+        }
+
+        function closeStockModal() {
+            document.getElementById('stockEditModal').style.display = 'none';
+        }
+
+        async function saveStockChanges(e) {
+            e.preventDefault();
+            if (!currentManager) return;
+            const uid = currentManager.userId || currentManager.id;
+            const pid = document.getElementById('editProductId').value;
+            const stock = document.getElementById('editStockQty').value;
+            const price = document.getElementById('editStorePrice').value;
+            const sizes = document.getElementById('editSizes').value;
+            const btn = document.getElementById('saveStockBtn');
+            const api = getApiBase();
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                const res = await fetch(`${api}/manager/products/${pid}/stock?userId=${uid}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        stockQuantity: parseInt(stock),
+                        price: parseFloat(price),
+                        availableSizes: sizes
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast('Store inventory updated successfully!', 'fa-circle-check');
+                    closeStockModal();
+                    loadProducts(uid);
+                } else {
+                    showToast(data.message || 'Failed to update stock.', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to connect to backend.', 'fa-circle-xmark');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Save Stock Updates';
+            }
+        }
+    </script>
+</body>
+</html>

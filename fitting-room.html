@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Try-On | Wardrobe Muse</title>
+    <meta name="description" content="Wardrobe Muse Virtual Try-On — upload your photo or take a selfie, browse the boutique catalogue, and preview your favorite outfits.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --fr-dark: #1A1A1A;
+            --fr-cream: #F5F1EC;
+            --fr-gold: #C9A96E;
+            --fr-pink: #E8B4B8;
+            --fr-wine: #79354F;
+            --fr-pink-soft: rgba(232, 180, 184, 0.24);
+            --fr-font-display: 'Playfair Display', Georgia, serif;
+            --fr-font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .fr-page {
+            font-family: var(--fr-font-sans);
+            background: var(--fr-cream);
+            color: var(--fr-dark);
+        }
+
+        .fr-page h1,
+        .fr-page h2,
+        .fr-page h3 {
+            font-family: var(--fr-font-display);
+        }
+
+        /* Hero */
+        .fr-hero {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D1A24 58%, #4A2133 100%);
+            color: #FFFFFF;
+            padding: 48px 7% 42px;
+            text-align: center;
+            border-bottom: 2px solid var(--fr-gold);
+        }
+        .fr-breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: rgba(245, 241, 236, 0.76);
+            margin-bottom: 14px;
+        }
+        .fr-breadcrumb a {
+            color: var(--fr-gold);
+            text-decoration: none;
+        }
+        .fr-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .fr-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(232, 180, 184, 0.18);
+            border: 1px solid rgba(201, 169, 110, 0.55);
+            color: var(--fr-pink);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .fr-hero h1 {
+            font-size: clamp(32px, 4vw, 46px);
+            font-weight: 600;
+            color: #FFFFFF;
+            margin: 0 0 10px;
+            line-height: 1.18;
+        }
+        .fr-hero h1 em {
+            color: var(--fr-pink);
+            font-style: italic;
+        }
+        .fr-hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: rgba(245, 241, 236, 0.88);
+        }
+
+        /* Main Layout */
+        .fr-main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+        }
+
+        .fr-preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: stretch;
+            margin-bottom: 40px;
+        }
+
+        .fr-card {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(201, 169, 110, 0.45);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 12px 32px rgba(26, 26, 26, 0.07);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fr-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .fr-step-pill {
+            display: inline-block;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #6B1F3C;
+            background: var(--fr-pink-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+        .fr-card-top h2 {
+            font-size: 25px;
+            font-weight: 600;
+            color: var(--fr-dark);
+            margin: 0;
+        }
+        .fr-card-sub {
+            font-size: 14px;
+            color: #554F5E;
+            margin: 4px 0 0;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .fr-action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .fr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: var(--fr-font-sans);
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1.5px solid transparent;
+            text-decoration: none;
+            line-height: 1.2;
+        }
+        .fr-btn-dark {
+            background: var(--fr-dark);
+            color: #FFFFFF;
+            border-color: var(--fr-dark);
+        }
+        .fr-btn-dark:hover {
+            background: #2F1F27;
+            border-color: var(--fr-gold);
+            transform: translateY(-1px);
+        }
+        .fr-btn-pink {
+            background: var(--fr-pink);
+            color: var(--fr-dark);
+            border-color: #DDA0A6;
+        }
+        .fr-btn-pink:hover {
+            background: #E0A3A8;
+            transform: translateY(-1px);
+        }
+        .fr-btn-gold {
+            background: linear-gradient(135deg, #C9A96E, #B58E49);
+            color: #1A1A1A;
+            border-color: #B58E49;
+        }
+        .fr-btn-gold:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+        .fr-btn-outline {
+            background: #FFFFFF;
+            color: var(--fr-dark);
+            border-color: rgba(26, 26, 26, 0.24);
+        }
+        .fr-btn-outline:hover {
+            border-color: var(--fr-gold);
+            background: var(--fr-cream);
+        }
+        .fr-btn-danger-outline {
+            background: #FFFFFF;
+            color: #B91C1C;
+            border-color: rgba(185, 28, 28, 0.35);
+        }
+        .fr-btn-danger-outline:hover {
+            background: #FEF2F2;
+            border-color: #B91C1C;
+        }
+        .fr-btn-sm {
+            padding: 9px 14px;
+            font-size: 13.5px;
+            border-radius: 10px;
+        }
+
+        /* Stage Frames (Matched Height Side-by-Side) */
+        .fr-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 410px;
+            max-height: 540px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #1A1A1A 0%, #2E1C26 100%);
+            border: 1.5px solid rgba(201, 169, 110, 0.48);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fr-empty-state {
+            text-align: center;
+            padding: 28px 24px;
+            color: #F5F1EC;
+            max-width: 340px;
+        }
+        .fr-empty-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 180, 184, 0.16);
+            border: 1.5px solid rgba(201, 169, 110, 0.55);
+            color: var(--fr-pink);
+            font-size: 28px;
+        }
+        .fr-empty-state h3 {
+            font-size: 23px;
+            color: #FFFFFF;
+            margin: 0 0 8px;
+        }
+        .fr-empty-state p {
+            font-size: 14px;
+            color: rgba(245, 241, 236, 0.84);
+            line-height: 1.6;
+            margin: 0 0 14px;
+        }
+        .fr-empty-spec {
+            display: inline-block;
+            font-size: 12.5px;
+            color: var(--fr-gold);
+            background: rgba(201, 169, 110, 0.14);
+            border: 1px solid rgba(201, 169, 110, 0.38);
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .fr-camera-view,
+        .fr-capture-review-view,
+        .fr-photo-preview-view {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            background: #141115;
+        }
+        .fr-camera-view.active,
+        .fr-capture-review-view.active,
+        .fr-photo-preview-view.active {
+            display: flex;
+        }
+
+        .fr-camera-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        .fr-stage-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #1A161B;
+        }
+        .fr-stage-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 6;
+            background: rgba(26, 26, 26, 0.85);
+            color: #FFFFFF;
+            border: 1px solid rgba(201, 169, 110, 0.65);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            backdrop-filter: blur(6px);
+        }
+        .fr-stage-overlay-bar {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 6;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(26, 26, 26, 0.84);
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(201, 169, 110, 0.45);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Photo & Product Footer Info Bars */
+        .fr-info-bar {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: var(--fr-cream);
+            border: 1px solid rgba(201, 169, 110, 0.42);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .fr-photo-controls-bar {
+            display: none;
+        }
+        .fr-photo-controls-bar.active {
+            display: flex;
+        }
+        .fr-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .fr-meta-row strong {
+            font-size: 16px;
+            color: var(--fr-dark);
+        }
+        .fr-meta-row span {
+            font-size: 14px;
+            color: #554F5E;
+        }
+        .fr-product-price-tag {
+            font-size: 18px !important;
+            font-weight: 700;
+            color: #6B1F3C !important;
+        }
+        .fr-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .fr-inline-alert {
+            display: none;
+            margin-top: 14px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            color: #991B1B;
+        }
+        .fr-inline-alert.active {
+            display: block;
+        }
+        .fr-inline-alert strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Generate Photo Action Bar & Local Generated Look Preview */
+        .fr-generate-bar {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D1A24 100%);
+            border: 1.5px solid var(--fr-gold);
+            border-radius: 20px;
+            padding: 22px 26px;
+            margin-bottom: 36px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 12px 30px rgba(26, 26, 26, 0.14);
+        }
+        .fr-generate-bar-copy h3 {
+            font-size: 22px;
+            color: #FFFFFF;
+            margin: 0 0 4px;
+        }
+        .fr-generate-bar-copy p {
+            font-size: 14px;
+            color: rgba(245, 241, 236, 0.85);
+            margin: 0;
+        }
+        .fr-generate-btn {
+            padding: 14px 28px;
+            font-size: 15.5px;
+            border-radius: 14px;
+            min-width: 210px;
+        }
+        .fr-generated-card {
+            display: none;
+            background: #FFFFFF;
+            border: 2px solid var(--fr-gold);
+            border-radius: 22px;
+            padding: 26px;
+            margin-bottom: 38px;
+            box-shadow: 0 14px 36px rgba(26, 26, 26, 0.1);
+        }
+        .fr-generated-card.active {
+            display: block;
+        }
+        .fr-generated-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .fr-generated-head h2 {
+            font-size: 26px;
+            margin: 0;
+            color: var(--fr-dark);
+        }
+        .fr-generated-img-wrap {
+            background: var(--fr-cream);
+            border: 1.5px solid rgba(201, 169, 110, 0.45);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: center;
+            padding: 12px;
+        }
+        .fr-generated-img-wrap img {
+            max-width: 100%;
+            max-height: 620px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 10px 26px rgba(26, 26, 26, 0.14);
+        }
+
+        /* Browse Catalogue Section */
+        .fr-catalog-section {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(201, 169, 110, 0.45);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 12px 32px rgba(26, 26, 26, 0.06);
+        }
+        .fr-catalog-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .fr-catalog-top h2 {
+            font-size: 28px;
+            margin: 4px 0 4px;
+            color: var(--fr-dark);
+        }
+        .fr-catalog-search {
+            position: relative;
+            min-width: 250px;
+            flex: 0 1 320px;
+        }
+        .fr-catalog-search i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #76707E;
+        }
+        .fr-catalog-search input {
+            width: 100%;
+            padding: 10px 14px 10px 40px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(201, 169, 110, 0.5);
+            background: var(--fr-cream);
+            font-family: var(--fr-font-sans);
+            font-size: 14px;
+            color: var(--fr-dark);
+            margin: 0;
+        }
+        .fr-catalog-search input:focus {
+            outline: none;
+            border-color: var(--fr-dark);
+            background: #FFFFFF;
+        }
+
+        .fr-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .fr-filter-pill {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(201, 169, 110, 0.5);
+            background: var(--fr-cream);
+            color: var(--fr-dark);
+            font-family: var(--fr-font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fr-filter-pill:hover {
+            border-color: var(--fr-dark);
+        }
+        .fr-filter-pill.active {
+            background: var(--fr-dark);
+            color: #FFFFFF;
+            border-color: var(--fr-dark);
+        }
+
+        .fr-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 20px;
+        }
+        .fr-product-card {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(201, 169, 110, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .fr-product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--fr-gold);
+            box-shadow: 0 12px 26px rgba(26, 26, 26, 0.1);
+        }
+        .fr-product-card.selected {
+            border: 2.5px solid var(--fr-dark);
+            box-shadow: 0 12px 28px rgba(232, 180, 184, 0.55);
+            background: #FFFDFB;
+        }
+        .fr-product-thumb {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            background: var(--fr-cream);
+            overflow: hidden;
+        }
+        .fr-product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .fr-product-card:hover .fr-product-thumb img {
+            transform: scale(1.04);
+        }
+        .fr-selected-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--fr-dark);
+            color: var(--fr-gold);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+        .fr-product-card.selected .fr-selected-check {
+            display: inline-flex;
+        }
+        .fr-product-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .fr-product-cat {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--fr-wine);
+            margin-bottom: 4px;
+        }
+        .fr-product-name {
+            font-family: var(--fr-font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--fr-dark);
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+        .fr-product-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(201, 169, 110, 0.25);
+        }
+        .fr-product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--fr-dark);
+        }
+        .fr-select-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6B1F3C;
+        }
+        .fr-product-card.selected .fr-select-label {
+            color: #146C43;
+        }
+
+        @media (max-width: 960px) {
+            .fr-preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .fr-main {
+                padding: 22px 14px 52px;
+            }
+            .fr-card,
+            .fr-catalog-section {
+                padding: 18px 16px;
+            }
+            .fr-action-row {
+                grid-template-columns: 1fr;
+            }
+            .fr-stage {
+                min-height: 340px;
+            }
+        }
+    </style>
+</head>
+<body class="fr-page">
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Wardrobe Muse Virtual Try-On &nbsp; ✦ &nbsp; Upload Your Photo or Take a Selfie to Preview Outfits &nbsp; ✦</span>
+        <span>Use code <strong>MUSE10</strong> for 10% Off &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html" class="active">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-count" style="display:none">0</span>
+                </a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" style="display:none">0</span>
+                </a>
+                <a href="profile.html" title="My Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="fr-hero">
+        <div class="fr-breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px"></i>
+            <span>Virtual Try-On</span>
+        </div>
+        <div class="fr-hero-badge">
+            <i class="fa-solid fa-person-dress"></i> Virtual Fitting Room
+        </div>
+        <h1>Virtual <em>Try-On Studio</em></h1>
+        <p>
+            Upload a photo from your device or take a quick selfie, browse our boutique catalogue, and preview your photo alongside your selected Wardrobe Muse outfit.
+        </p>
+    </section>
+
+    <!-- MAIN STUDIO -->
+    <main class="fr-main">
+
+        <!-- SIDE-BY-SIDE PHOTO & PRODUCT PREVIEW -->
+        <section class="fr-preview-grid">
+
+            <!-- LEFT: UPLOAD PHOTO / TAKE A SELFIE -->
+            <div class="fr-card">
+                <div class="fr-card-top">
+                    <div>
+                        <span class="fr-step-pill">Your Photo</span>
+                        <h2>Upload Photo or Take a Selfie</h2>
+                        <p class="fr-card-sub">Select a photo from your gallery or use your camera. Everything stays right on your device.</p>
+                    </div>
+                </div>
+
+                <div class="fr-action-row">
+                    <button type="button" class="fr-btn fr-btn-pink" id="btnUploadPhoto">
+                        <i class="fa-solid fa-image"></i> Upload Photo
+                    </button>
+                    <button type="button" class="fr-btn fr-btn-dark" id="btnTakeSelfie">
+                        <i class="fa-solid fa-camera"></i> Take a Selfie
+                    </button>
+                </div>
+
+                <input
+                    type="file"
+                    id="galleryPhotoInput"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    style="display:none"
+                    aria-label="Upload your photo"
+                >
+
+                <div class="fr-stage" id="photoStage">
+                    <!-- Empty State -->
+                    <div class="fr-empty-state" id="photoEmptyState">
+                        <div class="fr-empty-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h3>Your Photo Preview</h3>
+                        <p>Click <strong>Upload Photo</strong> to choose an image from your gallery, or click <strong>Take a Selfie</strong> to open your camera.</p>
+                        <span class="fr-empty-spec">JPG · JPEG · PNG · WEBP · Up to 10 MB</span>
+                    </div>
+
+                    <!-- Live Camera View -->
+                    <div class="fr-camera-view" id="cameraLiveView">
+                        <span class="fr-stage-badge">
+                            <i class="fa-solid fa-video" style="color:#E8B4B8"></i> Live Camera
+                        </span>
+                        <video id="selfieVideo" class="fr-camera-video" autoplay playsinline muted></video>
+                        <div class="fr-stage-overlay-bar">
+                            <button type="button" class="fr-btn fr-btn-gold" id="btnCaptureSelfie">
+                                <i class="fa-solid fa-camera-retro"></i> Capture Selfie
+                            </button>
+                            <button type="button" class="fr-btn fr-btn-outline" id="btnCloseCamera">
+                                <i class="fa-solid fa-xmark"></i> Close
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Captured Selfie Review -->
+                    <div class="fr-capture-review-view" id="cameraCaptureReviewView">
+                        <span class="fr-stage-badge">
+                            <i class="fa-solid fa-camera" style="color:#C9A96E"></i> Captured Selfie
+                        </span>
+                        <img id="capturedSelfiePreviewImg" class="fr-stage-img" alt="Captured selfie preview">
+                        <div class="fr-stage-overlay-bar">
+                            <button type="button" class="fr-btn fr-btn-gold" id="btnUseCapturedPhoto">
+                                <i class="fa-solid fa-check"></i> Use Photo
+                            </button>
+                            <button type="button" class="fr-btn fr-btn-outline" id="btnRetakeSelfie">
+                                <i class="fa-solid fa-rotate-left"></i> Retake
+                            </button>
+                            <button type="button" class="fr-btn fr-btn-outline" id="btnCancelCapture">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirmed User Photo Preview -->
+                    <div class="fr-photo-preview-view" id="confirmedPhotoView">
+                        <span class="fr-stage-badge" id="confirmedPhotoSourceBadge">
+                            <i class="fa-solid fa-circle-check" style="color:#4ADE80"></i> Your Photo
+                        </span>
+                        <img id="userPhotoPreviewImg" class="fr-stage-img" alt="Your selected photo">
+                    </div>
+                </div>
+
+                <!-- Photo Actions -->
+                <div class="fr-info-bar fr-photo-controls-bar" id="photoControlsBar">
+                    <div class="fr-meta-row">
+                        <strong id="selectedPhotoFilename">portrait.jpg</strong>
+                        <span id="selectedPhotoDetails">Ready for preview</span>
+                    </div>
+                    <div class="fr-btn-group">
+                        <button type="button" class="fr-btn fr-btn-outline fr-btn-sm" id="btnChangePhoto">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i> Change Photo
+                        </button>
+                        <button type="button" class="fr-btn fr-btn-outline fr-btn-sm" id="btnRetakeFromPreview">
+                            <i class="fa-solid fa-camera"></i> Take New Selfie
+                        </button>
+                        <button type="button" class="fr-btn fr-btn-danger-outline fr-btn-sm" id="btnRemovePhoto">
+                            <i class="fa-solid fa-trash-can"></i> Remove Photo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inline Validation / Camera Feedback -->
+                <div class="fr-inline-alert" id="photoErrorAlert" role="alert">
+                    <strong id="photoErrorTitle">Notice</strong>
+                    <span id="photoErrorMessage"></span>
+                </div>
+            </div>
+
+            <!-- RIGHT: SELECTED PRODUCT PREVIEW -->
+            <div class="fr-card" id="productPreviewCard">
+                <div class="fr-card-top">
+                    <div>
+                        <span class="fr-step-pill">Selected Outfit</span>
+                        <h2>Product Preview</h2>
+                        <p class="fr-card-sub">Compare your photo side by side with any outfit from the Wardrobe Muse catalogue.</p>
+                    </div>
+                </div>
+
+                <div class="fr-action-row">
+                    <button type="button" class="fr-btn fr-btn-outline" id="btnScrollToCatalog">
+                        <i class="fa-solid fa-shirt"></i> Browse Products
+                    </button>
+                    <button type="button" class="fr-btn fr-btn-outline" id="btnResetStudio">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Preview
+                    </button>
+                </div>
+
+                <div class="fr-stage" id="productPreviewStage">
+                    <span class="fr-stage-badge" id="selectedProductCategoryBadge">
+                        <i class="fa-solid fa-sparkles" style="color:#E8B4B8"></i> Dresses &amp; Gowns
+                    </span>
+                    <img src="images/gown.jpg" alt="Selected Wardrobe Muse outfit" class="fr-stage-img" id="selectedProductImg">
+                </div>
+
+                <div class="fr-info-bar">
+                    <div class="fr-meta-row">
+                        <div>
+                            <strong id="selectedProductName" style="display:block">Black Evening Gown</strong>
+                            <span id="selectedProductBrand">Wardrobe Muse Boutique</span>
+                        </div>
+                        <span class="fr-product-price-tag" id="selectedProductPrice">₹1,499</span>
+                    </div>
+                    <div class="fr-btn-group">
+                        <button type="button" class="fr-btn fr-btn-gold fr-btn-sm" id="btnAddSelectedToBag">
+                            <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                        </button>
+                        <a href="product-details.html?id=1" class="fr-btn fr-btn-outline fr-btn-sm" id="selectedProductDetailsLink">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- GENERATE PHOTO ACTION BAR (100% LOCAL PREVIEW CARD) -->
+        <section class="fr-generate-bar" id="generatePhotoBar">
+            <div class="fr-generate-bar-copy">
+                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#E8B4B8;margin-right:8px"></i>Ready to Preview Your Look?</h3>
+                <p id="generateStatusText">Upload a photo or take a selfie, choose an outfit, then click <strong>Generate Photo</strong> to create your local look preview.</p>
+            </div>
+            <button type="button" class="fr-btn fr-btn-gold fr-generate-btn" id="btnGeneratePhoto">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Photo
+            </button>
+        </section>
+
+        <!-- GENERATED LOCAL LOOK PREVIEW -->
+        <section class="fr-generated-card" id="generatedPhotoCard" aria-live="polite">
+            <div class="fr-generated-head">
+                <div>
+                    <span class="fr-step-pill">Local Lookbook Preview</span>
+                    <h2 id="generatedPhotoTitle">Your Generated Virtual Try-On Photo</h2>
+                </div>
+                <div class="fr-btn-group">
+                    <button type="button" class="fr-btn fr-btn-gold fr-btn-sm" id="btnDownloadGenerated">
+                        <i class="fa-solid fa-download"></i> Download Photo
+                    </button>
+                    <button type="button" class="fr-btn fr-btn-outline fr-btn-sm" id="btnClearGenerated">
+                        <i class="fa-solid fa-xmark"></i> Close Preview
+                    </button>
+                </div>
+            </div>
+            <div class="fr-generated-img-wrap">
+                <img id="generatedPhotoImg" alt="Generated local Virtual Try-On preview">
+            </div>
+        </section>
+
+        <!-- BROWSE PRODUCTS CATALOGUE -->
+        <section class="fr-catalog-section" id="catalogSection">
+            <div class="fr-catalog-top">
+                <div>
+                    <span class="fr-step-pill">Wardrobe Muse Catalogue</span>
+                    <h2>Browse Products</h2>
+                    <p class="fr-card-sub">Click any outfit below to update your Virtual Try-On preview.</p>
+                </div>
+                <div class="fr-catalog-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="catalogSearchInput" placeholder="Search dresses, sarees, kurtis…" aria-label="Search products">
+                </div>
+            </div>
+
+            <div class="fr-filter-bar" id="catalogFilterBar" role="tablist" aria-label="Filter products by category">
+                <button type="button" class="fr-filter-pill active" data-filter="all">All Products</button>
+                <button type="button" class="fr-filter-pill" data-filter="dresses">Dresses &amp; Gowns</button>
+                <button type="button" class="fr-filter-pill" data-filter="ethnic">Ethnic &amp; Sarees</button>
+                <button type="button" class="fr-filter-pill" data-filter="tops">Tops &amp; Kurtis</button>
+                <button type="button" class="fr-filter-pill" data-filter="bottoms">Bottoms &amp; Denim</button>
+            </div>
+
+            <div class="fr-product-grid" id="fittingCatalogGrid">
+                <!-- Populated dynamically from /api/products (with WM_CATALOG fallback) -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops &amp; Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim &amp; Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact &amp; Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+    <script src="js/script.js"></script>
+    <script src="js/fitting-room.js"></script>
+</body>
+</html>

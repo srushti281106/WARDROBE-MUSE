@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Local Boutiques | Wardrobe Muse</title>
+    <meta name="description" content="Contact Wardrobe Muse customer care or find participating local fashion boutiques near you in Mumbai.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .contact-form-box {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            border: 1.5px solid var(--border-gold);
+            box-shadow: var(--shadow-sm);
+        }
+        .boutique-list-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .boutique-list-card:hover {
+            border-color: var(--wine);
+            transform: translateY(-3px);
+        }
+        @media(max-width:850px){ .contact-layout{ grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; 24/7 Client Concierge & Nearby Boutique Support &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="breadcrumb" style="justify-content:center">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Contact</span>
+        </div>
+        <span class="tagline">Boutique Directory & Support</span>
+        <h1>Get in <em>Touch</em></h1>
+        <p>Our concierge team and participating boutique managers are here to assist you.</p>
+    </section>
+
+    <!-- CONTACT BODY -->
+    <section style="background:var(--ivory)">
+        <div class="contact-layout">
+
+            <!-- CONTACT FORM -->
+            <div class="contact-form-box reveal">
+                <span class="section-tag" style="margin-bottom:6px;display:inline-block">Client Concierge</span>
+                <h2 style="font-size:24px;margin-bottom:8px">Send Us a Message</h2>
+                <p style="color:var(--text-light);font-size:13.5px;margin-bottom:24px">Have questions regarding styling, store stock, or ~20-minute delivery? Write to us.</p>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                        <div>
+                            <label>Your Full Name *</label>
+                            <input type="text" id="cntName" placeholder="Sophia Williams" required>
+                        </div>
+                        <div>
+                            <label>Email Address *</label>
+                            <input type="email" id="cntEmail" placeholder="sophia@example.com" required>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                        <div>
+                            <label>Phone Number</label>
+                            <input type="tel" id="cntPhone" placeholder="+91 98200 55667">
+                        </div>
+                        <div>
+                            <label>Inquiry Topic</label>
+                            <select id="cntTopic" style="width:100%">
+                                <option value="Express Delivery">⚡ Express 20-Min Delivery</option>
+                                <option value="Styling Advice">✨ Smart Stylist Recommendation</option>
+                                <option value="Boutique Stock">🏬 Local Boutique Stock & Pickup</option>
+                                <option value="Returns & Exchanges">🔄 30-Day Return / Size Exchange</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label>Your Message *</label>
+                    <textarea id="cntMessage" rows="5" placeholder="How may our boutique support team assist you today?" required></textarea>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:14px">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- BOUTIQUE LOCATIONS -->
+            <div class="reveal">
+                <span class="section-tag" style="margin-bottom:6px;display:inline-block">Local Boutique Network</span>
+                <h2 style="font-size:24px;margin-bottom:8px">Participating Boutiques</h2>
+                <p style="color:var(--text-light);font-size:13.5px;margin-bottom:20px">Orders within 5 km are fulfilled express in ~20 minutes directly from these studios.</p>
+
+                <!-- Store 1 -->
+                <div class="boutique-list-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                        <strong style="font-size:16px;color:var(--rich-black)">Velvet Silk Boutique — Downtown</strong>
+                        <span class="badge badge-express">Open Now</span>
+                    </div>
+                    <p style="color:var(--text-mid);font-size:13px;margin-bottom:6px">12 Fashion Boulevard, Downtown Core, Mumbai</p>
+                    <div style="font-size:12px;color:var(--wine);display:flex;justify-content:space-between">
+                        <span><i class="fa-solid fa-phone"></i> +91 98201 12345</span>
+                        <span><strong>1.8 km</strong> (Prep ~8m)</span>
+                    </div>
+                </div>
+
+                <!-- Store 2 -->
+                <div class="boutique-list-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                        <strong style="font-size:16px;color:var(--rich-black)">Muse Elite Studio — Midtown</strong>
+                        <span class="badge badge-express">Open Now</span>
+                    </div>
+                    <p style="color:var(--text-mid);font-size:13px;margin-bottom:6px">45 Galleria Avenue, High Street Mall, Mumbai</p>
+                    <div style="font-size:12px;color:var(--wine);display:flex;justify-content:space-between">
+                        <span><i class="fa-solid fa-phone"></i> +91 98202 67890</span>
+                        <span><strong>3.2 km</strong> (Prep ~10m)</span>
+                    </div>
+                </div>
+
+                <!-- Store 3 -->
+                <div class="boutique-list-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                        <strong style="font-size:16px;color:var(--rich-black)">Westside Chic Boutique</strong>
+                        <span class="badge badge-store">Open Now</span>
+                    </div>
+                    <p style="color:var(--text-mid);font-size:13px;margin-bottom:6px">88 Ocean Drive, West Promenade, Mumbai</p>
+                    <div style="font-size:12px;color:var(--wine);display:flex;justify-content:space-between">
+                        <span><i class="fa-solid fa-phone"></i> +91 98203 11223</span>
+                        <span><strong>4.5 km</strong> (Prep ~12m)</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cntName')?.value.trim();
+            const email = document.getElementById('cntEmail')?.value.trim();
+            const topic = document.getElementById('cntTopic')?.value;
+            const message = document.getElementById('cntMessage')?.value.trim();
+
+            if (!name || !email || !message) return;
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+                await fetch(`${apiBase}/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, topic, message })
+                });
+            } catch (err) {}
+
+            // Also keep local history
+            try {
+                const messages = JSON.parse(localStorage.getItem('wmContactMessages') || '[]');
+                messages.push({
+                    name, email, topic, message, createdAt: new Date().toISOString()
+                });
+                localStorage.setItem('wmContactMessages', JSON.stringify(messages));
+            } catch (err) {}
+
+            showToast(`Thank you, ${name}! Your inquiry has been sent to our concierge team 💌`, 'fa-envelope-circle-check');
+            document.getElementById('contactForm')?.reset();
+        }
+    </script>
+</body>
+</html>

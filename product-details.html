@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Wardrobe Muse</title>
+    <meta name="description" content="Explore women's fashion details, local boutique stock availability, and ~20-minute express delivery options at Wardrobe Muse.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Express 20-Minute Local Boutique Delivery on Eligible Orders &nbsp; ✦</span>
+        <span>Use code <strong>MUSE10</strong> for 10% Off &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-count" style="display:none">0</span>
+                </a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" style="display:none">0</span>
+                </a>
+                <a href="profile.html" title="My Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LOCATION BAR -->
+    <div class="location-bar">
+        <div class="location-info">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Delivering to: <strong>Downtown Mumbai (400001)</strong></span>
+            <span class="store-selector-link" onclick="showToast('Nearby boutiques active: Velvet Silk Boutique (1.8 km)', 'fa-store')">
+                <i class="fa-solid fa-store"></i> Change Boutique
+            </span>
+        </div>
+        <div class="express-eta-tag">
+            <i class="fa-solid fa-bolt"></i> Express ≈20 Min Delivery Eligible
+        </div>
+    </div>
+
+    <!-- MAIN PRODUCT DETAIL CONTAINER -->
+    <section style="background:var(--ivory);padding-top:40px">
+        <div class="breadcrumb" style="margin-bottom:24px;color:var(--text-light)">
+            <a href="index.html" style="color:var(--text-light)">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <a href="products.html" style="color:var(--text-light)">Products</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span id="breadcrumbTitle" style="color:var(--wine);font-weight:600">Product Details</span>
+        </div>
+
+        <div class="product-detail-layout">
+            <!-- GALLERY -->
+            <div class="product-gallery-section">
+                <div class="product-thumbs" id="detailThumbsContainer">
+                    <div class="product-thumb active"><img src="images/gown.jpg" alt="View 1"></div>
+                    <div class="product-thumb"><img src="images/gown.jpg" alt="View 2"></div>
+                    <div class="product-thumb"><img src="images/gown.jpg" alt="View 3"></div>
+                </div>
+                <div class="product-main-view">
+                    <img src="images/gown.jpg" id="detailMainImage" alt="Boutique Fashion Item">
+                </div>
+            </div>
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="product-info-panel">
+                <span class="product-brand-tag" id="detailBrand">Velvet Silk Boutique</span>
+                <h1 id="detailTitle">Black Evening Gown</h1>
+
+                <div class="product-rating-row">
+                    <span class="stars">★★★★★</span>
+                    <strong style="color:var(--rich-black);font-size:14px">(4.9)</strong>
+                    <span style="color:var(--text-light);font-size:13px">· 128 Customer Reviews</span>
+                    <span class="badge badge-express" style="margin-left:auto">⚡ 20-Min Delivery</span>
+                </div>
+
+                <div class="product-price-section">
+                    <span class="detail-price" id="detailPrice">₹1,499</span>
+                    <span class="detail-old-price" id="detailOldPrice">₹1,999</span>
+                    <span class="product-discount-pill" id="detailDiscount">25% OFF</span>
+                </div>
+
+                <p style="color:var(--text-mid);font-size:14.5px;line-height:1.7;margin-bottom:24px" id="detailDescription">
+                    Crafted from liquid-silk satin fabric, this evening dress combines modern glamour with timeless drape. Perfect for galas, festive events, and special evenings.
+                </p>
+
+                <!-- SIZE SELECTOR -->
+                <div style="margin-bottom:20px">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <label style="font-weight:600;font-size:14px;color:var(--rich-black);margin-bottom:0">Select Size</label>
+                        <a href="size-guide.html" style="font-size:12.5px;color:var(--wine);font-weight:600;display:flex;align-items:center;gap:4px">
+                            <i class="fa-solid fa-ruler-combined"></i> Smart Size Calculator
+                        </a>
+                    </div>
+                    <div class="size-pill-selector" id="detailSizesContainer">
+                        <button class="size-pill active" onclick="selectDetailSize('XS', this)">XS</button>
+                        <button class="size-pill" onclick="selectDetailSize('S', this)">S</button>
+                        <button class="size-pill" onclick="selectDetailSize('M', this)">M</button>
+                        <button class="size-pill" onclick="selectDetailSize('L', this)">L</button>
+                        <button class="size-pill" onclick="selectDetailSize('XL', this)">XL</button>
+                    </div>
+                </div>
+
+                <!-- NEARBY BOUTIQUE STOCK AVAILABILITY -->
+                <div class="boutique-stock-box" id="detailStoreAvailBox">
+                    <!-- Populated dynamically by script.js -->
+                </div>
+
+                <!-- ACTIONS -->
+                <div style="display:flex;gap:12px;margin-bottom:30px;flex-wrap:wrap">
+                    <button class="btn btn-outline" onclick="addCurrentProductToCart()" style="flex:1;min-width:160px;padding:14px 20px;font-size:14px">
+                        <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                    </button>
+                    <button class="btn btn-primary" onclick="buyNowCurrentProduct()" style="flex:1;min-width:160px;padding:14px 20px;font-size:14px">
+                        <i class="fa-solid fa-bolt"></i> Buy Now
+                    </button>
+                    <a id="detailTryOnLink" href="fitting-room.html" class="btn btn-rose" style="padding:14px 20px;font-size:14px;display:inline-flex;align-items:center;gap:6px">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Virtual Try-On
+                    </a>
+                </div>
+
+                <!-- BOUTIQUE QUALITY ASSURANCE / PERKS -->
+                <div style="background:var(--white);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border-subtle);font-size:13.5px">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <i class="fa-solid fa-truck-fast" style="color:var(--wine);font-size:18px"></i>
+                            <div><strong>Express ≈20 Mins</strong><span style="display:block;color:var(--text-light);font-size:11.5px">Direct from local boutique</span></div>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <i class="fa-solid fa-shield-halved" style="color:var(--wine);font-size:18px"></i>
+                            <div><strong>Verified Boutique Quality</strong><span style="display:block;color:var(--text-light);font-size:11.5px">Direct from local shops</span></div>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <i class="fa-solid fa-rotate-left" style="color:var(--wine);font-size:18px"></i>
+                            <div><strong>30-Day Returns</strong><span style="display:block;color:var(--text-light);font-size:11.5px">Doorstep exchange/pickup</span></div>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <i class="fa-solid fa-lock" style="color:var(--wine);font-size:18px"></i>
+                            <div><strong>Secure Payment</strong><span style="display:block;color:var(--text-light);font-size:11.5px">Card, UPI, PayPal, COD</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMILAR STYLES YOU MAY LOVE -->
+    <section style="background:var(--soft-ivory)">
+        <div class="section-title">
+            <span class="section-tag">Complete the Look</span>
+            <h2>Similar Styles from Local Boutiques</h2>
+            <p>Handcrafted pieces curated from neighborhood boutiques to complement your wardrobe.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="product-grid" id="similarProductsGrid">
+            <!-- Product 2 -->
+            <div class="product-card reveal">
+                <div class="product-img-wrapper">
+                    <img src="images/tops.jpg" alt="Tailored Velvet Blazer">
+                    <button class="wishlist-icon-btn" data-product-id="2" onclick="toggleWishlist(2, this)"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="product-info-box">
+                    <span class="product-category-name">Tops & Blazers</span>
+                    <h3><a href="product-details.html?id=2">Tailored Velvet Blazer</a></h3>
+                    <div class="product-price-row">
+                        <span class="product-price">₹1,899</span>
+                        <span class="product-old-price">₹2,400</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(2)"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card reveal">
+                <div class="product-img-wrapper">
+                    <img src="images/anarkali.jpg" alt="Red Anarkali Suit">
+                    <button class="wishlist-icon-btn" data-product-id="3" onclick="toggleWishlist(3, this)"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="product-info-box">
+                    <span class="product-category-name">Ethnic Wear</span>
+                    <h3><a href="product-details.html?id=3">Red Anarkali Suit</a></h3>
+                    <div class="product-price-row">
+                        <span class="product-price">₹2,799</span>
+                        <span class="product-old-price">₹3,500</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(3)"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card reveal">
+                <div class="product-img-wrapper">
+                    <img src="images/new2-01.jpg" alt="Golden Starlight Party Mini Dress">
+                    <button class="wishlist-icon-btn" data-product-id="6" onclick="toggleWishlist(6, this)"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="product-info-box">
+                    <span class="product-category-name">Party Wear</span>
+                    <h3><a href="product-details.html?id=6">Golden Starlight Mini Dress</a></h3>
+                    <div class="product-price-row">
+                        <span class="product-price">₹2,199</span>
+                        <span class="product-old-price">₹2,800</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(6)"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card reveal">
+                <div class="product-img-wrapper">
+                    <img src="images/category-bags-01.jpg" alt="Italian Leather Handbag">
+                    <button class="wishlist-icon-btn" data-product-id="7" onclick="toggleWishlist(7, this)"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="product-info-box">
+                    <span class="product-category-name">Accessories</span>
+                    <h3><a href="product-details.html?id=7">Italian Leather Handbag</a></h3>
+                    <div class="product-price-row">
+                        <span class="product-price">₹2,499</span>
+                        <span class="product-old-price">₹3,200</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(7)"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                    <li><a href="products.html?cat=accessories">Accessories & Bags</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Wardrobe Muse</title>
+    <meta name="description" content="Register your Wardrobe Muse client account for smart personal styling, size recommendations, and express local delivery.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="auth-card auth-card-wide reveal">
+        <div class="auth-header">
+            <a href="index.html" class="logo">
+                <em>Wardrobe <span>Muse</span></em>
+            </a>
+            <div>
+                <span class="role-badge role-badge-customer">
+                    <i class="fa-solid fa-gem"></i> Client Registration
+                </span>
+            </div>
+            <h2>Join Wardrobe Muse</h2>
+            <p>Create your client account for personalized styling & express local boutique delivery</p>
+        </div>
+
+        <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div>
+                    <label for="regFirstName">First Name *</label>
+                    <input type="text" id="regFirstName" name="firstName" placeholder="Sophia" required autocomplete="given-name">
+                </div>
+                <div>
+                    <label for="regLastName">Last Name</label>
+                    <input type="text" id="regLastName" name="lastName" placeholder="Williams" autocomplete="family-name">
+                </div>
+            </div>
+
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" name="email" placeholder="sophia@example.com" required autocomplete="email">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div>
+                    <label for="regPhone">Mobile Number *</label>
+                    <input type="tel" id="regPhone" name="phone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="9820055667" required autocomplete="tel-national" aria-describedby="regPhoneError">
+                    <div id="regPhoneError" class="auth-field-error" role="alert"></div>
+                </div>
+                <div>
+                    <label for="regBoutique">Nearest Boutique</label>
+                    <select id="regBoutique" name="nearestBoutiqueId">
+                        <option value="1">Velvet Silk Boutique (Downtown)</option>
+                        <option value="2">Muse Studio (Midtown)</option>
+                        <option value="3">Westside Chic Boutique</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div>
+                    <label for="regPass">Password *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPass" name="password" placeholder="Min 8 chars, A-z, 0-9, symbol" required autocomplete="new-password" aria-describedby="regPassError regPassRules">
+                        <button type="button" class="password-toggle-btn" id="toggleRegPass" onclick="togglePass('regPass', 'toggleRegPass')" aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="regPassConfirm">Confirm Password *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPassConfirm" name="confirmPassword" placeholder="Re-enter password" required autocomplete="new-password" aria-describedby="regConfirmError">
+                        <button type="button" class="password-toggle-btn" id="toggleRegConfirm" onclick="togglePass('regPassConfirm', 'toggleRegConfirm')" aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="regPassError" class="auth-field-error" role="alert"></div>
+            <div id="regConfirmError" class="auth-field-error" role="alert"></div>
+            <ul id="regPassRules" class="password-rules" aria-label="Password requirements">
+                <li data-rule="length"><i class="fa-regular fa-circle"></i> At least 8 characters</li>
+                <li data-rule="uppercase"><i class="fa-regular fa-circle"></i> Uppercase letter (A–Z)</li>
+                <li data-rule="lowercase"><i class="fa-regular fa-circle"></i> Lowercase letter (a–z)</li>
+                <li data-rule="digit"><i class="fa-regular fa-circle"></i> At least one digit (0–9)</li>
+                <li data-rule="special"><i class="fa-regular fa-circle"></i> Special character (@, #, $, %, !, *)</li>
+            </ul>
+
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-mid);margin:4px 0 18px;cursor:pointer">
+                <input type="checkbox" id="termsCheck" required style="width:auto;margin-top:2px">
+                <span>I agree to Wardrobe Muse's Terms of Service and Privacy Policy.</span>
+            </label>
+
+            <button type="submit" id="regBtn" class="btn-brand-primary">
+                <i class="fa-solid fa-sparkles"></i> Create Account
+            </button>
+        </form>
+
+        <div style="text-align:center;margin-top:20px;font-size:13.5px;color:var(--text-mid)">
+            Already have an account? <a href="login.html" style="color:var(--brand-4);font-weight:600">Sign In</a>
+        </div>
+
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-light)">
+            <span>Staff or Partner?</span>
+            <a href="manager-login.html" style="color:var(--brand-3);font-weight:600;margin-left:6px">Store Manager</a> •
+            <a href="delivery-login.html" style="color:#1B8A5A;font-weight:600;margin-left:4px">Delivery Partner</a> •
+            <a href="admin-login.html" style="color:var(--gold-dark);font-weight:600;margin-left:4px">Admin</a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth-validation.js"></script>
+    <script>
+        function togglePass(inputId, btnId) {
+            WMAuthValidation.togglePasswordVisibility(inputId, btnId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const phoneInput = document.getElementById('regPhone');
+            const phoneErr = document.getElementById('regPhoneError');
+            const passInput = document.getElementById('regPass');
+            const passErr = document.getElementById('regPassError');
+            const passRules = document.getElementById('regPassRules');
+            const confirmInput = document.getElementById('regPassConfirm');
+            const confirmErr = document.getElementById('regConfirmError');
+
+            WMAuthValidation.attachMobileValidation(phoneInput, phoneErr);
+            WMAuthValidation.attachPasswordValidation(passInput, passErr, passRules);
+
+            const checkMatch = () => {
+                if (!confirmInput || !confirmErr) return;
+                if (confirmInput.value && confirmInput.value !== passInput.value) {
+                    confirmErr.textContent = 'Passwords do not match. Please verify.';
+                    confirmErr.classList.add('visible');
+                    confirmInput.classList.add('input-invalid');
+                } else {
+                    confirmErr.textContent = '';
+                    confirmErr.classList.remove('visible');
+                    confirmInput.classList.remove('input-invalid');
+                }
+            };
+            if (confirmInput) {
+                confirmInput.addEventListener('input', checkMatch);
+                confirmInput.addEventListener('blur', checkMatch);
+            }
+            if (passInput) {
+                passInput.addEventListener('input', checkMatch);
+            }
+        });
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const fname = document.getElementById('regFirstName')?.value.trim();
+            const lname = document.getElementById('regLastName')?.value.trim();
+            const email = document.getElementById('regEmail')?.value.trim();
+            const phoneInput = document.getElementById('regPhone');
+            const phone = phoneInput ? phoneInput.value : '';
+            const phoneErr = document.getElementById('regPhoneError');
+            const boutique = parseInt(document.getElementById('regBoutique')?.value || '1', 10);
+            const passInput = document.getElementById('regPass');
+            const pass = passInput ? passInput.value : '';
+            const passErr = document.getElementById('regPassError');
+            const confirmInput = document.getElementById('regPassConfirm');
+            const confirm = confirmInput ? confirmInput.value : '';
+            const confirmErr = document.getElementById('regConfirmError');
+            const terms = document.getElementById('termsCheck')?.checked;
+            const btn = document.getElementById('regBtn');
+
+            if (!fname || !email) {
+                showToast('Please enter your first name and email address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter a valid email address.', 'fa-circle-exclamation');
+                return;
+            }
+
+            const mobileCheck = WMAuthValidation.validateMobile(phone);
+            if (!mobileCheck.valid) {
+                if (phoneErr) {
+                    phoneErr.textContent = mobileCheck.message;
+                    phoneErr.classList.add('visible');
+                }
+                if (phoneInput) {
+                    phoneInput.classList.add('input-invalid');
+                    phoneInput.focus();
+                }
+                showToast(mobileCheck.message, 'fa-circle-exclamation');
+                return;
+            } else if (phoneErr) {
+                phoneErr.textContent = '';
+                phoneErr.classList.remove('visible');
+                phoneInput?.classList.remove('input-invalid');
+            }
+
+            const passCheck = WMAuthValidation.validatePassword(pass);
+            if (!passCheck.valid) {
+                if (passErr) {
+                    passErr.textContent = passCheck.message;
+                    passErr.classList.add('visible');
+                }
+                if (passInput) {
+                    passInput.classList.add('input-invalid');
+                    passInput.focus();
+                }
+                showToast(passCheck.message, 'fa-circle-exclamation');
+                return;
+            } else if (passErr) {
+                passErr.textContent = '';
+                passErr.classList.remove('visible');
+                passInput?.classList.remove('input-invalid');
+            }
+
+            if (pass !== confirm) {
+                if (confirmErr) {
+                    confirmErr.textContent = 'Passwords do not match. Please verify.';
+                    confirmErr.classList.add('visible');
+                }
+                if (confirmInput) {
+                    confirmInput.classList.add('input-invalid');
+                    confirmInput.focus();
+                }
+                showToast('Passwords do not match. Please verify.', 'fa-circle-exclamation');
+                return;
+            } else if (confirmErr) {
+                confirmErr.textContent = '';
+                confirmErr.classList.remove('visible');
+                confirmInput?.classList.remove('input-invalid');
+            }
+
+            if (!terms) {
+                showToast('Please accept the terms and privacy policy to register.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+
+            const fullName = lname ? `${fname} ${lname}` : fname;
+            const payload = {
+                fullName: fullName,
+                name: fullName,
+                firstName: fname,
+                lastName: lname || '',
+                email: email,
+                phone: mobileCheck.cleaned,
+                nearestBoutiqueId: boutique,
+                boutiqueId: boutique,
+                password: pass,
+                role: 'customer' // Public registration strictly creates customer role
+            };
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    showToast('Account successfully registered! Redirecting to sign in...', 'fa-circle-check');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1200);
+                } else {
+                    showToast(data.message || 'Registration failed. Email may already be registered.', 'fa-circle-exclamation');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-sparkles"></i> Create Account';
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Unable to connect to database server. Please verify Spring Boot status.', 'fa-circle-xmark');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-sparkles"></i> Create Account';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Sign In | Wardrobe Muse</title>
+    <meta name="description" content="Dedicated portal for Wardrobe Muse express local delivery partners to view assigned dispatches, update route statuses, and confirm drop-offs.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="auth-card reveal">
+        <div class="auth-header">
+            <a href="index.html" class="logo">
+                <em>Wardrobe <span>Muse</span></em>
+            </a>
+            <div>
+                <span class="role-badge role-badge-delivery">
+                    <i class="fa-solid fa-truck-fast"></i> Delivery Partner Portal
+                </span>
+            </div>
+            <h2>Delivery Fleet Sign In</h2>
+            <p>Access your assigned express hyperlocal runs, pickup instructions & delivery milestones</p>
+        </div>
+
+        <form id="deliveryLoginForm" class="auth-form" onsubmit="handleDeliveryLogin(event)">
+            <label for="deliveryEmail">Partner Email Address</label>
+            <input type="email" id="deliveryEmail" placeholder="alex@musedelivery.com" value="alex@musedelivery.com" required autocomplete="email">
+
+            <label for="deliveryPassword">Security Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="deliveryPassword" placeholder="••••••••" value="password123" required autocomplete="current-password">
+                <i class="fa-solid fa-eye password-toggle-btn" id="togglePassBtn" onclick="togglePassVisibility()" title="Toggle visibility"></i>
+            </div>
+
+            <button type="submit" id="deliveryLoginBtn" class="btn btn-primary" style="width:100%;padding:14px;font-size:14px;border-radius:10px;background:linear-gradient(135deg, #1B8A5A, #0c5634);border:none;margin-top:6px">
+                <i class="fa-solid fa-bicycle"></i> Sign In to Fleet Dashboard
+            </button>
+        </form>
+
+        <!-- Fast Demo Credential Helper -->
+        <div class="portal-switch-card">
+            <span class="portal-switch-title">⚡ Assigned Fleet Partner Demo</span>
+            <button type="button" class="portal-link-pill" onclick="fillDeliveryCredentials()">
+                <i class="fa-solid fa-key"></i> Fast-Fill: alex@musedelivery.com
+            </button>
+        </div>
+
+        <div style="text-align:center;margin-top:20px;font-size:12px;color:var(--text-mid)">
+            Need another portal?
+            <a href="login.html" style="color:var(--brand-4);font-weight:600;margin-left:4px">Client Portal</a> •
+            <a href="manager-login.html" style="color:var(--brand-3);font-weight:600;margin-left:4px">Boutique Manager</a> •
+            <a href="admin-login.html" style="color:var(--gold-dark);font-weight:600;margin-left:4px">Admin</a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        function togglePassVisibility() {
+            const pass = document.getElementById('deliveryPassword');
+            const icon = document.getElementById('togglePassBtn');
+            if (pass.type === 'password') {
+                pass.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash password-toggle-btn';
+            } else {
+                pass.type = 'password';
+                icon.className = 'fa-solid fa-eye password-toggle-btn';
+            }
+        }
+
+        function fillDeliveryCredentials() {
+            document.getElementById('deliveryEmail').value = 'alex@musedelivery.com';
+            document.getElementById('deliveryPassword').value = 'password123';
+            showToast('Delivery Partner credentials loaded 🛵', 'fa-truck-fast');
+        }
+
+        async function handleDeliveryLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('deliveryEmail')?.value.trim();
+            const password = document.getElementById('deliveryPassword')?.value;
+            const btn = document.getElementById('deliveryLoginBtn');
+
+            if (!email || !password) {
+                showToast('Please enter both email and password.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating Fleet Partner...';
+
+            try {
+                const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+                const res = await fetch(`${apiBase}/users/delivery-login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success && data.user) {
+                    const user = data.user;
+                    localStorage.setItem('wmDeliveryUser', JSON.stringify(user));
+                    localStorage.setItem('wmUser', JSON.stringify(user));
+                    showToast(`Welcome, ${user.name}! Accessing assigned delivery run...`, 'fa-circle-check');
+                    setTimeout(() => {
+                        window.location.href = 'delivery-dashboard.html';
+                    }, 600);
+                } else {
+                    showToast(data.message || 'Invalid delivery partner credentials.', 'fa-circle-exclamation');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-bicycle"></i> Sign In to Fleet Dashboard';
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Connection error. Please ensure Spring Boot server is active on port 8080.', 'fa-circle-xmark');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-bicycle"></i> Sign In to Fleet Dashboard';
+            }
+        }
+    </script>
+</body>
+</html>

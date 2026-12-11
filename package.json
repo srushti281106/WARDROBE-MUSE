@@ -1,0 +1,12 @@
+{
+  "name": "wardrobe-muse",
+  "version": "1.0.0",
+  "description": "Wardrobe Muse - Fashion E-Commerce Website",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "start": "python -m http.server 3000"
+  },
+  "keywords": ["fashion", "ecommerce", "html", "css", "javascript"],
+  "author": "",
+  "license": "ISC"
+}

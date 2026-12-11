@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bag | Wardrobe Muse</title>
+    <meta name="description" content="Review your Wardrobe Muse shopping bag with local boutique fulfillment and ~20-minute express delivery.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Complimentary White-Glove Packaging on All Orders &nbsp; ✦</span>
+        <span>Use code <strong>MUSE10</strong> for 10% Off &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping" style="color:var(--wine)"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner left-aligned" style="padding:50px 7%">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Shopping Bag</span>
+        </div>
+        <span class="tagline">Local Boutique Fulfillment</span>
+        <h1>Your Shopping <em>Bag</em></h1>
+    </section>
+
+    <!-- CART CONTAINER -->
+    <section style="background:var(--ivory)">
+        <div class="cart-container" id="cartMainContainer">
+
+            <!-- Dynamic Cart Items Container -->
+            <div id="cartItemsContainer">
+                <!-- Rendered dynamically by script.js -->
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="summary-card reveal" id="cartSummaryBox">
+                <h3 style="font-size:20px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle)">
+                    Order Summary
+                </h3>
+
+                <div class="summary-row">
+                    <span id="summarySubtotalLabel">Subtotal (0 items)</span>
+                    <strong id="cartSubtotalAmount" style="color:var(--rich-black)">₹0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Hyperlocal Express Delivery</span>
+                    <span id="cartDeliveryAmount" style="color:var(--express-green);font-weight:600">FREE</span>
+                </div>
+                <div class="summary-row">
+                    <span>Promo Discount</span>
+                    <span style="color:var(--wine);font-weight:600" id="cartDiscountAmount">- ₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Estimated Total</span>
+                    <span id="cartTotalAmount" style="color:var(--wine)">₹0</span>
+                </div>
+
+                <!-- Promo Code -->
+                <div style="margin:22px 0 20px">
+                    <label for="promoCodeInput" style="font-size:12.5px;font-weight:600">Apply Promo Code</label>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <input type="text" id="promoCodeInput" placeholder="MUSE10" style="margin-bottom:0;flex:1;min-width:130px;text-transform:uppercase">
+                        <button type="button" id="applyCouponBtn" onclick="applyPromoCode()" class="btn btn-gold" style="padding:10px 18px;white-space:nowrap;font-size:12.5px">
+                            Apply Coupon
+                        </button>
+                        <button type="button" id="removeCouponBtn" onclick="removeCoupon()" class="btn btn-outline" style="display:none;padding:10px 14px;white-space:nowrap;font-size:12.5px;color:#c92a2a;border-color:rgba(201,42,42,0.45)">
+                            <i class="fa-solid fa-xmark"></i> Remove Coupon
+                        </button>
+                    </div>
+                    <small id="promoMessage" style="display:block;margin-top:6px;font-size:12px;font-weight:600"></small>
+                </div>
+
+                <!-- Checkout Button -->
+                <a href="checkout.html" class="btn btn-primary" id="checkoutBtn" style="width:100%;padding:14px;font-size:14px">
+                    <i class="fa-solid fa-lock"></i> Proceed to Checkout
+                </a>
+
+                <a href="products.html" style="display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--text-mid);font-weight:500">
+                    ← Continue Shopping
+                </a>
+
+                <!-- Hyperlocal Assurance -->
+                <div style="background:var(--soft-ivory);padding:14px;border-radius:var(--radius-sm);margin-top:20px;font-size:12px;color:var(--text-mid);border:1px solid var(--border-subtle)">
+                    <i class="fa-solid fa-bolt" style="color:var(--gold);margin-right:6px"></i>
+                    Eligible orders packed and delivered from nearby boutique in <strong>~20 minutes</strong>.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

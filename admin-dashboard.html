@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Wardrobe Muse</title>
+    <meta name="description" content="Wardrobe Muse Administrative Control Suite — Manage catalog, inventory, local stores, managers, orders, dispatches, and analytics.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+            background: #f8f6f2;
+        }
+        .admin-sidebar {
+            background: #0C0C14;
+            color: #fff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1.5px solid var(--border-gold);
+        }
+        .admin-brand {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        .admin-brand em { font-style: normal; color: #fff; }
+        .admin-brand span { color: var(--gold); }
+        .admin-badge-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-light);
+            display: block;
+            margin-top: 4px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+        .admin-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .admin-nav-item button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+        .admin-nav-item button:hover,
+        .admin-nav-item button.active {
+            background: rgba(120, 40, 73, 0.35);
+            color: #fff;
+            border-color: var(--gold);
+        }
+        .admin-nav-item button i {
+            width: 18px;
+            color: var(--gold);
+            font-size: 13.5px;
+        }
+        .admin-main {
+            padding: 32px 36px;
+            overflow-y: auto;
+        }
+        .admin-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+        .kpi-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .kpi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--rich-black);
+            font-family: var(--font-heading);
+        }
+        .kpi-icon {
+            position: absolute;
+            right: 16px;
+            top: 20px;
+            font-size: 22px;
+            color: var(--gold);
+            opacity: 0.8;
+        }
+        .admin-table-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .admin-table-header {
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            background: #fff;
+        }
+        .admin-table-header h3 {
+            font-size: 17px;
+            color: var(--rich-black);
+            margin: 0;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .admin-table th {
+            background: #faf8f5;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-mid);
+            border-bottom: 1.5px solid var(--border-subtle);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+        }
+        .admin-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+            color: var(--rich-black);
+        }
+        .admin-table tr:hover {
+            background: rgba(197, 160, 89, 0.05);
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-confirmed { background: #e7f5ff; color: #1971c2; }
+        .status-shipped { background: #fff3bf; color: #f08c00; }
+        .status-delivery { background: #e6fcf5; color: #0ca678; }
+        .status-delivered { background: #ebfbee; color: #2b8a3e; }
+        .status-cancelled { background: #ffe3e3; color: #e03131; }
+        .status-paid { background: #d3f9d8; color: #2b8a3e; }
+        .status-pending { background: #fff9db; color: #e67700; }
+        .admin-tab-section { display: none; }
+        .admin-tab-section.active { display: block; animation: fadeIn 0.3s ease; }
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(12, 12, 20, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            max-width: 640px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border: 2px solid var(--border-gold);
+            box-shadow: var(--shadow-lg);
+        }
+        @media(max-width: 900px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .admin-sidebar { min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Access Denied Protection Script: runs before paint -->
+    <script>
+        (function() {
+            try {
+                const adminUser = JSON.parse(localStorage.getItem('wmAdminUser') || 'null') || JSON.parse(localStorage.getItem('wmUser') || 'null');
+                if (!adminUser || (adminUser.role || '').toLowerCase() !== 'admin') {
+                    alert('Access denied. Administrator authentication required.');
+                    window.location.href = 'admin-login.html';
+                }
+            } catch (e) {
+                window.location.href = 'admin-login.html';
+            }
+        })();
+    </script>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <em>Wardrobe <span>Muse</span></em>
+                <span class="admin-badge-tag"><i class="fa-solid fa-crown"></i> Admin Executive Suite</span>
+            </div>
+
+            <ul class="admin-nav">
+                <li class="admin-nav-item">
+                    <button class="active" onclick="switchAdminTab('tabOverview', this)">
+                        <i class="fa-solid fa-chart-pie"></i> Overview & KPIs
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabBoutiques', this)">
+                        <i class="fa-solid fa-shop"></i> Boutiques & Managers
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabOrders', this)">
+                        <i class="fa-solid fa-boxes-packing"></i> Order Dispatch
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabProducts', this)">
+                        <i class="fa-solid fa-shirt"></i> Product Catalog
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabInventory', this)">
+                        <i class="fa-solid fa-warehouse"></i> Inventory Stock
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabCategories', this)">
+                        <i class="fa-solid fa-tags"></i> Categories
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabDeliveryPartners', this)">
+                        <i class="fa-solid fa-truck-fast"></i> Delivery Fleet
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabUsers', this)">
+                        <i class="fa-solid fa-users"></i> User Accounts
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button onclick="switchAdminTab('tabSales', this)">
+                        <i class="fa-solid fa-money-bill-trend-up"></i> Sales & Reports
+                    </button>
+                </li>
+            </ul>
+
+            <div style="padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+                <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:10px" id="adminInfoDisplay">
+                    Admin: <strong>admin@wardrobemuse.com</strong>
+                </div>
+                <button onclick="adminLogout()" class="btn btn-outline" style="width:100%;padding:8px;font-size:12px;color:#ff6b6b;border-color:rgba(255,107,107,0.4)">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="admin-main">
+            <!-- Header Bar -->
+            <div class="admin-header-bar">
+                <div>
+                    <h1 style="font-size:25px;color:var(--rich-black);margin-bottom:4px">Wardrobe Muse Operations</h1>
+                    <p style="font-size:13px;color:var(--text-light);margin:0">Hyperlocal Boutique Dispatch & Real-Time E-Commerce Management</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center">
+                    <a href="index.html" target="_blank" class="btn btn-outline" style="padding:8px 14px;font-size:12px">
+                        <i class="fa-solid fa-store"></i> Storefront
+                    </a>
+                    <button onclick="refreshCurrentTab()" class="btn btn-primary" style="padding:8px 15px;font-size:12px">
+                        <i class="fa-solid fa-rotate"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: OVERVIEW & KPIS -->
+            <section id="tabOverview" class="admin-tab-section active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Users</div>
+                        <div class="kpi-value" id="kpiTotalUsers">0</div>
+                        <i class="fa-solid fa-users kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Partner Boutiques</div>
+                        <div class="kpi-value" id="kpiTotalBoutiques">0</div>
+                        <i class="fa-solid fa-shop kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Catalog Products</div>
+                        <div class="kpi-value" id="kpiTotalProducts">0</div>
+                        <i class="fa-solid fa-shirt kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Orders</div>
+                        <div class="kpi-value" id="kpiTotalOrders">0</div>
+                        <i class="fa-solid fa-cart-shopping kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Pending Prep</div>
+                        <div class="kpi-value" id="kpiPendingOrders" style="color:#d9480f">0</div>
+                        <i class="fa-solid fa-clock kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Delivered Orders</div>
+                        <div class="kpi-value" id="kpiDeliveredOrders" style="color:#2b8a3e">0</div>
+                        <i class="fa-solid fa-circle-check kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card" style="border-color:var(--border-gold);background:var(--soft-ivory)">
+                        <div class="kpi-title">Total Sales (Revenue)</div>
+                        <div class="kpi-value" id="kpiTotalSales" style="color:var(--brand-4)">₹0</div>
+                        <i class="fa-solid fa-indian-rupee-sign kpi-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Recent Orders in Overview -->
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <h3>Recent Orders (Live MySQL Sync)</h3>
+                        <button onclick="switchAdminTab('tabOrders')" class="btn btn-outline" style="padding:6px 14px;font-size:12px">View All Orders</button>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Delivery Type</th>
+                                    <th>Amount</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading recent orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: BOUTIQUES & MANAGERS -->
+            <section id="tabBoutiques" class="admin-tab-section">
+                <!-- 1. Partner Boutiques -->
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Partner Boutiques / Local Stores</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Manage store branches and assign dedicated Boutique Managers</span>
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button onclick="openCreateManagerModal()" class="btn btn-outline" style="padding:7px 14px;font-size:12px">
+                                <i class="fa-solid fa-user-tie"></i> Add Manager User
+                            </button>
+                            <button onclick="openAddStoreModal()" class="btn btn-primary" style="padding:7px 16px;font-size:12px">
+                                <i class="fa-solid fa-plus"></i> Add Boutique
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="storesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Boutique Name</th>
+                                    <th>Address</th>
+                                    <th>Phone</th>
+                                    <th>Express Radius</th>
+                                    <th>Assigned Manager</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="storesTableBody">
+                                <tr><td colspan="7" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading partner boutiques...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Boutique Managers Staff Accounts -->
+                <div class="admin-table-card" style="margin-top:24px">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Boutique Managers (Staff Accounts)</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Independent managers with server-side isolation per boutique</span>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                            <input type="text" id="mgrSearchInput" placeholder="Search managers..." onkeyup="filterManagersTable()" style="margin-bottom:0;padding:6px 10px;font-size:12px;width:170px">
+                            <select id="mgrStatusFilter" onchange="filterManagersTable()" style="margin-bottom:0;padding:6px 10px;font-size:12px;width:115px">
+                                <option value="all">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <button onclick="openCreateManagerModal()" class="btn btn-primary" style="padding:7px 14px;font-size:12px">
+                                <i class="fa-solid fa-user-plus"></i> Add Manager
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="managersTable">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Manager Name</th>
+                                    <th>Work Email</th>
+                                    <th>Phone</th>
+                                    <th>Assigned Boutique</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managersTableBody">
+                                <tr><td colspan="7" style="text-align:center;padding:20px"><i class="fa-solid fa-spinner fa-spin"></i> Loading managers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ORDER MANAGEMENT -->
+            <section id="tabOrders" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>All Customer Orders (MySQL)</h3>
+                            <span style="font-size:12px;color:var(--text-light)">View item breakdowns, payment status, COD cash collection, assign courier partners, and update dispatch statuses</span>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="allOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer Details</th>
+                                    <th>Fulfilling Store</th>
+                                    <th>Delivery Type</th>
+                                    <th>Amount</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Assigned Rider</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allOrdersTableBody">
+                                <tr><td colspan="9" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading orders from MySQL...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PRODUCT CATALOG -->
+            <section id="tabProducts" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Product Catalog Management</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Manage global styles, base prices, photos, and size runs</span>
+                        </div>
+                        <button onclick="openAddProductModal()" class="btn btn-primary" style="padding:8px 16px;font-size:12.5px">
+                            <i class="fa-solid fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Sizes</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr><td colspan="8" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading catalog...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: INVENTORY STOCK -->
+            <section id="tabInventory" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Real-Time Catalog Inventory</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Quick update of master stock units</span>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Stock Status</th>
+                                    <th>Update Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <tr><td colspan="6" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading inventory units...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: CATEGORY MANAGEMENT -->
+            <section id="tabCategories" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Category Management</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Organize boutique garment categories</span>
+                        </div>
+                        <button onclick="openAddCategoryModal()" class="btn btn-primary" style="padding:8px 16px;font-size:12.5px">
+                            <i class="fa-solid fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody">
+                                <tr><td colspan="5" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading categories...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: DELIVERY FLEET PARTNERS -->
+            <section id="tabDeliveryPartners" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>Delivery Fleet Partners (Staff Accounts)</h3>
+                            <span style="font-size:12px;color:var(--text-light)">Admin-controlled courier accounts with assigned delivery zones and delivery isolation</span>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                            <input type="text" id="partnerSearchInput" placeholder="Search couriers..." onkeyup="filterPartnersTable()" style="margin-bottom:0;padding:6px 10px;font-size:12px;width:170px">
+                            <select id="partnerStatusFilter" onchange="filterPartnersTable()" style="margin-bottom:0;padding:6px 10px;font-size:12px;width:115px">
+                                <option value="all">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <button onclick="openAddPartnerModal()" class="btn btn-primary" style="padding:8px 16px;font-size:12.5px">
+                                <i class="fa-solid fa-plus"></i> Add Delivery Partner
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="partnersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Courier Name</th>
+                                    <th>Login Email</th>
+                                    <th>Contact Phone</th>
+                                    <th>Vehicle Type</th>
+                                    <th>Assigned Delivery Area</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="partnersTableBody">
+                                <tr><td colspan="8" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading delivery fleet...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: USER MANAGEMENT -->
+            <section id="tabUsers" class="admin-tab-section">
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <div>
+                            <h3>User Account Management</h3>
+                            <span style="font-size:12px;color:var(--text-light)">All registered accounts in MySQL (BCrypt password protected)</span>
+                        </div>
+                        <button onclick="openClientModal()" class="btn btn-primary" style="padding:8px 16px;font-size:12.5px">
+                            <i class="fa-solid fa-user-plus"></i> Create New Client
+                        </button>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Created Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr><td colspan="6" style="text-align:center;padding:24px"><i class="fa-solid fa-spinner fa-spin"></i> Loading registered users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 9: SALES & REPORTS -->
+            <section id="tabSales" class="admin-tab-section">
+                <div class="kpi-grid">
+                    <div class="kpi-card" style="border-color:var(--gold);background:var(--soft-ivory)">
+                        <div class="kpi-title">Gross Revenue</div>
+                        <div class="kpi-value" id="salesGross" style="color:var(--wine)">₹0</div>
+                        <i class="fa-solid fa-money-bill-wave kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Orders Paid</div>
+                        <div class="kpi-value" id="salesPaidCount">0</div>
+                        <i class="fa-solid fa-file-invoice-dollar kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Average Order Value (AOV)</div>
+                        <div class="kpi-value" id="salesAov">₹0</div>
+                        <i class="fa-solid fa-calculator kpi-icon"></i>
+                    </div>
+                </div>
+
+                <div class="admin-table-card">
+                    <div class="admin-table-header">
+                        <h3>Sales Summary & Transaction Log</h3>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="admin-table" id="salesLogTable">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Payment Method</th>
+                                    <th>Payment Status</th>
+                                    <th>Total Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody">
+                                <tr><td colspan="6" style="text-align:center;padding:24px">Loading sales log...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: CREATE NEW CLIENT -->
+    <div id="clientModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:520px;max-height:90vh;overflow-y:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 style="margin:0;font-size:19px"><i class="fa-solid fa-user-plus" style="color:var(--gold);margin-right:8px"></i> Create New Client</h3>
+                <button onclick="closeClientModal()" style="background:none;font-size:20px;cursor:pointer;border:none">&times;</button>
+            </div>
+            <form id="clientForm" class="auth-form" onsubmit="handleCreateClient(event)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>First Name *</label>
+                        <input type="text" id="clientFirstName" required placeholder="Aarav">
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" id="clientLastName" placeholder="Sharma">
+                    </div>
+                </div>
+
+                <label>Email Address *</label>
+                <input type="email" id="clientEmail" required placeholder="aarav.sharma@example.com">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="clientPhone" required placeholder="+91 98200 12345">
+                    </div>
+                    <div>
+                        <label>Nearest Boutique</label>
+                        <select id="clientBoutique">
+                            <option value="1">Velvet Silk Boutique (Downtown)</option>
+                            <option value="2">Muse Studio (Midtown)</option>
+                            <option value="3">Westside Chic Boutique</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Password *</label>
+                <input type="password" id="clientPassword" required minlength="6" placeholder="Minimum 6 characters" value="password123">
+
+                <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px">
+                    <button type="button" onclick="closeClientModal()" class="btn btn-outline" style="padding:9px 18px">Cancel</button>
+                    <button type="submit" id="btnSubmitClient" class="btn btn-primary" style="padding:9px 22px">
+                        <i class="fa-solid fa-check"></i> Create Client Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT PRODUCT -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:650px;max-height:90vh;overflow-y:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 id="productModalTitle" style="margin:0;font-size:19px">Add New Product</h3>
+                <button onclick="closeProductModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="productForm" class="auth-form" onsubmit="handleSaveProduct(event)">
+                <input type="hidden" id="prodEditId">
+                <label>Product Name *</label>
+                <input type="text" id="prodName" required placeholder="e.g. Royal Silk Anarkali">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Category *</label>
+                        <select id="prodCategory" required>
+                            <!-- Populated dynamically from DB -->
+                        </select>
+                    </div>
+                    <div>
+                        <label>Price (₹) *</label>
+                        <input type="number" id="prodPrice" required min="1" placeholder="1499">
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Stock Quantity *</label>
+                        <input type="number" id="prodStock" required min="0" value="10">
+                    </div>
+                    <div>
+                        <label>Available Sizes</label>
+                        <input type="text" id="prodSizes" value="XS, S, M, L, XL">
+                    </div>
+                </div>
+
+                <!-- MAIN IMAGE UPLOAD & PREVIEW -->
+                <div style="background:#f9f9f9;padding:12px;border-radius:6px;margin-bottom:12px;border:1px dashed #dcdcdc">
+                    <label style="font-weight:600;margin-bottom:4px;display:block">Primary Product Photo *</label>
+                    <div style="display:flex;gap:12px;align-items:flex-start">
+                        <div style="flex:1">
+                            <input type="file" id="prodMainImageFile" accept="image/jpeg,image/png,image/webp" onchange="previewProductImage(this, 'mainImagePreview')">
+                            <div style="font-size:11px;color:#888;margin-top:4px">Upload JPG/PNG/WebP (Max 10MB) or specify library filename below</div>
+                            <input type="text" id="prodImage" placeholder="Or enter existing path: e.g. images/saree.jpg" style="margin-top:6px;font-size:12px" oninput="previewProductUrl(this.value, 'mainImagePreview')">
+                        </div>
+                        <img id="mainImagePreview" style="display:none;width:80px;height:100px;object-fit:cover;border-radius:4px;border:1px solid #ccc;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+                    </div>
+                </div>
+
+                <!-- EXTRA GALLERY IMAGES (UP TO 2 ADDITIONAL ANGLES) -->
+                <div style="background:#f9f9f9;padding:12px;border-radius:6px;margin-bottom:12px;border:1px dashed #dcdcdc">
+                    <label style="font-weight:600;margin-bottom:4px;display:block">Additional Gallery Angles (Optional, up to 2)</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div>
+                            <span style="font-size:11.5px;font-weight:500;display:block;margin-bottom:4px">Angle 2 / Extra 1</span>
+                            <input type="file" id="prodExtraImage1" accept="image/jpeg,image/png,image/webp" onchange="previewProductImage(this, 'extra1Preview')">
+                            <img id="extra1Preview" style="display:none;width:70px;height:88px;object-fit:cover;border-radius:4px;border:1px solid #ccc;margin-top:6px">
+                        </div>
+                        <div>
+                            <span style="font-size:11.5px;font-weight:500;display:block;margin-bottom:4px">Angle 3 / Extra 2</span>
+                            <input type="file" id="prodExtraImage2" accept="image/jpeg,image/png,image/webp" onchange="previewProductImage(this, 'extra2Preview')">
+                            <img id="extra2Preview" style="display:none;width:70px;height:88px;object-fit:cover;border-radius:4px;border:1px solid #ccc;margin-top:6px">
+                        </div>
+                    </div>
+                </div>
+
+                <label>Description</label>
+                <textarea id="prodDesc" rows="3" placeholder="Enter luxurious description..."></textarea>
+
+                <div style="display:flex;gap:10px;margin-top:14px">
+                    <button type="submit" id="saveProdBtn" class="btn btn-primary" style="flex:1;padding:11px">Save Product</button>
+                    <button type="button" onclick="closeProductModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT STORE -->
+    <div id="storeModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:520px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 id="storeModalTitle" style="margin:0;font-size:19px">Add Partner Boutique</h3>
+                <button onclick="closeStoreModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="storeForm" class="auth-form" onsubmit="handleSaveStore(event)">
+                <input type="hidden" id="storeEditId">
+                <label>Boutique Name *</label>
+                <input type="text" id="storeName" required placeholder="e.g. Velvet Silk Boutique">
+
+                <label>Physical Address *</label>
+                <input type="text" id="storeAddress" required placeholder="e.g. 14 Fashion Promenade, Downtown">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Contact Phone *</label>
+                        <input type="tel" id="storePhone" required placeholder="+91 98201 12345">
+                    </div>
+                    <div>
+                        <label>Express Radius (km)</label>
+                        <input type="number" id="storeRadius" step="0.5" value="5.0">
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:14px">
+                    <button type="submit" class="btn btn-primary" style="flex:1;padding:11px">Save Boutique</button>
+                    <button type="button" onclick="closeStoreModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE / EDIT MANAGER ACCOUNT -->
+    <div id="managerModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:490px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 id="managerModalTitle" style="margin:0;font-size:19px">Create Boutique Manager</h3>
+                <button onclick="closeManagerModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="managerForm" class="auth-form" onsubmit="handleSaveManager(event)">
+                <input type="hidden" id="mgrEditId">
+                <label>Manager Full Name *</label>
+                <input type="text" id="mgrName" required placeholder="Elena Rostova">
+
+                <label>Work Email Address *</label>
+                <input type="email" id="mgrEmail" required placeholder="manager@boutique.com">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Phone Number *</label>
+                        <input type="tel" id="mgrPhone" required placeholder="+91 98200 44556">
+                    </div>
+                    <div>
+                        <label>Account Status *</label>
+                        <select id="mgrStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Password <span id="mgrPassReq">*</span></label>
+                    <input type="password" id="mgrPass" placeholder="••••••••" value="password123">
+                    <span id="mgrPassNote" style="font-size:11px;color:var(--text-light);display:none;margin-top:-6px;margin-bottom:8px">Leave blank to preserve existing password</span>
+                </div>
+
+                <label>Assign to Boutique *</label>
+                <select id="mgrStoreSelect" required></select>
+
+                <div style="display:flex;gap:10px;margin-top:16px">
+                    <button type="submit" id="mgrSubmitBtn" class="btn btn-primary" style="flex:1;padding:11px">Save Manager Account</button>
+                    <button type="button" onclick="closeManagerModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ASSIGN DELIVERY PARTNER -->
+    <div id="assignPartnerModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:460px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 style="margin:0;font-size:19px">Assign Delivery Courier</h3>
+                <button onclick="closeAssignPartnerModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="assignPartnerForm" class="auth-form" onsubmit="handleSavePartnerAssignment(event)">
+                <input type="hidden" id="assignOrderId">
+                <p style="font-size:13px;color:var(--text-mid);margin-bottom:14px" id="assignOrderNotice">
+                    Assign an active fleet courier to order.
+                </p>
+
+                <label>Select Courier Partner *</label>
+                <select id="selectPartnerDropdown" required></select>
+
+                <div style="display:flex;gap:10px;margin-top:16px">
+                    <button type="submit" class="btn btn-primary" style="flex:1;padding:11px">Confirm Assignment</button>
+                    <button type="button" onclick="closeAssignPartnerModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ORDER DETAILS -->
+    <div id="orderDetailsModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:580px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="margin:0;font-size:20px" id="detailOrderTitle">Order Details</h3>
+                <button onclick="closeOrderDetailsModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <div id="orderDetailsBody" style="font-size:13px"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD CATEGORY -->
+    <div id="categoryModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:460px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 style="margin:0;font-size:19px">Add New Category</h3>
+                <button onclick="closeCategoryModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="categoryForm" class="auth-form" onsubmit="handleSaveCategory(event)">
+                <label>Category Code (lowercase, unique) *</label>
+                <input type="text" id="catCode" required placeholder="e.g. evening-wear">
+
+                <label>Category Name *</label>
+                <input type="text" id="catName" required placeholder="e.g. Evening & Cocktail Wear">
+
+                <label>Description</label>
+                <textarea id="catDesc" rows="3" placeholder="Describe the collection..."></textarea>
+
+                <div style="display:flex;gap:10px;margin-top:14px">
+                    <button type="submit" class="btn btn-primary" style="flex:1;padding:11px">Save Category</button>
+                    <button type="button" onclick="closeCategoryModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE / EDIT DELIVERY PARTNER -->
+    <div id="partnerModal" class="modal-overlay">
+        <div class="modal-card" style="max-width:500px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <h3 id="partnerModalTitle" style="margin:0;font-size:19px">Add Delivery Fleet Courier</h3>
+                <button onclick="closePartnerModal()" style="background:none;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+            <form id="partnerForm" class="auth-form" onsubmit="handleSavePartner(event)">
+                <input type="hidden" id="ptnrEditId">
+                <label>Courier Full Name *</label>
+                <input type="text" id="ptnrName" required placeholder="Alex Reynolds">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Login Email *</label>
+                        <input type="email" id="ptnrEmail" required placeholder="alex@musedelivery.com">
+                    </div>
+                    <div>
+                        <label>Contact Phone *</label>
+                        <input type="tel" id="ptnrPhone" required placeholder="+91 98200 77889">
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <label>Vehicle Type *</label>
+                        <select id="ptnrVehicle">
+                            <option value="Electric Scooter">Electric Scooter (Express Eco)</option>
+                            <option value="Motorbike">Motorbike (Express Hyperlocal)</option>
+                            <option value="Bicycle">Bicycle (Eco Hyperlocal)</option>
+                            <option value="Van">Van (Bulk Store Dispatch)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Account Status *</label>
+                        <select id="ptnrStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Assigned Delivery Area *</label>
+                <select id="ptnrArea">
+                    <option value="Downtown Core">Downtown Core (Store #1 Hub)</option>
+                    <option value="Midtown & High Street">Midtown & High Street (Store #2 Hub)</option>
+                    <option value="Westside Promenade">Westside Promenade (Store #3 Hub)</option>
+                    <option value="Greater Metro Express">Greater Metro Express (All Zones)</option>
+                </select>
+
+                <div>
+                    <label>Password <span id="ptnrPassReq">*</span></label>
+                    <input type="password" id="ptnrPass" placeholder="••••••••" value="password123">
+                    <span id="ptnrPassNote" style="font-size:11px;color:var(--text-light);display:none;margin-top:-6px;margin-bottom:8px">Leave blank to preserve existing password</span>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:16px">
+                    <button type="submit" id="ptnrSubmitBtn" class="btn btn-primary" style="flex:1;padding:11px">Save Courier Account</button>
+                    <button type="button" onclick="closePartnerModal()" class="btn btn-outline" style="padding:11px 18px">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+
+        function getAdminUser() {
+            try {
+                return JSON.parse(localStorage.getItem('wmAdminUser') || 'null') || JSON.parse(localStorage.getItem('wmUser') || 'null');
+            } catch (e) {
+                return null;
+            }
+        }
+
+        const currentAdmin = getAdminUser();
+        const adminId = currentAdmin?.userId || currentAdmin?.id || 4;
+
+        function adminLogout() {
+            localStorage.removeItem('wmAdminUser');
+            localStorage.removeItem('wmUser');
+            localStorage.removeItem('wmManagerUser');
+            localStorage.removeItem('wmDeliveryUser');
+            showToast('Signed out of Admin Console', 'fa-right-from-bracket');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 600);
+        }
+
+        function switchAdminTab(tabId, btn) {
+            document.querySelectorAll('.admin-tab-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-item button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId)?.classList.add('active');
+            if (btn) btn.classList.add('active');
+
+            if (tabId === 'tabOverview') loadOverview();
+            else if (tabId === 'tabBoutiques') loadBoutiques();
+            else if (tabId === 'tabOrders') loadOrders();
+            else if (tabId === 'tabProducts') loadProducts();
+            else if (tabId === 'tabInventory') loadInventory();
+            else if (tabId === 'tabCategories') loadCategories();
+            else if (tabId === 'tabDeliveryPartners') loadPartners();
+            else if (tabId === 'tabUsers') loadUsers();
+            else if (tabId === 'tabSales') loadSales();
+        }
+
+        function refreshCurrentTab() {
+            const activeTab = document.querySelector('.admin-tab-section.active');
+            if (activeTab) switchAdminTab(activeTab.id);
+            showToast('Data refreshed from MySQL 🔄');
+        }
+
+        // ==========================================
+        // 1. OVERVIEW & KPIS
+        // ==========================================
+        async function loadOverview() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/stats`, {
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                if (res.ok) {
+                    const stats = await res.json();
+                    document.getElementById('kpiTotalUsers').textContent = stats.totalUsers || 0;
+                    document.getElementById('kpiTotalBoutiques').textContent = stats.totalBoutiques || 3;
+                    document.getElementById('kpiTotalProducts').textContent = stats.totalProducts || 0;
+                    document.getElementById('kpiTotalOrders').textContent = stats.totalOrders || 0;
+                    document.getElementById('kpiPendingOrders').textContent = stats.pendingOrders || 0;
+                    document.getElementById('kpiDeliveredOrders').textContent = stats.deliveredOrders || 0;
+                    document.getElementById('kpiTotalSales').textContent = '₹' + Number(stats.totalSales || 0).toLocaleString('en-IN');
+                }
+            } catch (e) {}
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/orders`, {
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                if (res.ok) {
+                    const orders = await res.json();
+                    const tbody = document.querySelector('#recentOrdersTable tbody');
+                    if (orders.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px">No orders recorded yet.</td></tr>';
+                    } else {
+                        tbody.innerHTML = orders.slice(0, 5).map(o => `
+                            <tr>
+                                <td><strong>#${o.orderId}</strong></td>
+                                <td>${o.customerName || 'Customer'}</td>
+                                <td>
+                                    <span class="badge ${o.deliveryType === 'express' ? 'badge-express' : 'badge-store'}">
+                                        ${o.deliveryType || 'standard'}
+                                    </span>
+                                </td>
+                                <td><strong>₹${Number(o.totalAmount).toLocaleString('en-IN')}</strong></td>
+                                <td>${renderAdminPayStatusPill(o.paymentStatus)}</td>
+                                <td><span class="status-pill status-${getStatusPillClass(o.status)}">${o.status}</span></td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function getStatusPillClass(status) {
+            const s = (status || '').toLowerCase();
+            if (s.includes('delivered')) return 'delivered';
+            if (s.includes('delivery')) return 'delivery';
+            if (s.includes('shipped') || s.includes('prep') || s.includes('ready')) return 'shipped';
+            if (s.includes('cancel')) return 'cancelled';
+            return 'confirmed';
+        }
+
+        // ==========================================
+        // 2. BOUTIQUES & MANAGERS
+        // ==========================================
+        let cachedStores = [];
+        let cachedManagers = [];
+
+        async function loadBoutiques() {
+            const tbody = document.getElementById('storesTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/stores`, {
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                cachedStores = await res.json();
+                if (cachedStores.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px">No partner boutiques registered yet.</td></tr>';
+                } else {
+                    tbody.innerHTML = cachedStores.map(s => `
+                        <tr>
+                            <td><strong>#${s.storeId}</strong></td>
+                            <td><strong>${s.storeName}</strong></td>
+                            <td style="font-size:12px;color:var(--text-mid)">${s.address}</td>
+                            <td>${s.phone || '+91 98200 11223'}</td>
+                            <td><span class="badge badge-express">${s.deliveryRadiusKm || 5.0} km</span></td>
+                            <td>
+                                ${s.managerName ? `<span style="font-weight:600;color:var(--brand-4)"><i class="fa-solid fa-user-check"></i> ${s.managerName}</span><br><span style="font-size:11px;color:var(--text-light)">${s.managerEmail || ''}</span>` : '<span style="color:#e03131;font-size:11px"><i class="fa-solid fa-triangle-exclamation"></i> Unassigned</span>'}
+                            </td>
+                            <td>
+                                <div style="display:flex;gap:6px">
+                                    <button onclick="openEditStoreModal(${s.storeId})" class="btn btn-outline" style="padding:4px 8px;font-size:11px" title="Edit Boutique">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button onclick="deleteStore(${s.storeId}, '${s.storeName}')" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#e03131;border-color:rgba(224,49,49,0.3)" title="Delete Boutique">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:red;padding:20px">Failed to load boutique records.</td></tr>';
+            }
+
+            // Also load managers table
+            loadManagers();
+        }
+
+        async function loadManagers() {
+            const tbody = document.getElementById('managersTableBody');
+            if (!tbody) return;
+            try {
+                const res = await fetch(`${API_BASE}/admin/managers`, {
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                if (res.ok) {
+                    cachedManagers = await res.json();
+                    renderManagers(cachedManagers);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:red;padding:20px">Failed to load manager accounts.</td></tr>';
+                }
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:red;padding:20px">Error connecting to manager service.</td></tr>';
+            }
+        }
+
+        function renderManagers(managers) {
+            const tbody = document.getElementById('managersTableBody');
+            if (!tbody) return;
+            if (managers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-light)">No boutique managers matching filter.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = managers.map(m => {
+                const isActive = (m.status || 'Active').toLowerCase() === 'active';
+                const statusPill = isActive
+                    ? '<span class="status-pill status-delivered">Active</span>'
+                    : '<span class="status-pill status-cancelled">Inactive</span>';
+                const toggleAction = isActive
+                    ? `<button onclick="toggleManagerStatus(${m.id}, 'Active')" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#e03131;border-color:rgba(224,49,49,0.3)" title="Deactivate Manager"><i class="fa-solid fa-user-slash"></i></button>`
+                    : `<button onclick="toggleManagerStatus(${m.id}, 'Inactive')" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#2b8a3e;border-color:rgba(43,138,62,0.3)" title="Reactivate Manager"><i class="fa-solid fa-user-check"></i></button>`;
+
+                return `
+                    <tr style="${isActive ? '' : 'opacity:0.65;background:#fdf2f2'}">
+                        <td><strong>#${m.id}</strong></td>
+                        <td><strong>${m.fullName || m.name || 'Manager'}</strong></td>
+                        <td><code>${m.email}</code></td>
+                        <td>${m.phone || 'N/A'}</td>
+                        <td>
+                            ${m.storeName ? `<span style="font-weight:600;color:var(--brand-4)"><i class="fa-solid fa-shop"></i> ${m.storeName} (#${m.storeId})</span>` : '<span style="color:#d9480f;font-size:11px">No Boutique Assigned</span>'}
+                        </td>
+                        <td>${statusPill}</td>
+                        <td>
+                            <div style="display:flex;gap:6px">
+                                <button onclick="openEditManagerModal(${m.id})" class="btn btn-outline" style="padding:4px 8px;font-size:11px" title="Edit Manager Details">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                ${toggleAction}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterManagersTable() {
+            const query = (document.getElementById('mgrSearchInput')?.value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('mgrStatusFilter')?.value || 'all';
+
+            const filtered = cachedManagers.filter(m => {
+                const nameMatch = (m.fullName || m.name || '').toLowerCase().includes(query);
+                const emailMatch = (m.email || '').toLowerCase().includes(query);
+                const storeMatch = (m.storeName || '').toLowerCase().includes(query);
+                const matchesQuery = !query || nameMatch || emailMatch || storeMatch;
+
+                const status = (m.status || 'Active').toLowerCase();
+                const matchesStatus = statusFilter === 'all' || status === statusFilter.toLowerCase();
+
+                return matchesQuery && matchesStatus;
+            });
+
+            renderManagers(filtered);
+        }
+
+        function openAddStoreModal() {
+            document.getElementById('storeModalTitle').textContent = 'Add Partner Boutique';
+            document.getElementById('storeEditId').value = '';
+            document.getElementById('storeForm').reset();
+            document.getElementById('storeModal').style.display = 'flex';
+        }
+
+        function openEditStoreModal(id) {
+            const s = cachedStores.find(x => x.storeId === id);
+            if (!s) return;
+            document.getElementById('storeModalTitle').textContent = 'Edit Boutique #' + id;
+            document.getElementById('storeEditId').value = s.storeId;
+            document.getElementById('storeName').value = s.storeName;
+            document.getElementById('storeAddress').value = s.address;
+            document.getElementById('storePhone').value = s.phone;
+            document.getElementById('storeRadius').value = s.deliveryRadiusKm || 5.0;
+            document.getElementById('storeModal').style.display = 'flex';
+        }
+
+        function closeStoreModal() {
+            document.getElementById('storeModal').style.display = 'none';
+        }
+
+        async function handleSaveStore(e) {
+            e.preventDefault();
+            const editId = document.getElementById('storeEditId').value;
+            const payload = {
+                storeName: document.getElementById('storeName').value.trim(),
+                address: document.getElementById('storeAddress').value.trim(),
+                phone: document.getElementById('storePhone').value.trim(),
+                deliveryRadiusKm: parseFloat(document.getElementById('storeRadius').value || '5.0')
+            };
+
+            const url = editId ? `${API_BASE}/admin/stores/${editId}` : `${API_BASE}/admin/stores`;
+            const method = editId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(editId ? 'Boutique details updated!' : 'New boutique registered!');
+                    closeStoreModal();
+                    loadBoutiques();
+                } else {
+                    showToast(data.message || 'Operation failed', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        async function deleteStore(id, name) {
+            if (!confirm(`Are you sure you want to delete boutique "${name}" (#${id})?`)) return;
+            try {
+                const res = await fetch(`${API_BASE}/admin/stores/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Boutique #${id} removed successfully`);
+                    loadBoutiques();
+                } else {
+                    showToast(data.message || 'Delete failed', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                showToast('Server connection error', 'fa-circle-xmark');
+            }
+        }
+
+        function openCreateManagerModal() {
+            document.getElementById('managerModalTitle').textContent = 'Create Boutique Manager';
+            document.getElementById('mgrEditId').value = '';
+            document.getElementById('managerForm').reset();
+            const select = document.getElementById('mgrStoreSelect');
+            select.innerHTML = cachedStores.map(s => `<option value="${s.storeId}">${s.storeName} (#${s.storeId})</option>`).join('');
+            document.getElementById('mgrPass').value = 'password123';
+            document.getElementById('mgrPass').required = true;
+            document.getElementById('mgrPassReq').textContent = '*';
+            document.getElementById('mgrPassNote').style.display = 'none';
+            document.getElementById('mgrSubmitBtn').textContent = 'Create & Assign Manager';
+            document.getElementById('managerModal').style.display = 'flex';
+        }
+
+        function openEditManagerModal(id) {
+            const m = cachedManagers.find(x => x.id === id || x.userId === id);
+            if (!m) return;
+            document.getElementById('managerModalTitle').textContent = `Edit Boutique Manager #${m.id}`;
+            document.getElementById('mgrEditId').value = m.id;
+            document.getElementById('mgrName').value = m.fullName || m.name || '';
+            document.getElementById('mgrEmail').value = m.email || '';
+            document.getElementById('mgrPhone').value = m.phone || '';
+            document.getElementById('mgrStatus').value = m.status || 'Active';
+            document.getElementById('mgrPass').value = '';
+            document.getElementById('mgrPass').required = false;
+            document.getElementById('mgrPassReq').textContent = '(Optional)';
+            document.getElementById('mgrPassNote').style.display = 'block';
+
+            const select = document.getElementById('mgrStoreSelect');
+            select.innerHTML = cachedStores.map(s => `
+                <option value="${s.storeId}" ${m.storeId === s.storeId ? 'selected' : ''}>${s.storeName} (#${s.storeId})</option>
+            `).join('');
+
+            document.getElementById('mgrSubmitBtn').textContent = 'Save Manager Changes';
+            document.getElementById('managerModal').style.display = 'flex';
+        }
+
+        function closeManagerModal() {
+            document.getElementById('managerModal').style.display = 'none';
+        }
+
+        async function handleSaveManager(e) {
+            e.preventDefault();
+            const editId = document.getElementById('mgrEditId').value;
+            const payload = {
+                fullName: document.getElementById('mgrName').value.trim(),
+                name: document.getElementById('mgrName').value.trim(),
+                email: document.getElementById('mgrEmail').value.trim(),
+                phone: document.getElementById('mgrPhone').value.trim(),
+                status: document.getElementById('mgrStatus').value,
+                storeId: parseInt(document.getElementById('mgrStoreSelect').value)
+            };
+
+            const pass = document.getElementById('mgrPass').value;
+            if (pass && pass.trim().length > 0) {
+                payload.password = pass.trim();
+            }
+
+            const url = editId ? `${API_BASE}/admin/managers/${editId}` : `${API_BASE}/admin/create-manager`;
+            const method = editId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(editId ? 'Manager details updated successfully!' : 'Boutique Manager created and assigned!', 'fa-circle-check');
+                    closeManagerModal();
+                    loadBoutiques();
+                } else {
+                    showToast(data.message || data.error || 'Failed to save manager account', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server connection error', 'fa-circle-xmark');
+            }
+        }
+
+        async function toggleManagerStatus(id, currentStatus) {
+            const nextStatus = currentStatus === 'Active' ? 'Inactive' : 'Active';
+            if (!confirm(`Are you sure you want to set Manager #${id} status to ${nextStatus}?`)) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/managers/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify({ status: nextStatus })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Manager #${id} is now ${nextStatus}`, 'fa-circle-check');
+                    loadManagers();
+                } else {
+                    showToast(data.message || 'Status change failed', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server connection error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 3. ORDERS & DISPATCH
+        // ==========================================
+        let cachedOrders = [];
+        let cachedPartners = [];
+
+        async function loadOrders() {
+            const tbody = document.getElementById('allOrdersTableBody');
+            try {
+                // Fetch partners list first for the dropdown
+                const pRes = await fetch(`${API_BASE}/admin/delivery-partners`, { headers: { 'X-Admin-Id': adminId } });
+                cachedPartners = await pRes.json();
+
+                const res = await fetch(`${API_BASE}/admin/orders`, {
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                cachedOrders = await res.json();
+
+                if (cachedOrders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px">No orders recorded in MySQL.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = cachedOrders.map(o => {
+                    const pm = (o.paymentMethod || 'COD');
+                    const ps = (o.paymentStatus || 'PENDING').toUpperCase();
+                    const isPendingCod = pm.toUpperCase().includes('COD') && ps === 'PENDING';
+                    const collectCodBtn = isPendingCod
+                        ? `<button class="btn btn-primary" style="padding:4px 8px;font-size:11px;background:#1B8A5A" onclick="collectCodPayment('${o.orderId}')"><i class="fa-solid fa-money-bill-wave"></i> Collect COD</button>`
+                        : '';
+                    return `
+                    <tr>
+                        <td><strong>#${o.orderId}</strong></td>
+                        <td>
+                            <strong>${o.customerName || 'Customer'}</strong><br>
+                            <span style="font-size:11px;color:var(--text-light)">${o.customerEmail || ''} · ${o.customerPhone || ''}</span>
+                        </td>
+                        <td><span style="font-weight:600;font-size:12px">${o.storeName || 'Velvet Silk Boutique'}</span></td>
+                        <td>
+                            <span class="badge ${o.deliveryType === 'express' ? 'badge-express' : 'badge-store'}">
+                                ${o.deliveryType || 'standard'}
+                            </span>
+                        </td>
+                        <td><strong style="color:var(--brand-4)">₹${Number(o.totalAmount).toLocaleString('en-IN')}</strong></td>
+                        <td>
+                            <div style="font-size:11.5px;font-weight:600;margin-bottom:3px">${pm}</div>
+                            ${renderAdminPayStatusPill(ps)}
+                        </td>
+                        <td><span class="status-pill status-${getStatusPillClass(o.status)}">${o.status}</span></td>
+                        <td>
+                            ${o.partnerName ? `<span style="font-size:12px;font-weight:600;color:#1B8A5A"><i class="fa-solid fa-bicycle"></i> ${o.partnerName}</span>` : '<span style="font-size:11px;color:var(--text-light)">Unassigned</span>'}
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:5px;flex-wrap:wrap">
+                                <button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="openOrderDetailsModal('${o.orderId}')">
+                                    <i class="fa-solid fa-eye"></i> Details
+                                </button>
+                                <a href="invoice.html?order=${encodeURIComponent(o.orderId)}" target="_blank" class="btn btn-outline" style="padding:4px 8px;font-size:11px">
+                                    <i class="fa-solid fa-file-invoice"></i> Invoice
+                                </a>
+                                ${collectCodBtn}
+                                <button class="btn btn-primary" style="padding:4px 8px;font-size:11px" onclick="openAssignPartnerModal('${o.orderId}')">
+                                    <i class="fa-solid fa-truck"></i> Assign
+                                </button>
+                                <select onchange="updateOrderStatus('${o.orderId}', this.value)" style="margin-bottom:0;padding:4px 6px;font-size:11px;border-radius:4px;width:auto">
+                                    <option value="" disabled selected>Status ▾</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Preparing Order">Preparing Order</option>
+                                    <option value="Ready for Pickup">Ready for Pickup</option>
+                                    <option value="Out for Delivery">Out for Delivery</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                }).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:red;padding:24px">Error loading orders: ' + e.message + '</td></tr>';
+            }
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            if (!newStatus) return;
+            try {
+                const res = await fetch(`${API_BASE}/admin/orders/${encodeURIComponent(orderId)}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Order #${orderId} status set to "${newStatus}"!`, 'fa-circle-check');
+                    loadOrders();
+                } else {
+                    showToast(data.message || 'Update failed', 'fa-circle-xmark');
+                }
+            } catch (err) {
+                showToast('Failed to connect to backend', 'fa-circle-xmark');
+            }
+        }
+
+        function openOrderDetailsModal(orderId) {
+            const o = cachedOrders.find(x => String(x.orderId) === String(orderId));
+            if (!o) return;
+            document.getElementById('detailOrderTitle').textContent = `Order Breakdown #${o.orderId}`;
+            const items = o.items || [];
+            document.getElementById('orderDetailsBody').innerHTML = `
+                <div style="background:#faf8f5;border-radius:8px;padding:14px;margin-bottom:14px">
+                    <div><strong>Customer:</strong> ${o.customerName || 'Customer'} (📞 ${o.customerPhone || 'N/A'})</div>
+                    <div><strong>Email:</strong> ${o.customerEmail || 'N/A'}</div>
+                    <div><strong>Shipping Address:</strong> ${o.shippingAddress || 'Address on record'}</div>
+                    <div><strong>Fulfilling Boutique:</strong> ${o.storeName || 'Velvet Silk Boutique'}</div>
+                    <div><strong>Delivery Type:</strong> <span class="badge ${o.deliveryType === 'express' ? 'badge-express' : 'badge-store'}">${o.deliveryType}</span></div>
+                    <div><strong>Payment:</strong> ${o.paymentMethod || 'COD'} · ${renderAdminPayStatusPill(o.paymentStatus)}</div>
+                </div>
+                <h4 style="margin:12px 0 8px">Purchased Items:</h4>
+                <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px">
+                    <thead>
+                        <tr style="border-bottom:1px solid var(--border-subtle)">
+                            <th style="text-align:left;padding:6px 0">Garment</th>
+                            <th style="padding:6px 0">Size</th>
+                            <th style="padding:6px 0">Qty</th>
+                            <th style="text-align:right;padding:6px 0">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${items.length > 0 ? items.map(i => `
+                            <tr style="border-bottom:1px solid #f1f3f5">
+                                <td style="padding:6px 0">${i.name}</td>
+                                <td style="text-align:center;padding:6px 0">${i.size || 'M'}</td>
+                                <td style="text-align:center;padding:6px 0">${i.qty || 1}</td>
+                                <td style="text-align:right;padding:6px 0">₹${Number(i.price).toLocaleString('en-IN')}</td>
+                            </tr>
+                        `).join('') : '<tr><td colspan="4" style="padding:10px 0;text-align:center">1x Boutique Item</td></tr>'}
+                    </tbody>
+                </table>
+                <div style="text-align:right;font-size:15px;font-weight:700;color:var(--brand-4)">
+                    Total Order Value: ₹${Number(o.totalAmount).toLocaleString('en-IN')}
+                </div>
+            `;
+            document.getElementById('orderDetailsModal').style.display = 'flex';
+        }
+
+        function closeOrderDetailsModal() {
+            document.getElementById('orderDetailsModal').style.display = 'none';
+        }
+
+        function openAssignPartnerModal(orderId) {
+            document.getElementById('assignOrderId').value = orderId;
+            document.getElementById('assignOrderNotice').textContent = `Assign courier to Order #${orderId}`;
+            const select = document.getElementById('selectPartnerDropdown');
+            select.innerHTML = cachedPartners.map(p => `
+                <option value="${p.partnerId}">${p.name} (${p.vehicleType} · 📞 ${p.phone})</option>
+            `).join('');
+            document.getElementById('assignPartnerModal').style.display = 'flex';
+        }
+
+        function closeAssignPartnerModal() {
+            document.getElementById('assignPartnerModal').style.display = 'none';
+        }
+
+        async function handleSavePartnerAssignment(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('assignOrderId').value;
+            const partnerId = parseInt(document.getElementById('selectPartnerDropdown').value);
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/orders/${encodeURIComponent(orderId)}/assign-partner`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify({ partnerId: partnerId })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast('Courier partner assigned! Delivery record created in MySQL.', 'fa-circle-check');
+                    closeAssignPartnerModal();
+                    loadOrders();
+                } else {
+                    showToast(data.message || 'Assignment failed', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 4. PRODUCT CATALOG
+        // ==========================================
+        let cachedProducts = [];
+
+        async function loadProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/products`, { headers: { 'X-Admin-Id': adminId } });
+                cachedProducts = await res.json();
+                tbody.innerHTML = cachedProducts.map(p => `
+                    <tr>
+                        <td><strong>#${p.id}</strong></td>
+                        <td><img src="${p.image || 'images/new2-01.jpg'}" style="width:38px;height:48px;object-fit:cover;border-radius:4px" onerror="this.src='images/new2-01.jpg'"></td>
+                        <td><strong>${p.name}</strong></td>
+                        <td><span class="status-pill" style="background:#f1f3f5;color:#495057">${p.category}</span></td>
+                        <td><strong>₹${Number(p.price).toLocaleString('en-IN')}</strong></td>
+                        <td style="font-size:11.5px">${p.sizes || 'XS,S,M,L,XL'}</td>
+                        <td><strong style="color:${(p.stock || 0) > 0 ? '#2b8a3e' : '#e03131'}">${p.stock || 0}</strong></td>
+                        <td>
+                            <div style="display:flex;gap:5px">
+                                <button onclick="openEditProductModal(${p.id})" class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteProduct(${p.id})" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#e03131;border-color:rgba(224,49,49,0.3)"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:red;padding:20px">Error loading products</td></tr>';
+            }
+        }
+
+        function previewProductImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.style.display = 'none';
+                preview.src = '';
+            }
+        }
+
+        function previewProductUrl(url, previewId) {
+            const preview = document.getElementById(previewId);
+            if (url && url.trim().length > 3) {
+                preview.src = url.trim();
+                preview.style.display = 'block';
+                preview.onerror = () => { preview.style.display = 'none'; };
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        async function populateCategoryDropdown() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/categories`, { headers: { 'X-Admin-Id': adminId } });
+                const categories = await res.json();
+                const select = document.getElementById('prodCategory');
+                if (select && Array.isArray(categories)) {
+                    select.innerHTML = categories.map(c => `
+                        <option value="${c.code || c.name.toLowerCase()}">${c.name} (${c.code || c.name.toLowerCase()})</option>
+                    `).join('');
+                }
+            } catch (e) {
+                console.error('Failed to load categories', e);
+            }
+        }
+
+        async function openAddProductModal() {
+            document.getElementById('productModalTitle').textContent = 'Add New Product';
+            document.getElementById('prodEditId').value = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('mainImagePreview').style.display = 'none';
+            document.getElementById('extra1Preview').style.display = 'none';
+            document.getElementById('extra2Preview').style.display = 'none';
+            await populateCategoryDropdown();
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        async function openEditProductModal(id) {
+            const p = cachedProducts.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('productModalTitle').textContent = 'Edit Product #' + id;
+            document.getElementById('prodEditId').value = p.id;
+            document.getElementById('prodName').value = p.name;
+            await populateCategoryDropdown();
+            document.getElementById('prodCategory').value = p.category || 'gown';
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodStock').value = p.stock || 10;
+            document.getElementById('prodSizes').value = p.sizes || 'XS, S, M, L, XL';
+            document.getElementById('prodImage').value = p.image || p.imageUrl || '';
+            document.getElementById('prodDesc').value = p.description || '';
+
+            // Reset file inputs
+            document.getElementById('prodMainImageFile').value = '';
+            document.getElementById('prodExtraImage1').value = '';
+            document.getElementById('prodExtraImage2').value = '';
+
+            const mainPrev = document.getElementById('mainImagePreview');
+            if (p.image || p.imageUrl) {
+                mainPrev.src = p.image || p.imageUrl;
+                mainPrev.style.display = 'block';
+            } else {
+                mainPrev.style.display = 'none';
+            }
+            document.getElementById('extra1Preview').style.display = 'none';
+            document.getElementById('extra2Preview').style.display = 'none';
+
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        async function handleSaveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prodEditId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const price = document.getElementById('prodPrice').value;
+            const stock = document.getElementById('prodStock').value;
+            const sizes = document.getElementById('prodSizes').value.trim();
+            const description = document.getElementById('prodDesc').value.trim();
+            const imageUrl = document.getElementById('prodImage').value.trim();
+
+            const mainFileInput = document.getElementById('prodMainImageFile');
+            const extra1Input = document.getElementById('prodExtraImage1');
+            const extra2Input = document.getElementById('prodExtraImage2');
+
+            if (!name) {
+                showToast('Product name is required', 'fa-circle-exclamation');
+                return;
+            }
+            if (!price || parseFloat(price) <= 0) {
+                showToast('Please enter a valid price', 'fa-circle-exclamation');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('category', category);
+            formData.append('price', price);
+            formData.append('stock', stock || '10');
+            formData.append('sizes', sizes || 'XS, S, M, L, XL');
+            formData.append('description', description);
+            if (imageUrl) formData.append('imageUrl', imageUrl);
+
+            if (mainFileInput.files && mainFileInput.files[0]) {
+                formData.append('mainImage', mainFileInput.files[0]);
+            }
+            if (extra1Input.files && extra1Input.files[0]) {
+                formData.append('extraImage1', extra1Input.files[0]);
+            }
+            if (extra2Input.files && extra2Input.files[0]) {
+                formData.append('extraImage2', extra2Input.files[0]);
+            }
+
+            const url = editId ? `${API_BASE}/admin/products/${editId}/form` : `${API_BASE}/admin/products/form`;
+            const method = editId ? 'PUT' : 'POST';
+
+            const saveBtn = document.getElementById('saveProdBtn');
+            const origText = saveBtn.textContent;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'X-Admin-Id': adminId },
+                    body: formData
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(editId ? 'Product updated successfully!' : 'Product added to catalog!');
+                    closeProductModal();
+                    loadProducts();
+                    if (typeof loadInventory === 'function') loadInventory();
+                } else {
+                    showToast(data.message || 'Operation failed', 'fa-circle-xmark');
+                }
+            } catch (err) {
+                showToast('Server error while saving product', 'fa-circle-xmark');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = origText;
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm(`Are you sure you want to delete Product #${id}?`)) return;
+            try {
+                const res = await fetch(`${API_BASE}/admin/products/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Product #${id} removed from catalog`);
+                    loadProducts();
+                } else {
+                    showToast(data.message || 'Delete failed', 'fa-circle-xmark');
+                }
+            } catch (e) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 5. INVENTORY & STOCK
+        // ==========================================
+        async function loadInventory() {
+            const tbody = document.getElementById('inventoryTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/products`, { headers: { 'X-Admin-Id': adminId } });
+                const products = await res.json();
+                tbody.innerHTML = products.map(p => `
+                    <tr>
+                        <td><strong>#${p.id}</strong></td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${p.category}</td>
+                        <td>
+                            <strong style="color:${(p.stock || 0) > 0 ? '#2b8a3e' : '#e03131'}">
+                                ${p.stock || 0}
+                            </strong> units
+                        </td>
+                        <td>
+                            ${(p.stock || 0) > 0 ? '<span class="status-pill status-delivered">In Stock</span>' : '<span class="status-pill status-cancelled">Out of Stock</span>'}
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <input type="number" id="stockInput-${p.id}" value="${p.stock || 0}" min="0" style="width:70px;margin-bottom:0;padding:5px 8px;font-size:12px">
+                                <button onclick="saveStock(${p.id})" class="btn btn-primary" style="padding:6px 12px;font-size:11px">Update</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:red;padding:20px">Error loading inventory</td></tr>';
+            }
+        }
+
+        async function saveStock(id) {
+            const newStock = parseInt(document.getElementById(`stockInput-${id}`)?.value || '0');
+            try {
+                const res = await fetch(`${API_BASE}/admin/products/${id}/stock`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify({ stock: newStock })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Stock for Product #${id} updated to ${newStock} units ✓`);
+                    loadInventory();
+                } else {
+                    showToast(data.message || 'Update failed', 'fa-circle-xmark');
+                }
+            } catch (e) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 6. CATEGORIES
+        // ==========================================
+        async function loadCategories() {
+            const tbody = document.getElementById('categoriesTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/categories`, { headers: { 'X-Admin-Id': adminId } });
+                const categories = await res.json();
+                tbody.innerHTML = categories.map(c => `
+                    <tr>
+                        <td><strong>${c.id}</strong></td>
+                        <td><code>${c.code}</code></td>
+                        <td><strong>${c.name}</strong></td>
+                        <td style="font-size:12px;color:var(--text-mid)">${c.description || 'Boutique collection'}</td>
+                        <td>
+                            <button onclick="deleteCategory(${c.id}, '${c.name}', ${c.productCount || 0})" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#e03131;border-color:rgba(224,49,49,0.3)">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:red;padding:20px">Error loading categories</td></tr>';
+            }
+        }
+
+        function openAddCategoryModal() {
+            document.getElementById('categoryForm').reset();
+            document.getElementById('categoryModal').style.display = 'flex';
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+        }
+
+        async function handleSaveCategory(e) {
+            e.preventDefault();
+            const cat = {
+                code: document.getElementById('catCode').value.trim().toLowerCase(),
+                name: document.getElementById('catName').value.trim(),
+                description: document.getElementById('catDesc').value.trim()
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/categories`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify(cat)
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Category "${cat.name}" created!`);
+                    closeCategoryModal();
+                    loadCategories();
+                } else {
+                    showToast(data.message || 'Creation failed', 'fa-circle-xmark');
+                }
+            } catch (e) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        async function deleteCategory(id, name, count) {
+            if (count > 0) {
+                alert(`Cannot delete category "${name}" because products are currently assigned to it.`);
+                return;
+            }
+            if (!confirm(`Delete category "${name}"?`)) return;
+            try {
+                const res = await fetch(`${API_BASE}/admin/categories/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'X-Admin-Id': adminId }
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Category removed`);
+                    loadCategories();
+                } else {
+                    showToast(data.message || 'Delete failed', 'fa-circle-xmark');
+                }
+            } catch (e) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 7. DELIVERY FLEET PARTNERS
+        // ==========================================
+        async function loadPartners() {
+            const tbody = document.getElementById('partnersTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/delivery-partners`, { headers: { 'X-Admin-Id': adminId } });
+                const partners = await res.json();
+                cachedPartners = partners;
+                renderPartners(cachedPartners);
+            } catch (e) {
+                if (tbody) tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:red;padding:20px">Error loading delivery fleet</td></tr>';
+            }
+        }
+
+        function renderPartners(partners) {
+            const tbody = document.getElementById('partnersTableBody');
+            if (!tbody) return;
+            if (partners.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-light)">No delivery couriers matching filter.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = partners.map(p => {
+                const isActive = (p.status || 'Active').toLowerCase() === 'active';
+                const statusPill = isActive
+                    ? '<span class="status-pill status-delivered">Active</span>'
+                    : '<span class="status-pill status-cancelled">Inactive</span>';
+                const toggleAction = isActive
+                    ? `<button onclick="togglePartnerStatus(${p.partnerId}, 'Active')" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#e03131;border-color:rgba(224,49,49,0.3)" title="Deactivate Courier"><i class="fa-solid fa-ban"></i></button>`
+                    : `<button onclick="togglePartnerStatus(${p.partnerId}, 'Inactive')" class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:#2b8a3e;border-color:rgba(43,138,62,0.3)" title="Reactivate Courier"><i class="fa-solid fa-circle-check"></i></button>`;
+
+                return `
+                    <tr style="${isActive ? '' : 'opacity:0.65;background:#fdf2f2'}">
+                        <td><strong>#${p.partnerId}</strong></td>
+                        <td><strong>${p.name}</strong></td>
+                        <td><code>${p.email || 'N/A'}</code></td>
+                        <td>${p.phone}</td>
+                        <td><i class="fa-solid fa-bicycle" style="color:#1B8A5A"></i> ${p.vehicleType || p.vehicle || 'Electric Scooter'}</td>
+                        <td><span style="font-weight:600;font-size:12px;color:var(--brand-4)">${p.deliveryArea || 'Downtown Core'}</span></td>
+                        <td>${statusPill}</td>
+                        <td>
+                            <div style="display:flex;gap:6px">
+                                <button onclick="openEditPartnerModal(${p.partnerId})" class="btn btn-outline" style="padding:4px 8px;font-size:11px" title="Edit Courier Details">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                ${toggleAction}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterPartnersTable() {
+            const query = (document.getElementById('partnerSearchInput')?.value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('partnerStatusFilter')?.value || 'all';
+
+            const filtered = cachedPartners.filter(p => {
+                const nameMatch = (p.name || '').toLowerCase().includes(query);
+                const emailMatch = (p.email || '').toLowerCase().includes(query);
+                const phoneMatch = (p.phone || '').toLowerCase().includes(query);
+                const areaMatch = (p.deliveryArea || '').toLowerCase().includes(query);
+                const matchesQuery = !query || nameMatch || emailMatch || phoneMatch || areaMatch;
+
+                const status = (p.status || 'Active').toLowerCase();
+                const matchesStatus = statusFilter === 'all' || status === statusFilter.toLowerCase();
+
+                return matchesQuery && matchesStatus;
+            });
+
+            renderPartners(filtered);
+        }
+
+        function openAddPartnerModal() {
+            document.getElementById('partnerModalTitle').textContent = 'Add Delivery Fleet Courier';
+            document.getElementById('ptnrEditId').value = '';
+            document.getElementById('partnerForm').reset();
+            document.getElementById('ptnrPass').value = 'password123';
+            document.getElementById('ptnrPass').required = true;
+            document.getElementById('ptnrPassReq').textContent = '*';
+            document.getElementById('ptnrPassNote').style.display = 'none';
+            document.getElementById('ptnrSubmitBtn').textContent = 'Save Courier Account';
+            document.getElementById('partnerModal').style.display = 'flex';
+        }
+
+        function openEditPartnerModal(id) {
+            const p = cachedPartners.find(x => x.partnerId === id);
+            if (!p) return;
+            document.getElementById('partnerModalTitle').textContent = `Edit Delivery Courier #${id}`;
+            document.getElementById('ptnrEditId').value = p.partnerId;
+            document.getElementById('ptnrName').value = p.name || '';
+            document.getElementById('ptnrEmail').value = p.email || '';
+            document.getElementById('ptnrPhone').value = p.phone || '';
+            document.getElementById('ptnrVehicle').value = p.vehicleType || p.vehicle || 'Electric Scooter';
+            document.getElementById('ptnrArea').value = p.deliveryArea || 'Downtown Core';
+            document.getElementById('ptnrStatus').value = p.status || 'Active';
+            document.getElementById('ptnrPass').value = '';
+            document.getElementById('ptnrPass').required = false;
+            document.getElementById('ptnrPassReq').textContent = '(Optional)';
+            document.getElementById('ptnrPassNote').style.display = 'block';
+            document.getElementById('ptnrSubmitBtn').textContent = 'Save Courier Changes';
+            document.getElementById('partnerModal').style.display = 'flex';
+        }
+
+        function closePartnerModal() {
+            document.getElementById('partnerModal').style.display = 'none';
+        }
+
+        async function handleSavePartner(e) {
+            e.preventDefault();
+            const editId = document.getElementById('ptnrEditId').value;
+            const payload = {
+                name: document.getElementById('ptnrName').value.trim(),
+                email: document.getElementById('ptnrEmail').value.trim(),
+                phone: document.getElementById('ptnrPhone').value.trim(),
+                vehicleType: document.getElementById('ptnrVehicle').value,
+                vehicle: document.getElementById('ptnrVehicle').value,
+                deliveryArea: document.getElementById('ptnrArea').value,
+                status: document.getElementById('ptnrStatus').value
+            };
+
+            const pass = document.getElementById('ptnrPass').value;
+            if (pass && pass.trim().length > 0) {
+                payload.password = pass.trim();
+            }
+
+            const url = editId ? `${API_BASE}/admin/partners/${editId}` : `${API_BASE}/admin/delivery-partners`;
+            const method = editId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(editId ? 'Courier details updated successfully!' : 'Courier registered into delivery fleet!', 'fa-circle-check');
+                    closePartnerModal();
+                    loadPartners();
+                } else {
+                    showToast(data.message || data.error || 'Registration failed', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                showToast('Server error', 'fa-circle-xmark');
+            }
+        }
+
+        async function togglePartnerStatus(id, currentStatus) {
+            const nextStatus = currentStatus === 'Active' ? 'Inactive' : 'Active';
+            if (!confirm(`Are you sure you want to set Courier #${id} status to ${nextStatus}?`)) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/partners/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId },
+                    body: JSON.stringify({ status: nextStatus })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Courier #${id} is now ${nextStatus}`, 'fa-circle-check');
+                    loadPartners();
+                } else {
+                    showToast(data.message || 'Status change failed', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server connection error', 'fa-circle-xmark');
+            }
+        }
+
+        // ==========================================
+        // 8. USERS (PASSWORDS NEVER EXPOSED)
+        // ==========================================
+        async function loadUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            try {
+                const res = await fetch(`${API_BASE}/admin/users`, { headers: { 'X-Admin-Id': adminId } });
+                const users = await res.json();
+                tbody.innerHTML = users.map(u => `
+                    <tr>
+                        <td><strong>#${u.id || u.userId}</strong></td>
+                        <td><strong>${u.firstName || u.name} ${u.lastName || ''}</strong></td>
+                        <td>${u.email}</td>
+                        <td>${u.phone || 'N/A'}</td>
+                        <td>
+                            <span class="status-pill" style="background:${u.role === 'admin' ? '#f3d9fa;color:#ae3ec9' : u.role === 'manager' ? '#e7f5ff;color:#1971c2' : '#ebfbee;color:#2b8a3e'}">
+                                ${u.role}
+                            </span>
+                        </td>
+                        <td>${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Active'}</td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:red;padding:20px">Error loading users</td></tr>';
+            }
+        }
+
+        function openClientModal() {
+            document.getElementById('clientForm').reset();
+            document.getElementById('clientPassword').value = 'password123';
+            document.getElementById('clientModal').classList.add('active');
+        }
+
+        function closeClientModal() {
+            document.getElementById('clientModal').classList.remove('active');
+        }
+
+        async function handleCreateClient(e) {
+            e.preventDefault();
+            const fname = document.getElementById('clientFirstName')?.value.trim();
+            const lname = document.getElementById('clientLastName')?.value.trim();
+            const email = document.getElementById('clientEmail')?.value.trim();
+            const phone = document.getElementById('clientPhone')?.value.trim();
+            const boutiqueId = parseInt(document.getElementById('clientBoutique')?.value || '1');
+            const password = document.getElementById('clientPassword')?.value;
+            const btn = document.getElementById('btnSubmitClient');
+
+            if (!fname || !email || !phone || !password) {
+                showToast('Please fill in all required fields.', 'fa-circle-exclamation');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters.', 'fa-circle-exclamation');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating...';
+
+            const payload = {
+                firstName: fname,
+                lastName: lname || '',
+                fullName: lname ? `${fname} ${lname}` : fname,
+                email: email,
+                phone: phone,
+                password: password,
+                nearestBoutiqueId: boutiqueId,
+                role: 'customer'
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Admin-Id': adminId
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    showToast('New client created successfully in database!', 'fa-circle-check');
+                    closeClientModal();
+                    loadUsers();
+                } else {
+                    showToast(data.message || 'Failed to create client.', 'fa-circle-exclamation');
+                }
+            } catch (err) {
+                showToast('Server connection error. Please verify backend.', 'fa-circle-xmark');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Create Client Account';
+            }
+        }
+
+        // ==========================================
+        // 9. SALES & LOG
+        // ==========================================
+        async function loadSales() {
+            try {
+                const resStats = await fetch(`${API_BASE}/admin/stats`, { headers: { 'X-Admin-Id': adminId } });
+                const stats = await resStats.json();
+                const totalSales = Number(stats.totalSales || 0);
+                const deliveredCount = stats.deliveredOrders || 0;
+                const aov = deliveredCount > 0 ? Math.round(totalSales / deliveredCount) : totalSales;
+
+                document.getElementById('salesGross').textContent = '₹' + totalSales.toLocaleString('en-IN');
+                document.getElementById('salesPaidCount').textContent = stats.totalOrders || 0;
+                document.getElementById('salesAov').textContent = '₹' + aov.toLocaleString('en-IN');
+
+                const resOrders = await fetch(`${API_BASE}/admin/orders`, { headers: { 'X-Admin-Id': adminId } });
+                const orders = await resOrders.json();
+                const tbody = document.getElementById('salesTableBody');
+
+                tbody.innerHTML = orders.map(o => `
+                    <tr>
+                        <td><strong>#${o.orderId}</strong></td>
+                        <td>${o.customerName || 'Customer'}</td>
+                        <td>${o.paymentMethod || 'COD'}</td>
+                        <td>${renderAdminPayStatusPill(o.paymentStatus)}</td>
+                        <td><strong style="color:var(--brand-4)">₹${Number(o.totalAmount).toLocaleString('en-IN')}</strong></td>
+                        <td>${o.createdAt ? new Date(o.createdAt).toLocaleString() : 'Recent'}</td>
+                    </tr>
+                `).join('');
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 10. PAYMENT STATUS & COD COLLECTION
+        // ==========================================
+        function renderAdminPayStatusPill(status) {
+            const s = (status || 'PENDING').toUpperCase();
+            if (s === 'PAID_DEMO') return '<span class="status-pill" style="background:#e7f5ff;color:#1864ab">✓ PAID_DEMO</span>';
+            if (s === 'PAID') return '<span class="status-pill" style="background:#d3f9d8;color:#1b7a34">✓ PAID</span>';
+            if (s === 'REFUNDED') return '<span class="status-pill" style="background:#f1f3f5;color:#495057">REFUNDED</span>';
+            return '<span class="status-pill" style="background:#fff3cd;color:#856404">● PENDING</span>';
+        }
+
+        async function collectCodPayment(orderId) {
+            if (!confirm(`Confirm cash has been collected for COD Order #${orderId}?`)) return;
+            try {
+                const res = await fetch(`${API_BASE}/payment/cod/confirm-collection/${encodeURIComponent(orderId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Id': adminId }
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`COD cash collected! Order #${orderId} marked PAID.`, 'fa-circle-check');
+                    loadOrders();
+                    loadOverview();
+                } else {
+                    showToast(data.message || 'Could not confirm COD collection.', 'fa-circle-exclamation');
+                }
+            } catch (e) {
+                showToast('Server error confirming COD collection.', 'fa-circle-xmark');
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (currentAdmin) {
+                document.getElementById('adminInfoDisplay').innerHTML = `Admin: <strong>${currentAdmin.email}</strong>`;
+            }
+            loadOverview();
+        });
+    </script>
+</body>
+</html>

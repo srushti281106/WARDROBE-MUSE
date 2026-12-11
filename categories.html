@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections & Categories | Wardrobe Muse</title>
+    <meta name="description" content="Explore boutique fashion collections — dresses, tops, ethnic wear, denim, skirts, and accessories with ~20-minute local delivery.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .category-grid-full {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        @media(max-width:992px){ .category-grid-full{ grid-template-columns: repeat(2, 1fr); } }
+        @media(max-width:576px){ .category-grid-full{ grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Curated Boutique Categories &nbsp; ✦ &nbsp; 20-Minute Local Delivery Available &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html" class="active">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="breadcrumb" style="justify-content:center">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Categories</span>
+        </div>
+        <span class="tagline">Curated Wardrobe Departments</span>
+        <h1>Boutique <em>Collections</em></h1>
+        <p>Explore our 8 specialized fashion lines designed for every signature moment.</p>
+    </section>
+
+    <!-- 8 CORE CATEGORIES -->
+    <section style="background:var(--ivory)">
+        <div class="section-title">
+            <span class="section-tag">Boutique Categories</span>
+            <h2>Primary Collections</h2>
+            <p>Every piece is held in local boutique stock for instant express dispatch.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="category-grid-full">
+            <!-- 1. Dresses -->
+            <a href="products.html?cat=dresses" class="category-card reveal">
+                <img src="images/gown.jpg" alt="Boutique Dresses">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Boutique Dresses</h3>
+                    <p>Evening gowns, silk slips & formal cocktail dresses</p>
+                </div>
+            </a>
+
+            <!-- 2. Tops -->
+            <a href="products.html?cat=tops" class="category-card reveal">
+                <img src="images/tops.jpg" alt="Tops & Blouses">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Tops & Blouses</h3>
+                    <p>Velvet blazers, organza tops & tailored shirts</p>
+                </div>
+            </a>
+
+            <!-- 3. Ethnic Wear -->
+            <a href="products.html?cat=ethnic" class="category-card reveal">
+                <img src="images/anarkali.jpg" alt="Ethnic Wear">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Ethnic Wear</h3>
+                    <p>Handcrafted silk Anarkalis, lehengas & sarees</p>
+                </div>
+            </a>
+
+            <!-- 4. Denim & Jeans -->
+            <a href="products.html?cat=jeans" class="category-card reveal">
+                <img src="images/jeans.jpg" alt="Jeans & Denim">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Denim & Jeans</h3>
+                    <p>High-waist sculpted jeans & stretch denim</p>
+                </div>
+            </a>
+
+            <!-- 5. Skirts -->
+            <a href="products.html?cat=skirts" class="category-card reveal">
+                <img src="images/saree.jpg" alt="Skirts">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Skirts & Midis</h3>
+                    <p>Pleated chiffon midis, satin wraps & pencil cuts</p>
+                </div>
+            </a>
+
+            <!-- 6. Party Wear -->
+            <a href="products.html?cat=party" class="category-card reveal">
+                <img src="images/gown.jpg" alt="Party Wear">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Party Wear</h3>
+                    <p>Sequined dresses, backless gowns & cocktail glam</p>
+                </div>
+            </a>
+
+            <!-- 7. Accessories -->
+            <a href="products.html?cat=accessories" class="category-card reveal">
+                <img src="images/category-bags-01.jpg" alt="Accessories & Handbags">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Accessories & Bags</h3>
+                    <p>Artisanal leather bags, stiletto heels & jewelry</p>
+                </div>
+            </a>
+
+            <!-- 8. Casual Wear -->
+            <a href="products.html?cat=casual" class="category-card reveal">
+                <img src="images/coat.jpg" alt="Casual Wear">
+                <div class="category-card-overlay">
+                    <span class="badge badge-express" style="margin-bottom:6px">⚡ 20-Min Target</span>
+                    <h3>Casual Wear</h3>
+                    <p>Cashmere trench coats, loungewear & knitwear</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+</body>
+</html>

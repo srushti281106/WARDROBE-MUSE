@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice | Wardrobe Muse</title>
+    <meta name="description" content="Wardrobe Muse order invoice - printable tax invoice for your fashion order.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --wine: #7C2D3E;
+            --rich-black: #1A1A1A;
+            --ivory: #F5F1EC;
+            --white: #fff;
+            --text-mid: #555;
+            --text-light: #888;
+            --border: #E0D8CC
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--ivory);
+            color: var(--rich-black);
+            min-height: 100vh
+        }
+
+        #invoiceLoading {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-light);
+            font-size: 16px
+        }
+
+        #invoiceLoading i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+            animation: spin 1.4s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        #invoiceContent {
+            display: none;
+            max-width: 860px;
+            margin: 32px auto 60px;
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .12);
+            overflow: hidden
+        }
+
+        .inv-actions {
+            background: var(--rich-black);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .inv-actions a {
+            color: rgba(255, 255, 255, .75);
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .inv-actions a:hover {
+            color: var(--gold)
+        }
+
+        .btn-grp {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn-print {
+            background: var(--gold);
+            color: var(--rich-black);
+            font-weight: 700;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .btn-print:hover {
+            opacity: .88
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .22);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .inv-body {
+            padding: 48px
+        }
+
+        .inv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--gold)
+        }
+
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 4px
+        }
+
+        .brand h1 em {
+            color: var(--gold);
+            font-style: italic
+        }
+
+        .brand h1 span {
+            color: var(--wine)
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.65;
+            max-width: 230px
+        }
+
+        .inv-meta {
+            text-align: right
+        }
+
+        .inv-badge {
+            background: var(--wine);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px
+        }
+
+        .meta-tbl {
+            font-size: 12.5px;
+            border-collapse: collapse
+        }
+
+        .meta-tbl td {
+            padding: 3px 0
+        }
+
+        .meta-tbl .lbl {
+            color: var(--text-light);
+            text-align: right;
+            padding-right: 12px
+        }
+
+        .meta-tbl .val {
+            font-weight: 600
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 32px
+        }
+
+        .icard {
+            background: var(--ivory);
+            border-radius: 10px;
+            padding: 18px 20px;
+            border-left: 3px solid var(--gold)
+        }
+
+        .icard h4 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 10px
+        }
+
+        .icard p {
+            font-size: 13.5px;
+            line-height: 1.7
+        }
+
+        .icard p strong {
+            display: block;
+            font-size: 14.5px;
+            margin-bottom: 4px
+        }
+
+        .items-section h3 {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-weight: 600
+        }
+
+        .items-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 28px
+        }
+
+        .items-tbl thead th {
+            background: var(--rich-black);
+            color: rgba(255, 255, 255, .85);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+            letter-spacing: .4px
+        }
+
+        .items-tbl thead th:last-child,
+        .items-tbl thead th:nth-child(3),
+        .items-tbl thead th:nth-child(4) {
+            text-align: right
+        }
+
+        .items-tbl tbody tr:nth-child(even) {
+            background: #fafaf8
+        }
+
+        .items-tbl tbody td {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle
+        }
+
+        .items-tbl tbody td:last-child,
+        .items-tbl tbody td:nth-child(3),
+        .items-tbl tbody td:nth-child(4) {
+            text-align: right;
+            font-weight: 600
+        }
+
+        .iname {
+            font-weight: 600;
+            display: block
+        }
+
+        .isub {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px
+        }
+
+        .totals-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 32px
+        }
+
+        .totals-box {
+            background: var(--ivory);
+            border-radius: 10px;
+            padding: 20px 26px;
+            min-width: 280px
+        }
+
+        .trow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 13.5px
+        }
+
+        .trow .lbl {
+            color: var(--text-mid)
+        }
+
+        .trow .val {
+            font-weight: 600
+        }
+
+        .trow.disc {
+            color: #1a7a34
+        }
+
+        .trow.disc .val {
+            color: #1a7a34
+        }
+
+        .trow.grand {
+            border-top: 2px solid var(--gold);
+            margin-top: 10px;
+            padding-top: 12px;
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .trow.grand .lbl {
+            color: var(--rich-black)
+        }
+
+        .trow.grand .val {
+            color: var(--wine);
+            font-size: 18px
+        }
+
+        .inv-footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 26px;
+            color: var(--text-light);
+            font-size: 12.5px;
+            line-height: 1.9
+        }
+
+        .inv-footer strong {
+            color: var(--gold)
+        }
+
+        .inv-tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--wine);
+            margin-top: 10px
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .pill-paid {
+            background: #d4edda;
+            color: #155724
+        }
+
+        .pill-demo {
+            background: #e7f5ff;
+            color: #1864ab;
+            border: 1px solid #a5d8ff
+        }
+
+        .pill-cod {
+            background: #fff3cd;
+            color: #856404
+        }
+
+        .pill-status {
+            background: rgba(201, 169, 110, .18);
+            color: var(--wine)
+        }
+
+        .demo-inv-banner {
+            display: none;
+            background: #fff8e6;
+            border: 1px solid rgba(201, 169, 110, .75);
+            color: #7a5600;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            font-size: 12.5px;
+            font-weight: 600;
+            align-items: center;
+            gap: 8px
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .inv-actions {
+                display: none !important
+            }
+
+            #invoiceContent {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0
+            }
+
+            .inv-body {
+                padding: 28px
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--ivory);
+            color: var(--rich-black);
+            min-height: 100vh
+        }
+
+        #invoiceLoading {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-light);
+            font-size: 16px
+        }
+
+        #invoiceLoading i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+            animation: spin 1.4s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        #invoiceContent {
+            display: none;
+            max-width: 860px;
+            margin: 32px auto 60px;
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .12);
+            overflow: hidden
+        }
+
+        .inv-actions {
+            background: var(--rich-black);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .inv-actions a {
+            color: rgba(255, 255, 255, .75);
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .inv-actions a:hover {
+            color: var(--gold)
+        }
+
+        .btn-grp {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn-print {
+            background: var(--gold);
+            color: var(--rich-black);
+            font-weight: 700;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .btn-print:hover {
+            opacity: .88
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .22);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .inv-body {
+            padding: 48px
+        }
+
+        .inv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--gold)
+        }
+
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 4px
+        }
+
+        .brand h1 em {
+            color: var(--gold);
+            font-style: italic
+        }
+
+        .brand h1 span {
+            color: var(--wine)
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.65;
+            max-width: 230px
+        }
+
+        .inv-meta {
+            text-align: right
+        }
+
+        .inv-badge {
+            background: var(--wine);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px
+        }
+
+        .meta-tbl {
+            font-size: 12.5px;
+            border-collapse: collapse
+        }
+
+        .meta-tbl td {
+            padding: 3px 0
+        }
+
+        .meta-tbl .lbl {
+            color: var(--text-light);
+            text-align: right;
+            padding-right: 12px
+        }
+
+        .meta-tbl .val {
+            font-weight: 600
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 32px
+        }
+
+        .icard {
+            background: var(--ivory);
+            border-radius: 10px;
+            padding: 18px 20px;
+            border-left: 3px solid var(--gold)
+        }
+
+        .icard h4 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 10px
+        }
+
+        .icard p {
+            font-size: 13.5px;
+            line-height: 1.7
+        }
+
+        .icard p strong {
+            display: block;
+            font-size: 14.5px;
+            margin-bottom: 4px
+        }
+
+        .items-section h3 {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-weight: 600
+        }
+
+        .items-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 28px
+        }
+
+        .items-tbl thead th {
+            background: var(--rich-black);
+            color: rgba(255, 255, 255, .85);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+            letter-spacing: .4px
+        }
+
+        .items-tbl thead th:last-child,
+        .items-tbl thead th:nth-child(3),
+        .items-tbl thead th:nth-child(4) {
+            text-align: right
+        }
+
+        .items-tbl tbody tr:nth-child(even) {
+            background: #fafaf8
+        }
+
+        .items-tbl tbody td {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle
+        }
+
+        .items-tbl tbody td:last-child,
+        .items-tbl tbody td:nth-child(3),
+        .items-tbl tbody td:nth-child(4) {
+            text-align: right;
+            font-weight: 600
+        }
+
+        .iname {
+            font-weight: 600;
+            display: block
+        }
+
+        .isub {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px
+        }
+
+        .totals-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 32px
+        }
+
+        .totals-box {
+            background: var(--ivory);
+            border-radius: 10px;
+            padding: 20px 26px;
+            min-width: 280px
+        }
+
+        .trow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 13.5px
+        }
+
+        .trow .lbl {
+            color: var(--text-mid)
+        }
+
+        .trow .val {
+            font-weight: 600
+        }
+
+        .trow.disc {
+            color: #1a7a34
+        }
+
+        .trow.disc .val {
+            color: #1a7a34
+        }
+
+        .trow.grand {
+            border-top: 2px solid var(--gold);
+            margin-top: 10px;
+            padding-top: 12px;
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .trow.grand .lbl {
+            color: var(--rich-black)
+        }
+
+        .trow.grand .val {
+            color: var(--wine);
+            font-size: 18px
+        }
+
+        .inv-footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 26px;
+            color: var(--text-light);
+            font-size: 12.5px;
+            line-height: 1.9
+        }
+
+        .inv-footer strong {
+            color: var(--gold)
+        }
+
+        .inv-tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--wine);
+            margin-top: 10px
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .pill-paid {
+            background: #d4edda;
+            color: #155724
+        }
+
+        .pill-cod {
+            background: #fff3cd;
+            color: #856404
+        }
+
+        .pill-status {
+            background: rgba(201, 169, 110, .18);
+            color: var(--wine)
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .inv-actions {
+                display: none !important
+            }
+
+            #invoiceContent {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0
+            }
+
+            .inv-body {
+                padding: 28px
+            }
+        }
+
+        @media(max-width:640px) {
+            .inv-body {
+                padding: 24px
+            }
+
+            .inv-header {
+                flex-direction: column;
+                gap: 20px
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="invoiceLoading">
+        <i class="fa-solid fa-spinner"></i>
+        <p>Loading your invoice...</p>
+    </div>
+
+    <div id="invoiceContent">
+        <div class="inv-actions">
+            <a id="backLink" href="profile.html#orders"><i class="fa-solid fa-chevron-left"></i> Back to Orders</a>
+            <div class="btn-grp">
+                <button class="btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+                <button class="btn-print" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Save
+                    PDF</button>
+            </div>
+        </div>
+
+        <div class="inv-body">
+            <!-- Header -->
+            <div class="inv-header">
+                <div class="brand">
+                    <h1><em>Wardrobe <span>Muse</span></em></h1>
+                    <p>Smart Local Fashion Marketplace<br>
+                        12 Fashion Boulevard, Downtown Core<br>
+                        Mumbai, Maharashtra 400001<br>
+                        hello@wardrobemuse.com · +91 98200 55667</p>
+                </div>
+                <div class="inv-meta">
+                    <div class="inv-badge">Tax Invoice</div>
+                    <table class="meta-tbl">
+                        <tr>
+                            <td class="lbl">Invoice No.</td>
+                            <td class="val" id="invNumber">—</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Order ID</td>
+                            <td class="val" id="invOrderId">—</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Date</td>
+                            <td class="val" id="invDate">—</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Payment</td>
+                            <td class="val" id="invPayStatus">—</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Status</td>
+                            <td class="val" id="invOrderStatus">—</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="icard">
+                    <h4><i class="fa-solid fa-user" style="margin-right:5px;color:var(--gold)"></i>Bill To</h4>
+                    <p>
+                        <strong id="invCustName">—</strong>
+                        <span id="invCustEmail"></span><br>
+                        <span id="invCustPhone"></span>
+                    </p>
+                </div>
+                <div class="icard">
+                    <h4><i class="fa-solid fa-map-location-dot" style="margin-right:5px;color:var(--gold)"></i>Delivery
+                        Address</h4>
+                    <p id="invAddress">—</p>
+                </div>
+                <div class="icard">
+                    <h4><i class="fa-solid fa-store" style="margin-right:5px;color:var(--gold)"></i>Fulfilled By</h4>
+                    <p>
+                        <strong id="invStoreName">Wardrobe Muse</strong>
+                        <span style="font-size:12px;color:var(--text-light)">Local Boutique Partner · ⚡ Express
+                            Delivery</span>
+                    </p>
+                </div>
+                <div class="icard">
+                    <h4><i class="fa-solid fa-credit-card" style="margin-right:5px;color:var(--gold)"></i>Payment Method
+                    </h4>
+                    <p>
+                        <strong id="invPayMethod">—</strong>
+                        <span style="font-size:12px;color:var(--text-light)">Secured by Wardrobe Muse Checkout</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="items-section">
+                <h3>Order Items</h3>
+                <table class="items-tbl">
+                    <thead>
+                        <tr>
+                            <th style="width:42%">Item</th>
+                            <th>Size</th>
+                            <th>Unit Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invItemsBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;padding:24px;color:var(--text-light)">Loading
+                                items...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Demo Payment Banner (shown only for PAID_DEMO orders) -->
+            <div id="demoInvBanner" class="demo-inv-banner">
+                <i class="fa-solid fa-flask"></i>
+                <span>Demo Payment – No real money was transferred. This invoice reflects a simulated UPI checkout
+                    (Status: PAID_DEMO).</span>
+            </div>
+
+            <!-- Totals -->
+            <div class="totals-wrap">
+                <div class="totals-box">
+                    <div class="trow"><span class="lbl">Subtotal</span><span class="val" id="invSubtotal">₹0</span>
+                    </div>
+                    <div class="trow disc" id="discRow" style="display:none"><span class="lbl">Promo
+                            Discount</span><span class="val" id="invDiscount">−₹0</span></div>
+                    <div class="trow"><span class="lbl">Delivery Charges</span><span class="val"
+                            id="invDelivery">₹50</span></div>
+                    <div class="trow grand"><span class="lbl">Grand Total</span><span class="val"
+                            id="invTotal">₹0</span></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="inv-footer">
+                <p>This is a computer-generated invoice and does not require a physical signature.<br>
+                    For returns &amp; exchanges, contact us within <strong>7 days</strong> at
+                    <strong>hello@wardrobemuse.com</strong>
+                </p>
+                <p style="margin-top:8px">GSTIN: <strong>27AABCU9603R1ZM</strong> &nbsp;|&nbsp; PAN:
+                    <strong>AABCU9603R</strong> &nbsp;|&nbsp; CIN: <strong>U52100MH2024PTC123456</strong>
+                </p>
+                <div class="inv-tagline">Thank you for shopping with Wardrobe Muse ✦ Style delivered to your door</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080'
+            ? '/api'
+            : 'http://localhost:8080/api';
+
+        function fmt(n) {
+            return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function fmtDate(str) {
+            if (!str) return '—';
+            try { return new Date(str).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }); }
+            catch { return str; }
+        }
+
+        async function loadInvoice() {
+            const params = new URLSearchParams(window.location.search);
+            const invNum = params.get('invoice');
+            const ordId = params.get('order');
+            let apiUrl = null;
+
+            let storedUser = null;
+            try { storedUser = JSON.parse(localStorage.getItem('wmUser') || 'null'); } catch (e) { }
+            let storedAdmin = null;
+            try { storedAdmin = JSON.parse(localStorage.getItem('wmAdminUser') || 'null'); } catch (e) { }
+
+            const headers = {};
+            if (storedUser && (storedUser.userId || storedUser.id)) headers['X-User-Id'] = String(storedUser.userId || storedUser.id);
+            if (storedAdmin && (storedAdmin.userId || storedAdmin.id)) headers['X-Admin-Id'] = String(storedAdmin.userId || storedAdmin.id);
+
+            if (invNum) apiUrl = `${API_BASE}/invoices/${encodeURIComponent(invNum)}`;
+            else if (ordId) apiUrl = `${API_BASE}/invoices/order/${encodeURIComponent(ordId)}`;
+
+            if (apiUrl) {
+                try {
+                    const r = await fetch(apiUrl, { headers });
+                    if (r.ok) { populate(await r.json()); return; }
+                    const errData = await r.json().catch(() => ({}));
+                    if (r.status === 403) {
+                        document.getElementById('invoiceLoading').innerHTML = `
+                    <i class="fa-solid fa-lock" style="color:var(--wine);animation:none"></i>
+                    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;color:var(--rich-black)">Invoice Unavailable</h3>
+                    <p style="max-width:460px;margin:0 auto 18px;font-size:14px;color:var(--text-mid)">${errData.message || 'This invoice is not available for the current account or order status.'}</p>
+                    <a href="profile.html#orders" style="color:var(--wine);font-weight:700;text-decoration:none">← Return to My Orders</a>`;
+                        return;
+                    }
+                } catch (e) { }
+            }
+
+            document.getElementById('invoiceLoading').innerHTML = `
+        <i class="fa-solid fa-triangle-exclamation" style="color:#e74c3c;animation:none"></i>
+        <p style="margin-top:12px">Invoice not found or unavailable.<br><a href="profile.html" style="color:var(--gold)">← View your orders</a></p>`;
+        }
+
+        function populate(inv) {
+            document.title = `Invoice ${inv.invoiceNumber || ''} | Wardrobe Muse`;
+            set('invNumber', inv.invoiceNumber || '—');
+            set('invOrderId', inv.orderId || '—');
+            set('invDate', fmtDate(inv.invoiceDate || inv.createdAt));
+            set('invCustName', inv.customerName || '—');
+            set('invCustEmail', inv.customerEmail || '');
+            set('invCustPhone', inv.customerPhone || '');
+            set('invAddress', inv.deliveryAddress || '—');
+            set('invStoreName', inv.storeName || 'Wardrobe Muse');
+            set('invPayMethod', inv.paymentMethod || '—');
+            setStatus(inv.paymentStatus, inv.orderStatus, inv.paymentMethod);
+            setTotals(inv.subtotal, inv.discount, inv.deliveryCharges, inv.totalAmount);
+            renderItems(inv.items || inv.orderItems || []);
+            show();
+        }
+
+        function set(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+        function setHTML(id, val) { const el = document.getElementById(id); if (el) el.innerHTML = val; }
+
+        function setStatus(payStatus, orderStatus, payMethod) {
+            const ps = (payStatus || 'PENDING').toUpperCase();
+            const pm = (payMethod || 'COD').toUpperCase();
+            const demoBanner = document.getElementById('demoInvBanner');
+            if (demoBanner) demoBanner.style.display = (ps === 'PAID_DEMO') ? 'flex' : 'none';
+
+            if (ps === 'PAID_DEMO') {
+                setHTML('invPayStatus', '<span class="pill pill-demo"><i class="fa-solid fa-flask"></i> PAID_DEMO · Demo Payment</span>');
+            } else if (ps === 'PAID') {
+                setHTML('invPayStatus', '<span class="pill pill-paid"><i class="fa-solid fa-circle-check"></i> PAID</span>');
+            } else if (pm.includes('COD')) {
+                setHTML('invPayStatus', '<span class="pill pill-cod"><i class="fa-solid fa-clock"></i> Payment Due — Cash on Delivery (PENDING)</span>');
+            } else {
+                setHTML('invPayStatus', `<span class="pill pill-cod">${ps}</span>`);
+            }
+            setHTML('invOrderStatus', `<span class="pill pill-status">${orderStatus || 'Order Confirmed'}</span>`);
+        }
+
+        function setTotals(sub, disc, del, tot) {
+            set('invSubtotal', fmt(sub));
+            set('invTotal', fmt(tot));
+            if (parseFloat(disc || 0) > 0) {
+                document.getElementById('discRow').style.display = 'flex';
+                set('invDiscount', '−' + fmt(disc));
+            }
+            set('invDelivery', parseFloat(del || 0) > 0 ? fmt(del) : 'FREE ✓');
+        }
+
+        function renderItems(items) {
+            const tb = document.getElementById('invItemsBody');
+            if (!items || !items.length) {
+                tb.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-light)">No item details available.</td></tr>';
+                return;
+            }
+            tb.innerHTML = items.map(it => {
+                const name = it.name || it.productName || 'Fashion Item';
+                const size = it.size || '—';
+                const price = parseFloat(it.price || it.unitPrice || 0);
+                const qty = parseInt(it.qty || it.quantity || 1);
+                const total = parseFloat(it.itemTotal || it.total || (price * qty));
+                return `<tr>
+            <td><span class="iname">${name}</span><span class="isub">${it.color ? 'Color: ' + it.color + ' · ' : ''}Boutique Collection</span></td>
+            <td>${size}</td>
+            <td>${fmt(price)}</td>
+            <td>${qty}</td>
+            <td>${fmt(total)}</td>
+        </tr>`;
+            }).join('');
+        }
+
+        function show() {
+            document.getElementById('invoiceLoading').style.display = 'none';
+            document.getElementById('invoiceContent').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadInvoice);
+    </script>
+</body>
+
+</html>

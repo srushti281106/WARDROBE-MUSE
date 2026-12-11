@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Order Tracking | Wardrobe Muse</title>
+    <meta name="description" content="Track your Wardrobe Muse hyperlocal order status in real time with live ~20-minute delivery updates.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Live GPS & Hyperlocal Boutique Order Tracking Active &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="breadcrumb" style="justify-content:center">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Track Order</span>
+        </div>
+        <span class="tagline">Real-Time Boutique Dispatch</span>
+        <h1>Live Order <em>Tracking</em></h1>
+        <p>Monitor your express ~20-minute local delivery directly from your fulfilling boutique.</p>
+    </section>
+
+    <!-- MAIN TRACKING SECTION -->
+    <section style="background:var(--ivory)">
+        
+        <!-- Search Order Bar -->
+        <div style="max-width:620px;margin:0 auto 40px;background:var(--white);padding:24px;border-radius:var(--radius-md);border:1px solid var(--border-gold);box-shadow:var(--shadow-sm)" class="reveal">
+            <label style="font-weight:600;font-size:14px;color:var(--rich-black);margin-bottom:8px">Track by Order ID</label>
+            <div style="display:flex;gap:10px">
+                <input type="text" id="trackSearchInput" placeholder="e.g. WM-2026-1084" style="margin-bottom:0;flex:1">
+                <button onclick="handleTrackingSearch()" class="btn btn-primary" style="padding:10px 22px;font-size:13px;white-space:nowrap">
+                    <i class="fa-solid fa-truck-fast"></i> Track
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Tracking Result Container -->
+        <div id="orderTrackingResult" style="max-width:780px;margin:0 auto">
+            <div style="text-align:center;padding:40px;background:var(--white);border-radius:var(--radius-md);border:1px dashed var(--border-gold)">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size:32px;color:var(--wine);margin-bottom:12px"></i>
+                <p style="color:var(--text-mid);font-size:14px">Fetching live order status from MySQL...</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port === '8080' ? '/api' : 'http://localhost:8080/api';
+        let liveTrackingTimer = null;
+        let isFetchingOrder = false;
+
+        function handleTrackingSearch() {
+            const query = document.getElementById('trackSearchInput')?.value.trim();
+            if (!query) {
+                showToast('Please enter your Order ID', 'fa-circle-exclamation');
+                return;
+            }
+            const newUrl = `${window.location.pathname}?orderId=${encodeURIComponent(query)}`;
+            window.history.pushState({ path: newUrl }, '', newUrl);
+            fetchLiveOrder(true);
+        }
+
+        async function refreshLiveStatus(btn) {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking MySQL...';
+            }
+            await fetchLiveOrder(true);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Refresh Status';
+            }
+            showToast('Order status refreshed from MySQL', 'fa-circle-check');
+        }
+
+        async function fetchLiveOrder(showManualFeedback = false) {
+            if (isFetchingOrder) return;
+            isFetchingOrder = true;
+
+            const resultBox = document.getElementById('orderTrackingResult');
+            if (!resultBox) {
+                isFetchingOrder = false;
+                return;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderIdParam = urlParams.get('orderId') || urlParams.get('id');
+
+            const user = JSON.parse(localStorage.getItem('wmUser') || 'null');
+            const userId = user?.id || null;
+
+            let order = null;
+            let errorMessage = null;
+            let isAccessDenied = false;
+
+            if (orderIdParam) {
+                const searchInput = document.getElementById('trackSearchInput');
+                if (searchInput && !searchInput.value) {
+                    searchInput.value = orderIdParam;
+                }
+
+                try {
+                    const fetchUrl = `${API_BASE}/orders/${encodeURIComponent(orderIdParam)}${userId ? `?userId=${userId}` : ''}`;
+                    const res = await fetch(fetchUrl);
+                    if (res.status === 403) {
+                        isAccessDenied = true;
+                        errorMessage = `Access Denied: You are not authorized to view Order #${orderIdParam}. Please log in with the account used to place this order.`;
+                    } else if (res.status === 404) {
+                        errorMessage = `Order #${orderIdParam} was not found in our database. Please check your order reference and try again.`;
+                    } else if (res.ok) {
+                        order = await res.json();
+                    } else {
+                        errorMessage = `Unable to retrieve Order #${orderIdParam} (Error ${res.status}).`;
+                    }
+                } catch (e) {
+                    // Network failure: check if matching order exists in localStorage
+                    const localOrders = getOrders();
+                    const matched = localOrders.find(o => (o.orderId || '').toLowerCase() === orderIdParam.toLowerCase());
+                    if (matched) {
+                        order = matched;
+                    } else {
+                        errorMessage = `Cannot connect to live server to verify Order #${orderIdParam}. Please check your connection.`;
+                    }
+                }
+            } else if (userId) {
+                // No specific order ID provided: retrieve logged-in customer's latest order from MySQL
+                try {
+                    const res = await fetch(`${API_BASE}/orders?userId=${userId}`);
+                    if (res.ok) {
+                        const userOrders = await res.json();
+                        if (Array.isArray(userOrders) && userOrders.length > 0) {
+                            order = userOrders[0];
+                            if (document.getElementById('trackSearchInput')) {
+                                document.getElementById('trackSearchInput').value = order.orderId;
+                            }
+                        } else {
+                            errorMessage = 'No orders have been placed on this account yet.';
+                        }
+                    }
+                } catch (e) {
+                    const localOrders = getOrders();
+                    if (localOrders.length > 0) order = localOrders[0];
+                }
+            }
+
+            isFetchingOrder = false;
+
+            // Handle errors or access denied
+            if (isAccessDenied) {
+                if (liveTrackingTimer) clearInterval(liveTrackingTimer);
+                resultBox.innerHTML = `
+                    <div style="text-align:center;padding:50px 24px;background:var(--white);border-radius:var(--radius-md);border:1.5px solid #ffa8a8;box-shadow:var(--shadow-sm)">
+                        <div style="width:64px;height:64px;background:#ffe3e3;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#c92a2a;font-size:26px">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 style="font-size:22px;margin-bottom:8px;color:#c92a2a">Order Access Restricted</h3>
+                        <p style="color:var(--text-mid);font-size:14px;max-width:480px;margin:0 auto 22px;line-height:1.6">
+                            ${errorMessage}
+                        </p>
+                        <div style="display:flex;justify-content:center;gap:12px">
+                            <a href="login.html" class="btn btn-primary" style="padding:10px 22px;font-size:13px">Log In as Order Owner</a>
+                            <a href="index.html" class="btn btn-outline" style="padding:10px 22px;font-size:13px">Return to Home</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!order) {
+                if (liveTrackingTimer) clearInterval(liveTrackingTimer);
+                resultBox.innerHTML = `
+                    <div style="text-align:center;padding:50px 24px;background:var(--white);border-radius:var(--radius-md);border:1px dashed var(--border-gold);box-shadow:var(--shadow-sm)">
+                        <div style="width:64px;height:64px;background:var(--soft-ivory);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--wine);font-size:26px">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 style="font-size:22px;margin-bottom:8px;color:var(--rich-black)">${orderIdParam ? 'Order Not Found' : 'No Active Orders'}</h3>
+                        <p style="color:var(--text-light);font-size:14px;max-width:460px;margin:0 auto 22px;line-height:1.6">
+                            ${errorMessage || 'Please enter a valid Order ID in the field above or browse our local boutique collections.'}
+                        </p>
+                        <div style="display:flex;justify-content:center;gap:12px">
+                            <a href="products.html" class="btn btn-primary" style="padding:10px 22px;font-size:13px">Explore Collections</a>
+                            ${!user ? '<a href="login.html" class="btn btn-outline" style="padding:10px 22px;font-size:13px">Log In</a>' : ''}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Map MySQL status to 4-stage delivery timeline
+            let currentStep = 1;
+            const statusUpper = (order.status || '').toUpperCase();
+
+            if (statusUpper.includes('DELIVERED')) currentStep = 4;
+            else if (statusUpper.includes('OUT_FOR_DELIVERY') || statusUpper.includes('OUT FOR DELIVERY')) currentStep = 3;
+            else if (statusUpper.includes('SHIPPED')) currentStep = 2;
+            else currentStep = 1;
+
+            const isCancelled = statusUpper.includes('CANCEL');
+
+            // Manage periodic polling: active orders auto-refresh every 10 seconds
+            if (isCancelled || currentStep === 4) {
+                if (liveTrackingTimer) {
+                    clearInterval(liveTrackingTimer);
+                    liveTrackingTimer = null;
+                }
+            } else if (!liveTrackingTimer) {
+                liveTrackingTimer = setInterval(() => fetchLiveOrder(false), 10000);
+            }
+
+            const itemsHtml = (order.items || []).map(i => {
+                const img = (i.name && i.name.toLowerCase().includes('mini party')) ? 'images/new2-01.jpg' : (i.image || 'images/gown.jpg');
+                return `
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,0.04)">
+                        <img src="${img}" style="width:52px;height:68px;object-fit:cover;border-radius:4px;border:1px solid var(--border-gold)" onerror="this.src='images/gown.jpg'">
+                        <div style="flex:1">
+                            <strong style="font-size:14px;color:var(--rich-black);display:block">${i.name}</strong>
+                            <span style="font-size:12px;color:var(--text-light)">Size: <strong>${i.size || 'M'}</strong> · Color: ${i.color || 'Classic'} · Qty: <strong>${i.qty || 1}</strong></span>
+                        </div>
+                        <strong style="font-size:14px;color:var(--rich-black)">₹${Number(i.itemTotal || i.price).toLocaleString('en-IN')}</strong>
+                    </div>
+                `;
+            }).join('');
+
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            resultBox.innerHTML = `
+                <div style="background:var(--white);border-radius:var(--radius-md);padding:32px;box-shadow:var(--shadow-sm);border:1.5px solid var(--border-gold);margin-bottom:30px">
+                    
+                    <!-- Header Bar -->
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border-subtle)">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                                <span class="badge badge-express">⚡ ${order.deliveryType || 'Express ~20 Mins'}</span>
+                                <span style="font-size:11.5px;color:${isCancelled ? '#c92a2a' : '#2b8a3e'};display:inline-flex;align-items:center;gap:5px;font-weight:600">
+                                    <span style="width:7px;height:7px;border-radius:50%;background:${isCancelled ? '#c92a2a' : '#2b8a3e'}"></span>
+                                    ${isCancelled ? 'Order Cancelled' : (currentStep === 4 ? 'Delivered' : 'Live Tracking Active')}
+                                </span>
+                            </div>
+                            <h2 style="font-size:26px;color:var(--rich-black);margin:0 0 6px">Order #${order.orderId}</h2>
+                            <p style="color:var(--text-light);font-size:13px;margin:0">
+                                Placed on ${order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'Today'} · Verified in MySQL · <span style="color:var(--text-mid)">Last synced: ${nowTime}</span>
+                            </p>
+                        </div>
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                            <div>
+                                <span style="font-size:12px;color:var(--text-light);display:inline-block;margin-right:6px">Payment:</span>
+                                <span class="badge" style="background:#d3f9d8;color:#2b8a3e;font-size:12.5px;padding:4px 10px">
+                                    <i class="fa-solid fa-circle-check"></i> ${order.paymentStatus || 'PAID'}
+                                </span>
+                            </div>
+                            <button id="refreshTrackingBtn" onclick="refreshLiveStatus(this)" class="btn btn-outline" style="padding:6px 14px;font-size:12px;border-color:var(--border-gold);color:var(--wine)">
+                                <i class="fa-solid fa-arrows-rotate"></i> Refresh Status
+                            </button>
+                        </div>
+                    </div>
+
+                    ${isCancelled ? `
+                        <div style="background:#ffe3e3;border:1.5px solid #ffa8a8;border-radius:var(--radius-sm);padding:20px;margin-bottom:24px;color:#c92a2a;text-align:center">
+                            <i class="fa-solid fa-ban" style="font-size:28px;margin-bottom:8px"></i>
+                            <h4 style="margin:4px 0;font-size:17px">This Order Has Been Cancelled</h4>
+                            <p style="font-size:13px;margin:0;color:#862e2e">If you did not request this cancellation or have payment questions, please contact support at hello@wardrobemuse.com.</p>
+                        </div>
+                    ` : `
+                        <!-- 4-STAGE LIVE PROGRESS TIMELINE FROM MYSQL -->
+                        <div style="margin:24px 0 32px">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                                <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--wine)">
+                                    Live Order Fulfillment Status: <strong>${order.status || 'Order Confirmed'}</strong>
+                                </div>
+                                <span style="font-size:11.5px;color:var(--text-light)">Step ${currentStep} of 4</span>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;position:relative">
+                                
+                                <!-- Step 1: Confirmed -->
+                                <div style="text-align:center;padding:16px 10px;border-radius:var(--radius-sm);border:1.5px solid ${currentStep >= 1 ? 'var(--wine)' : 'var(--border-subtle)'};background:${currentStep >= 1 ? 'var(--soft-ivory)' : '#fff'};transition:var(--transition)">
+                                    <div style="width:36px;height:36px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:${currentStep >= 1 ? 'var(--wine)' : '#e9ecef'};color:${currentStep >= 1 ? '#fff' : '#868e96'};font-weight:700">
+                                        ${currentStep > 1 ? '✓' : '1'}
+                                    </div>
+                                    <strong style="font-size:13px;display:block;color:var(--rich-black)">Order Confirmed</strong>
+                                    <span style="font-size:11px;color:var(--text-light)">Store Accepted</span>
+                                </div>
+
+                                <!-- Step 2: Shipped -->
+                                <div style="text-align:center;padding:16px 10px;border-radius:var(--radius-sm);border:1.5px solid ${currentStep >= 2 ? 'var(--wine)' : 'var(--border-subtle)'};background:${currentStep >= 2 ? 'var(--soft-ivory)' : '#fff'};transition:var(--transition)">
+                                    <div style="width:36px;height:36px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:${currentStep >= 2 ? 'var(--wine)' : '#e9ecef'};color:${currentStep >= 2 ? '#fff' : '#868e96'};font-weight:700">
+                                        ${currentStep > 2 ? '✓' : '2'}
+                                    </div>
+                                    <strong style="font-size:13px;display:block;color:var(--rich-black)">Shipped</strong>
+                                    <span style="font-size:11px;color:var(--text-light)">Dispatched from Store</span>
+                                </div>
+
+                                <!-- Step 3: Out for Delivery -->
+                                <div style="text-align:center;padding:16px 10px;border-radius:var(--radius-sm);border:1.5px solid ${currentStep >= 3 ? 'var(--wine)' : 'var(--border-subtle)'};background:${currentStep >= 3 ? 'var(--soft-ivory)' : '#fff'};transition:var(--transition)">
+                                    <div style="width:36px;height:36px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:${currentStep >= 3 ? 'var(--wine)' : '#e9ecef'};color:${currentStep >= 3 ? '#fff' : '#868e96'};font-weight:700">
+                                        ${currentStep > 3 ? '✓' : '3'}
+                                    </div>
+                                    <strong style="font-size:13px;display:block;color:var(--rich-black)">Out for Delivery</strong>
+                                    <span style="font-size:11px;color:var(--text-light)">Rider en route</span>
+                                </div>
+
+                                <!-- Step 4: Delivered -->
+                                <div style="text-align:center;padding:16px 10px;border-radius:var(--radius-sm);border:1.5px solid ${currentStep >= 4 ? '#2b8a3e' : 'var(--border-subtle)'};background:${currentStep >= 4 ? '#ebfbee' : '#fff'};transition:var(--transition)">
+                                    <div style="width:36px;height:36px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:${currentStep >= 4 ? '#2b8a3e' : '#e9ecef'};color:${currentStep >= 4 ? '#fff' : '#868e96'};font-weight:700">
+                                        ${currentStep >= 4 ? '✓' : '4'}
+                                    </div>
+                                    <strong style="font-size:13px;display:block;color:${currentStep >= 4 ? '#2b8a3e' : 'var(--rich-black)'}">Delivered</strong>
+                                    <span style="font-size:11px;color:var(--text-light)">Handed over</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    `}
+
+                    <!-- Delivery Logistics Info -->
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+                        <div style="background:var(--soft-ivory);padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border-gold)">
+                            <span style="font-size:11px;text-transform:uppercase;color:var(--wine);font-weight:700;display:block;margin-bottom:4px">
+                                <i class="fa-solid fa-store"></i> Fulfilling Boutique
+                            </span>
+                            <strong style="font-size:14px;color:var(--rich-black);display:block">${order.store?.name || 'Velvet Silk Boutique — Downtown'}</strong>
+                            <span style="font-size:12px;color:var(--text-mid)">${order.store?.address || '12 Fashion Blvd, Downtown'}</span>
+                        </div>
+                        <div style="background:var(--soft-ivory);padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border-gold)">
+                            <span style="font-size:11px;text-transform:uppercase;color:var(--express-green);font-weight:700;display:block;margin-bottom:4px">
+                                <i class="fa-solid fa-motorcycle"></i> Assigned Delivery Executive
+                            </span>
+                            <strong style="font-size:14px;color:var(--rich-black);display:block">${order.partner?.name || 'Alex Reynolds'} (${order.partner?.vehicle || 'EV Scooter'})</strong>
+                            <span style="font-size:12px;color:var(--text-mid)">Phone: ${order.partner?.phone || '+91 98765 43210'} · Rating: 4.9 ★</span>
+                        </div>
+                    </div>
+
+                    <!-- Items in Order -->
+                    <div style="border-top:1px solid var(--border-subtle);padding-top:18px">
+                        <h4 style="font-size:15px;margin-bottom:14px;color:var(--rich-black)">Purchased Items (${(order.items || []).length})</h4>
+                        ${itemsHtml}
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed var(--border-subtle)">
+                            <div>
+                                <span style="font-weight:600;font-size:14px;display:block">Total Amount:</span>
+                                <span style="font-size:11.5px;color:var(--text-light)">Inclusive of all taxes & express dispatch</span>
+                            </div>
+                            <strong style="font-size:22px;color:var(--wine)">₹${Number(order.totalAmount).toLocaleString('en-IN')}</strong>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => fetchLiveOrder(false));
+    </script>
+</body>
+</html>

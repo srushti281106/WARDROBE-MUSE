@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Size Guide & Smart Fit Calculator | Wardrobe Muse</title>
+    <meta name="description" content="Find your perfect boutique fit with our interactive Smart Size Recommendation Calculator and international clothing size charts.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .size-calc-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            border: 1.5px solid var(--border-gold);
+            margin-bottom: 50px;
+        }
+        .size-table-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 40px;
+        }
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 13.5px;
+        }
+        .size-table th {
+            background: linear-gradient(135deg, var(--rich-black), var(--wine));
+            color: var(--white);
+            padding: 13px 16px;
+            text-align: center;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .size-table td {
+            padding: 12px 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-mid);
+        }
+        .size-table tr:nth-child(even) { background: var(--soft-ivory); }
+        .size-table tr:hover { background: rgba(201, 169, 110, 0.1); }
+        .measure-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .measure-tip-box {
+            background: var(--soft-ivory);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border-left: 4px solid var(--gold);
+        }
+        @media(max-width:768px){ .measure-guide-grid{ grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-logo"><em>Wardrobe <span>Muse</span></em></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span>✦ &nbsp; Smart Size Fit Guarantee — Free 30-Day Doorstep Size Exchanges &nbsp; ✦</span>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><em>Wardrobe <span>Muse</span></em></a>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop All</a></li>
+                    <li><a href="categories.html">Collections</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On</a></li>
+                    <li><a href="ai-recommendation.html">Smart Stylist</a></li>
+                    <li><a href="size-guide.html" class="active">Size Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search styles…" id="headerSearch">
+                </div>
+                <a href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count" style="display:none">0</span></a>
+                <a href="cart.html" title="Shopping Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" style="display:none">0</span></a>
+                <a href="profile.html" title="Profile"><i class="fa-regular fa-user"></i></a>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="breadcrumb" style="justify-content:center">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px"></i>
+            <span>Size Guide</span>
+        </div>
+        <span class="tagline">Smart Size Recommendation</span>
+        <h1>Flawless <em>Fit Guide</em></h1>
+        <p>Calculate your exact size with our smart algorithm or refer to international conversion charts.</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section style="background:var(--ivory)">
+
+        <!-- INTERACTIVE SMART SIZE CALCULATOR -->
+        <div class="size-calc-card reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+                <div>
+                    <span class="badge badge-smart" style="margin-bottom:6px">Smart Fitting Engine</span>
+                    <h2 style="font-size:26px;color:var(--rich-black)">Interactive Size Calculator</h2>
+                    <p style="color:var(--text-light);font-size:13.5px">Enter your measurements to determine your tailored Wardrobe Muse size.</p>
+                </div>
+                <div style="display:flex;gap:14px">
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600">
+                        <input type="radio" name="sgUnit" value="cm" checked onchange="toggleSgUnit(this.value)" style="width:auto;margin:0">
+                        <span>Centimeters (cm)</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600">
+                        <input type="radio" name="sgUnit" value="in" onchange="toggleSgUnit(this.value)" style="width:auto;margin:0">
+                        <span>Inches (in)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin-bottom:18px">
+                <div>
+                    <label>Bust <span class="sg-unit-label">(cm)</span></label>
+                    <input type="number" id="sgBust" placeholder="e.g. 90" value="90">
+                </div>
+                <div>
+                    <label>Waist <span class="sg-unit-label">(cm)</span></label>
+                    <input type="number" id="sgWaist" placeholder="e.g. 70" value="70">
+                </div>
+                <div>
+                    <label>Hips <span class="sg-unit-label">(cm)</span></label>
+                    <input type="number" id="sgHips" placeholder="e.g. 96" value="96">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="computeSgSize()" style="width:100%;padding:14px">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Calculate Recommended Size
+            </button>
+
+            <!-- Result Output -->
+            <div id="sgResultBox" style="display:none;margin-top:20px;padding:22px;border-radius:var(--radius-md);background:var(--soft-ivory);border:1.5px solid var(--border-gold);animation:fadeUp 0.4s ease">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <span style="font-size:13px;color:var(--text-mid);font-weight:600">Your Recommended Size:</span>
+                    <span class="badge badge-express" id="sgConfidence">98% Accuracy</span>
+                </div>
+                <div style="font-size:36px;font-family:var(--font-heading);font-weight:700;color:var(--wine)" id="sgSizeValue">
+                    Size M (Medium)
+                </div>
+                <p style="font-size:13.5px;color:var(--text-mid);margin:8px 0 16px" id="sgAdvice">
+                    Balanced proportional fit with graceful ease around the waist.
+                </p>
+                <a href="products.html?size=M" id="sgShopLink" class="btn btn-gold" style="padding:10px 22px;font-size:12.5px">
+                    Shop Collection in Size M →
+                </a>
+            </div>
+        </div>
+
+        <!-- HOW TO MEASURE GUIDE -->
+        <div style="margin-bottom:50px">
+            <div class="section-title" style="margin-bottom:30px">
+                <span class="section-tag">Fit Precision</span>
+                <h2>How to Measure Your Body</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="measure-guide-grid">
+                <div class="measure-tip-box reveal">
+                    <h4 style="font-size:18px;margin-bottom:8px;color:var(--rich-black)"><i class="fa-solid fa-ruler" style="color:var(--wine);margin-right:8px"></i> 1. Bust</h4>
+                    <p style="color:var(--text-mid);font-size:13.5px">Measure around the fullest part of your bust, keeping the measuring tape comfortably parallel to the floor.</p>
+                </div>
+                <div class="measure-tip-box reveal">
+                    <h4 style="font-size:18px;margin-bottom:8px;color:var(--rich-black)"><i class="fa-solid fa-ruler" style="color:var(--wine);margin-right:8px"></i> 2. Natural Waist</h4>
+                    <p style="color:var(--text-mid);font-size:13.5px">Measure around your natural waistline — the narrowest part of your torso, usually located right above the belly button.</p>
+                </div>
+                <div class="measure-tip-box reveal">
+                    <h4 style="font-size:18px;margin-bottom:8px;color:var(--rich-black)"><i class="fa-solid fa-ruler" style="color:var(--wine);margin-right:8px"></i> 3. Hips</h4>
+                    <p style="color:var(--text-mid);font-size:13.5px">Measure around the fullest part of your hips and seat, approximately 20 cm (8 in) below your natural waistline.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERNATIONAL CLOTHING SIZE CHART -->
+        <div class="size-table-card reveal">
+            <h3 style="font-size:22px;margin-bottom:6px">Women's Clothing Size Chart</h3>
+            <p style="color:var(--text-light);font-size:13.5px">Standard international sizes for dresses, ethnic gowns, blazers, and skirts.</p>
+            <div style="overflow-x:auto">
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>INT</th>
+                            <th>US / CA</th>
+                            <th>UK / AU</th>
+                            <th>EU</th>
+                            <th>Bust (cm)</th>
+                            <th>Waist (cm)</th>
+                            <th>Hips (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>XS</strong></td><td>XS</td><td>2 – 4</td><td>6 – 8</td><td>34</td><td>82 – 84</td><td>62 – 64</td><td>88 – 90</td></tr>
+                        <tr><td><strong>S</strong></td><td>S</td><td>4 – 6</td><td>8 – 10</td><td>36</td><td>86 – 88</td><td>66 – 68</td><td>92 – 94</td></tr>
+                        <tr><td><strong>M</strong></td><td>M</td><td>8 – 10</td><td>12 – 14</td><td>38</td><td>90 – 94</td><td>70 – 74</td><td>96 – 100</td></tr>
+                        <tr><td><strong>L</strong></td><td>L</td><td>12 – 14</td><td>16 – 18</td><td>40</td><td>96 – 102</td><td>76 – 82</td><td>102 – 108</td></tr>
+                        <tr><td><strong>XL</strong></td><td>XL</td><td>16 – 18</td><td>20 – 22</td><td>42</td><td>104 – 110</td><td>84 – 90</td><td>110 – 116</td></tr>
+                        <tr><td><strong>XXL</strong></td><td>XXL</td><td>20+</td><td>24+</td><td>44</td><td>112 – 118</td><td>92 – 98</td><td>118 – 124</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FOOTWEAR & SHOE SIZES -->
+        <div class="size-table-card reveal">
+            <h3 style="font-size:22px;margin-bottom:6px">Women's Boutique Footwear Sizes</h3>
+            <p style="color:var(--text-light);font-size:13.5px">Conversion chart for stiletto heels, flats, and sandals.</p>
+            <div style="overflow-x:auto">
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>EU Size</th>
+                            <th>US Size</th>
+                            <th>UK Size</th>
+                            <th>Foot Length (cm)</th>
+                            <th>Foot Length (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>36</strong></td><td>6</td><td>3.5</td><td>22.5 – 23.0</td><td>9.0</td></tr>
+                        <tr><td><strong>37</strong></td><td>7</td><td>4.5</td><td>23.1 – 23.5</td><td>9.2</td></tr>
+                        <tr><td><strong>38</strong></td><td>8</td><td>5.5</td><td>23.6 – 24.2</td><td>9.5</td></tr>
+                        <tr><td><strong>39</strong></td><td>9</td><td>6.5</td><td>24.3 – 25.0</td><td>9.8</td></tr>
+                        <tr><td><strong>40</strong></td><td>10</td><td>7.5</td><td>25.1 – 25.8</td><td>10.1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <h2><em>Wardrobe <span>Muse</span></em></h2>
+                <p>Smart local fashion marketplace connecting you with nearby boutiques, style advisory, and ~20-minute express local delivery.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html?cat=dresses">Boutique Dresses</a></li>
+                    <li><a href="products.html?cat=tops">Tops & Blouses</a></li>
+                    <li><a href="products.html?cat=ethnic">Ethnic Wear</a></li>
+                    <li><a href="products.html?cat=jeans">Denim & Jeans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Smart Features</h3>
+                <ul>
+                    <li><a href="ai-recommendation.html">Smart Style Advisor</a></li>
+                    <li><a href="size-guide.html">Smart Size Recommendation</a></li>
+                    <li><a href="fitting-room.html">Virtual Try-On Fitting Room</a></li>
+                    <li><a href="order-tracking.html">Hyperlocal Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact & Support</h3>
+                <p><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:8px"></i> hello@wardrobemuse.com</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:8px"></i> +91 98200 55667</p>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wardrobe Muse. All Rights Reserved.</p>
+            <div class="express-eta-tag" style="color:var(--gold-light)">
+                <i class="fa-solid fa-truck-fast"></i> 20-Min Local Express
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <script src="js/script.js"></script>
+    <script>
+        function toggleSgUnit(unit) {
+            document.querySelectorAll('.sg-unit-label').forEach(el => el.textContent = `(${unit})`);
+        }
+
+        function computeSgSize() {
+            const b = document.getElementById('sgBust')?.value;
+            const w = document.getElementById('sgWaist')?.value;
+            const h = document.getElementById('sgHips')?.value;
+            const unit = document.querySelector('input[name="sgUnit"]:checked')?.value || 'cm';
+
+            const res = calculateSmartSize(b, w, h, unit);
+            if (res.error) {
+                showToast(res.error, 'fa-circle-exclamation');
+                return;
+            }
+
+            const box = document.getElementById('sgResultBox');
+            if (box) {
+                box.style.display = 'block';
+                document.getElementById('sgSizeValue').textContent = `Size ${res.recommendedSize}`;
+                document.getElementById('sgAdvice').textContent = res.fitAdvice;
+                document.getElementById('sgConfidence').textContent = `${res.confidence} Fit Match`;
+                document.getElementById('sgShopLink').href = `products.html?size=${res.recommendedSize}`;
+                document.getElementById('sgShopLink').textContent = `Shop Outfits in Size ${res.recommendedSize} →`;
+            }
+            showToast(`Computed your fit: Size ${res.recommendedSize} 📏`);
+        }
+    </script>
+</body>
+</html>
